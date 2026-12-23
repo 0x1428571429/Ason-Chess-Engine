@@ -1,0 +1,7 @@
+This software includes work derived from bbpPairings
+(https://github.com/BieremaBoyzProgramming/bbpPairings), by Jeremy Bierema,
+licensed under the Apache License, Version 2.0.
+
+- src/dutch.rs is a Rust rewrite of its Dutch system, changed to use
+  fixed-width edge weights and the matching solver in src/matching.rs.
+- cpp/bridge.cpp links the unmodified engine (only with the "reference" feature).

@@ -1,0 +1,33 @@
+[package]
+name = "open-pairing-engine"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "FIDE Dutch Swiss pairing for chess tournaments, in Rust"
+repository = "https://github.com/0x1428571429/open-pairing-engine"
+keywords = ["chess", "swiss", "pairing", "tournament", "fide"]
+categories = ["games", "algorithms"]
+
+[features]
+# The C++ engine this one is ported from, for comparison. Needs a C++20
+# compiler and the vendor/bbpPairings submodule.
+reference = ["dep:cc"]
+
+[build-dependencies]
+cc = { version = "1", optional = true }
+
+[[test]]
+name = "differential"
+required-features = ["reference"]
+
+[[test]]
+name = "official"
+required-features = ["reference"]
+
+[[test]]
+name = "pairing"
+required-features = ["reference"]
+
+[[example]]
+name = "compare"
+required-features = ["reference"]

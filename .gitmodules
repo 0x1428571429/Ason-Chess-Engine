@@ -1,0 +1,3 @@
+[submodule "vendor/bbpPairings"]
+	path = vendor/bbpPairings
+	url = https://github.com/BieremaBoyzProgramming/bbpPairings
