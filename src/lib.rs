@@ -40,6 +40,9 @@ pub enum Round {
 pub enum ByeKind {
     /// Allocated by the pairing (one point).
     Pairing,
+    /// The same, in an event where the regulations make it worth a draw
+    /// instead of a win. The player still has had the bye.
+    PairingDraw,
     Full,
     Half,
     Zero,
@@ -104,6 +107,9 @@ pub fn report(
         Color::Black => "black1",
     };
     let mut trf = format!("XXR {total_rounds}\nXXC {first}\n");
+    if history.iter().flatten().any(|r| matches!(r, Round::Bye(ByeKind::PairingDraw))) {
+        trf.push_str("BBU  0.5\n");
+    }
     for (index, rounds) in history.iter().enumerate() {
         let id = index + 1;
         let half_points: u32 = rounds.iter().map(half_points).sum();
@@ -174,7 +180,7 @@ pub fn player_states(
 pub fn half_points(round: &Round) -> u32 {
     match round {
         Round::Bye(ByeKind::Pairing | ByeKind::Full) | Round::Game { outcome: Outcome::Win, .. } => 2,
-        Round::Bye(ByeKind::Half) | Round::Game { outcome: Outcome::Draw, .. } => 1,
+        Round::Bye(ByeKind::Half | ByeKind::PairingDraw) | Round::Game { outcome: Outcome::Draw, .. } => 1,
         Round::Bye(ByeKind::Zero) | Round::Game { outcome: Outcome::Loss, .. } => 0,
     }
 }
@@ -184,7 +190,7 @@ pub fn cell(round: &Round) -> String {
     match *round {
         Round::Bye(kind) => {
             let code = match kind {
-                ByeKind::Pairing => 'U',
+                ByeKind::Pairing | ByeKind::PairingDraw => 'U',
                 ByeKind::Full => 'F',
                 ByeKind::Half => 'H',
                 ByeKind::Zero => 'Z',

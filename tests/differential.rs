@@ -42,6 +42,10 @@ fn play(seed: u64, players: usize) -> u32 {
     // Baku-style virtual points for the top group, in a third of the events.
     let accelerated = rng.below(3) == 0;
     let group = players.div_ceil(4) * 2;
+    // Events where the pairing-allocated bye is worth only a draw, and events
+    // with unusual results (½-0, 0-½, 0-0 played).
+    let bye = if rng.below(3) == 0 { ByeKind::PairingDraw } else { ByeKind::Pairing };
+    let unusual = rng.below(3) == 0;
     let mut compared = 0;
 
     let cap = std::env::var("OP_ROUNDS").ok().and_then(|v| v.parse().ok()).unwrap_or(total);
@@ -98,7 +102,7 @@ fn play(seed: u64, players: usize) -> u32 {
         for board in expected.unwrap() {
             let white = board.white as usize - 1;
             let Some(black) = board.black else {
-                history[white].push(Round::Bye(ByeKind::Pairing));
+                history[white].push(Round::Bye(bye));
                 continue;
             };
             let black_index = black as usize - 1;
@@ -112,6 +116,14 @@ fn play(seed: u64, players: usize) -> u32 {
                 Outcome::Win => Outcome::Loss,
                 Outcome::Draw => Outcome::Draw,
                 Outcome::Loss => Outcome::Win,
+            };
+            let (outcome, reverse) = match unusual && !forfeit && rng.below(20) == 0 {
+                false => (outcome, reverse),
+                true => match rng.below(3) {
+                    0 => (Outcome::Draw, Outcome::Loss),
+                    1 => (Outcome::Loss, Outcome::Draw),
+                    _ => (Outcome::Loss, Outcome::Loss),
+                },
             };
             history[white].push(Round::Game { opponent: black, color: Color::White, outcome, forfeit });
             history[black_index].push(Round::Game {
