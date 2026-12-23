@@ -822,7 +822,9 @@ impl<const N: usize> Pairer<'_, N> {
 
 fn pair_with<const N: usize>(event: &Event, layout: Layout, sorted: &[usize]) -> Result<Vec<(usize, Option<usize>)>, Error> {
     // The matcher stores a weight, and up to two search entries, per ordered pair.
-    if sorted.len().pow(2).saturating_mul(3 * (N + 1) * 8) > 8 << 30 {
+    // In u64: 8 GiB does not fit a 32-bit usize, which wrapped to 0 and refused every field.
+    let limit: u64 = if usize::BITS < 64 { 2 << 30 } else { 8 << 30 };
+    if (sorted.len() as u64).pow(2).saturating_mul(3 * (N as u64 + 1) * 8) > limit {
         return Err(Error::Engine("too many players for this build".into()));
     }
     let max = W::ones(layout.width());
