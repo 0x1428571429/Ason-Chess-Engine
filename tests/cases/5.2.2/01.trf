@@ -1,0 +1,10 @@
+012 Ason-Chess-Engine test case, 5.2.2 01
+XXR 3
+XXC black1
+BBU  0.5
+001    1      P1                                                                 1.0    1     2 b 1  0000 - Z
+001    2      P2                                                                 0.0    2     1 w 0     4 w 0
+001    3      P3                                                                 0.5    3     4 b 0  0000 - U
+001    4      P4                                                                 2.0    4     3 w 1     2 b 1
+XXA    1  1.0  0.5  0.0
+XXA    2  1.0  0.5  0.0

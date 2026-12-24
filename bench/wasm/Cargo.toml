@@ -1,0 +1,18 @@
+[package]
+name = "engine-wasm-bench"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+ason-chess-engine = { path = "../.." }
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[workspace]

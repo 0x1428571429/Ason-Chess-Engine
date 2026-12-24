@@ -2,10 +2,11 @@
 //! Events are simulated from a seed: the C++ engine pairs each round, random
 //! results, byes, forfeits and absences follow, and both engines pair again.
 //!
-//! `OP_EVENTS` scales the number of events, `OP_PLAYERS` fixes one size and
-//! `OP_ROUNDS` stops each event early.
+//! `OP_EVENTS` scales the number of events, `OP_FIRST` is the first seed (so
+//! that several processes can share a long run), `OP_PLAYERS` fixes one size
+//! and `OP_ROUNDS` stops each event early.
 
-use open_pairing_engine::{Points, reference, pair_next, pair_next_wide, Board, ByeKind, Color, Constraints, Error, Outcome, Round};
+use ason_chess_engine::{Points, reference, pair_next, pair_next_wide, Board, ByeKind, Color, Constraints, Error, Outcome, Round};
 
 struct Rng(u64);
 
@@ -154,9 +155,10 @@ fn play(seed: u64, players: usize) -> u32 {
 fn rust_pairs_like_bbp() {
     let env = |name: &str| std::env::var(name).ok().and_then(|v| v.parse::<u64>().ok());
     let events = env("OP_EVENTS").unwrap_or(400);
+    let first = env("OP_FIRST").unwrap_or(0);
     let fixed = env("OP_PLAYERS");
     let mut rounds = 0;
-    for seed in 0..events {
+    for seed in first..first + events {
         let players = fixed.unwrap_or_else(|| match seed % 10 {
             0..=4 => 2 + seed % 23,
             5..=7 => 20 + seed % 61,
@@ -165,7 +167,7 @@ fn rust_pairs_like_bbp() {
         });
         rounds += play(seed, players as usize);
     }
-    println!("{events} events, {rounds} rounds identical");
+    println!("{events} events from seed {first}, {rounds} rounds identical");
 }
 
 /// Nobody to pair: an error from both engines rather than an empty round.

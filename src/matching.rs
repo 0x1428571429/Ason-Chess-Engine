@@ -10,7 +10,7 @@
 //! matched edges are tight. After `solve`, unmatched vertices have dual zero,
 //! which makes the matching optimal. Edges of weight zero do not exist.
 
-use crate::weight::W;
+use crate::weight::{Packed, Table, W};
 
 pub const NONE: usize = usize::MAX;
 
@@ -32,8 +32,11 @@ struct Blossom<const N: usize> {
 
 pub struct Matcher<const N: usize> {
     n: usize,
-    /// Twice each edge weight, the form slacks need.
-    weights: Vec<W<N>>,
+    /// Twice each edge weight, the form slacks need: the low bits as they are
+    /// and the place of the rest in `highs`. Players with the same record give
+    /// the same weights but for the low bits, so there are few of those.
+    weights: Vec<Packed>,
+    highs: Table<N>,
     dual: Vec<W<N>>,
     mate: Vec<usize>,
     /// Outermost node holding each vertex.
@@ -48,11 +51,15 @@ pub struct Matcher<const N: usize> {
     /// Per non-outer vertex, its tightest outer neighbour and that slack.
     near: Vec<usize>,
     near_slack: Vec<W<N>>,
-    /// Per outer node, its tightest edge to each outer vertex: a key and the
-    /// vertex of the node. A key is the slack plus `shrunk`, so that dual
+    /// Per outer vertex, its tightest edge to an outer vertex of another node:
+    /// a key and that vertex. A key is the slack plus `shrunk`, so that dual
     /// adjustments leave it unchanged.
-    rows: Vec<Vec<(W<N>, usize)>>,
-    /// Per outer node, the least entry of its row outside itself, with both ends.
+    peer: Vec<(W<N>, usize)>,
+    /// The outer blossom with the most vertices, once there is one. An edge
+    /// has two ends and needs watching from one of them, so this node's own
+    /// `peer` entries are not kept up.
+    largest: usize,
+    /// Per other outer node, the least of its vertices' `peer`, with both ends.
     best: Vec<(W<N>, usize, usize)>,
     /// How much the slack of every outer-outer edge has fallen in this search.
     shrunk: W<N>,
@@ -64,7 +71,8 @@ impl<const N: usize> Matcher<N> {
         let nodes = 2 * n;
         Matcher {
             n,
-            weights: vec![W::ZERO; n * n],
+            weights: vec![Packed::ZERO; n * n],
+            highs: Table::new(),
             dual: vec![W::ZERO; n],
             mate: vec![NONE; n],
             top: (0..n).collect(),
@@ -75,7 +83,8 @@ impl<const N: usize> Matcher<N> {
             link: vec![(NONE, NONE); nodes],
             near: vec![NONE; n],
             near_slack: vec![W::ZERO; n],
-            rows: (0..nodes).map(|_| Vec::new()).collect(),
+            peer: vec![(W::ZERO, NONE); n],
+            largest: NONE,
             best: vec![(W::ZERO, NONE, NONE); nodes],
             shrunk: W::ZERO,
             outer: Vec::with_capacity(n),
@@ -89,7 +98,7 @@ impl<const N: usize> Matcher<N> {
 
     #[inline]
     fn weight(&self, a: usize, b: usize) -> W<N> {
-        self.weights[a * self.n + b]
+        self.highs.unpack(self.weights[a * self.n + b])
     }
 
     fn base(&self, node: usize) -> usize {
@@ -141,12 +150,13 @@ impl<const N: usize> Matcher<N> {
     pub fn set_weight(&mut self, a: usize, b: usize, w: W<N>) {
         debug_assert_ne!(a, b);
         let twice = w.add(&w);
-        if self.weight(a, b) == twice {
+        let packed = self.highs.pack(&twice);
+        let n = self.n;
+        if self.weights[a * n + b] == packed {
             return;
         }
-        let n = self.n;
-        self.weights[a * n + b] = twice;
-        self.weights[b * n + a] = twice;
+        self.weights[a * n + b] = packed;
+        self.weights[b * n + a] = packed;
         if self.top[a] == a && self.top[b] == b {
             let sum = self.dual[a].add(&self.dual[b]);
             if self.mate[a] == b {
@@ -178,18 +188,11 @@ impl<const N: usize> Matcher<N> {
         }
     }
 
-    fn clear_row(&mut self, node: usize) {
-        self.rows[node].clear();
-        self.rows[node].resize(self.n, (W::ZERO, NONE));
-        self.best[node] = (W::ZERO, NONE, NONE);
-    }
-
-    /// Offers an edge from vertex `x` of outer node `node` to outer vertex `y`.
+    /// Offers the edge from outer vertex `x` of `node` to outer vertex `y`.
     #[inline]
     fn offer(&mut self, node: usize, x: usize, y: usize, key: W<N>) {
-        let entry = &mut self.rows[node][y];
-        if entry.1 == NONE || key < entry.0 {
-            *entry = (key, x);
+        if self.peer[x].1 == NONE || key < self.peer[x].0 {
+            self.peer[x] = (key, y);
             if self.best[node].1 == NONE || key < self.best[node].0 {
                 self.best[node] = (key, x, y);
             }
@@ -199,18 +202,35 @@ impl<const N: usize> Matcher<N> {
     /// Marks a top node outer and offers its edges to everybody else.
     fn make_outer(&mut self, node: usize) {
         self.label[node] = OUTER;
-        self.clear_row(node);
+        self.best[node] = (W::ZERO, NONE, NONE);
         for x in self.members(node) {
             self.scan(x);
         }
     }
 
+    /// Finds the `peer` of an outer vertex whose last one joined its own node.
+    fn renew_peer(&mut self, x: usize) {
+        let node = self.top[x];
+        let mut peer = (W::ZERO, NONE);
+        for &y in &self.outer {
+            if self.top[y] == node || self.weights[x * self.n + y] == Packed::ZERO {
+                continue;
+            }
+            let key = self.slack(x, y).add(&self.shrunk);
+            if peer.1 == NONE || key < peer.0 {
+                peer = (key, y);
+            }
+        }
+        self.peer[x] = peer;
+    }
+
     fn scan(&mut self, x: usize) {
         self.outer.push(x);
+        self.peer[x] = (W::ZERO, NONE);
         let node = self.top[x];
         for y in 0..self.n {
             let other = self.top[y];
-            if other == node || self.weight(x, y).is_zero() {
+            if other == node || self.weights[x * self.n + y] == Packed::ZERO {
                 continue;
             }
             let slack = self.slack(x, y);
@@ -234,6 +254,7 @@ impl<const N: usize> Matcher<N> {
         self.near.fill(NONE);
         self.outer.clear();
         self.shrunk = W::ZERO;
+        self.largest = NONE;
         self.make_outer(self.top[root]);
 
         loop {
@@ -258,7 +279,7 @@ impl<const N: usize> Matcher<N> {
                             *slot = v;
                         }
                     }
-                    OUTER if self.base(node) == v && self.best[node].1 != NONE => {
+                    OUTER if node != self.largest && self.base(node) == v && self.best[node].1 != NONE => {
                         let slack = self.best[node].0.sub(&self.shrunk);
                         if to_outer == NONE || slack < peer_min {
                             to_outer = node;
@@ -421,6 +442,21 @@ impl<const N: usize> Matcher<N> {
         }
     }
 
+    /// Works out `best` of `node` from its vertices `inside`, looking for a new
+    /// `peer` where the old one joined the node, or everywhere.
+    fn renew_best(&mut self, node: usize, inside: Vec<usize>, all: bool) {
+        self.best[node] = (W::ZERO, NONE, NONE);
+        for x in inside {
+            if all || (self.peer[x].1 != NONE && self.top[self.peer[x].1] == node) {
+                self.renew_peer(x);
+            }
+            let (key, y) = self.peer[x];
+            if y != NONE && (self.best[node].1 == NONE || key < self.best[node].0) {
+                self.best[node] = (key, x, y);
+            }
+        }
+    }
+
     /// Turns the odd cycle closed by the tight edge `x`-`y` into an outer node.
     fn shrink(&mut self, x: usize, y: usize) {
         let (mut a, mut a_edges) = self.path(self.top[x]);
@@ -449,19 +485,13 @@ impl<const N: usize> Matcher<N> {
         let base = self.base(children[0]);
         let mut members = Vec::new();
         let mut newly_outer = Vec::new();
-        self.clear_row(id);
+        let mut outer = Vec::new();
         for &child in &children {
             let inside = self.members(child);
             if self.label[child] == INNER {
                 newly_outer.extend_from_slice(&inside);
             } else {
-                let row = std::mem::take(&mut self.rows[child]);
-                for (to, &(key, from)) in self.rows[id].iter_mut().zip(&row) {
-                    if from != NONE && (to.1 == NONE || key < to.0) {
-                        *to = (key, from);
-                    }
-                }
-                self.rows[child] = row;
+                outer.extend_from_slice(&inside);
             }
             members.extend(inside);
             self.parent[child] = id;
@@ -474,13 +504,19 @@ impl<const N: usize> Matcher<N> {
         if id - self.n >= self.blossoms.len() {
             self.blossoms.resize_with(id - self.n + 1, Blossom::default);
         }
+        let size = members.len();
         self.blossoms[id - self.n] =
             Blossom { children, edges, members, base, dual: Some(W::ZERO) };
-        for y in 0..self.n {
-            let (key, x) = self.rows[id][y];
-            if x != NONE && self.top[y] != id && (self.best[id].1 == NONE || key < self.best[id].0) {
-                self.best[id] = (key, x, y);
+        self.best[id] = (W::ZERO, NONE, NONE);
+        let before = self.largest;
+        let holds_largest = before != NONE && self.parent[before] == id;
+        if before == NONE || holds_largest || size >= self.blossoms[before - self.n].members.len() {
+            self.largest = id;
+            if before != NONE && !holds_largest {
+                self.renew_best(before, self.members(before), true);
             }
+        } else {
+            self.renew_best(id, outer, false);
         }
         for v in newly_outer {
             self.scan(v);
@@ -570,6 +606,8 @@ mod tests {
         for case in 0..3000 {
             let n = 2 + next(11) as usize;
             let range = if case % 2 == 0 { 4 } else { 1000 };
+            // Within the bits kept in place, across them, and above them.
+            let shift = [0, 35, 45][case % 3];
             let mut w = vec![vec![0u64; n]; n];
             let mut matcher = Matcher::<N>::new(n);
             for step in 0..12 {
@@ -580,7 +618,7 @@ mod tests {
                         let value = if next(4) == 0 { 0 } else { next(range) };
                         w[a][b] = value;
                         w[b][a] = value;
-                        matcher.set_weight(a, b, W::small(value));
+                        matcher.set_weight(a, b, W::small(value).shl(shift));
                     }
                 }
                 matcher.solve();

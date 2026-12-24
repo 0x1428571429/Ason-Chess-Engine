@@ -124,3 +124,80 @@ impl<const N: usize> PartialOrd for W<N> {
         Some(self.cmp(o))
     }
 }
+
+/// A weight in eight bytes: its low bits, and the place of the others in a
+/// `Table`. Within one table, equal weights are equal here.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Packed(u64);
+
+/// Bits kept in place. The ordering rules, which tell apart pairs of otherwise
+/// equal players, change only these.
+const LOW: u32 = 40;
+
+impl Packed {
+    pub const ZERO: Self = Packed(0);
+}
+
+/// The distinct high parts of the weights of one matching problem.
+pub struct Table<const N: usize> {
+    /// With the low bits zero. The first one is zero.
+    highs: Vec<W<N>>,
+    /// Open addressing over `highs`: a place plus one, or zero. The length is a
+    /// power of two.
+    slots: Vec<u32>,
+    last: usize,
+}
+
+impl<const N: usize> Table<N> {
+    pub fn new() -> Self {
+        let mut table = Table { highs: Vec::new(), slots: vec![0; 64], last: 0 };
+        table.place(&W::ZERO);
+        table
+    }
+
+    #[inline]
+    pub fn unpack(&self, packed: Packed) -> W<N> {
+        let mut w = self.highs[(packed.0 >> LOW) as usize];
+        w.0[0] |= packed.0 & ((1 << LOW) - 1);
+        w
+    }
+
+    pub fn pack(&mut self, w: &W<N>) -> Packed {
+        let low = w.0[0] & ((1 << LOW) - 1);
+        let mut high = *w;
+        high.0[0] ^= low;
+        if self.highs[self.last] != high {
+            self.last = self.place(&high);
+        }
+        Packed((self.last as u64) << LOW | low)
+    }
+
+    fn slot(&self, high: &W<N>) -> usize {
+        let mixed = high.0.iter().fold(0u64, |h, l| (h.rotate_left(23) ^ l).wrapping_mul(0x9e37_79b9_7f4a_7c15));
+        let mask = self.slots.len() - 1;
+        let mut slot = (mixed >> 32) as usize & mask;
+        while self.slots[slot] != 0 && self.highs[self.slots[slot] as usize - 1] != *high {
+            slot = (slot + 1) & mask;
+        }
+        slot
+    }
+
+    fn place(&mut self, high: &W<N>) -> usize {
+        let slot = self.slot(high);
+        if self.slots[slot] != 0 {
+            return self.slots[slot] as usize - 1;
+        }
+        let place = self.highs.len();
+        assert!(place < 1 << (64 - LOW), "too many distinct weights");
+        self.highs.push(*high);
+        self.slots[slot] = place as u32 + 1;
+        if self.highs.len() * 2 > self.slots.len() {
+            self.slots = vec![0; self.slots.len() * 2];
+            for i in 0..self.highs.len() {
+                let slot = self.slot(&self.highs[i]);
+                self.slots[slot] = i as u32 + 1;
+            }
+        }
+        place
+    }
+}

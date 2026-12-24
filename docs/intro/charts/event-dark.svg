@@ -1,0 +1,26 @@
+<svg width="840" height="200" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" baseProfile="full" viewBox="0 0 840 200">
+<rect width="840" height="200" x="0" y="0" fill="#191919"></rect>
+<path d="M200.5 20L200.5 180" fill="none" pointer-events="visible" stroke="#474747" stroke-linecap="round" class="zr7-cls-24"></path>
+<text dominant-baseline="central" text-anchor="end" style="font-size:18px;font-family:Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;font-weight:600;" transform="translate(186 60)" fill="#efefef">Ason-Chess-Engine</text>
+<text dominant-baseline="central" text-anchor="end" style="font-size:18px;font-family:Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;font-weight:600;" transform="translate(186 140)" fill="#efefef">bbpPairings</text>
+<path d="M200 38L269 38A6 6 0 0 1 275 44L275 76A6 6 0 0 1 269 82L200 82L200 38Z" fill="#338ced" ecmeta_series_index="0" ecmeta_data_index="0" ecmeta_ssr_type="chart" class="zr7-cls-25"></path>
+<path d="M200 118L694.1 118A6 6 0 0 1 700.1 124L700.1 156A6 6 0 0 1 694.1 162L200 162L200 118Z" fill="#8a8a8a" ecmeta_series_index="0" ecmeta_data_index="1" ecmeta_ssr_type="chart" class="zr7-cls-26"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:24px;font-family:Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;font-weight:700;" xml:space="preserve" transform="translate(286.9947 60)" fill="#efefef">50 s</text>
+<text dominant-baseline="central" text-anchor="start" style="font-size:24px;font-family:Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;font-weight:700;" xml:space="preserve" transform="translate(712.1221 140)" fill="#efefef">330 s</text>
+<style ><![CDATA[
+.zr7-cls-24:hover {
+pointer-events:none;
+}
+.zr7-cls-25:hover {
+cursor:pointer;
+fill:rgba(56,154,255,1);
+}
+.zr7-cls-26:hover {
+cursor:pointer;
+fill:rgba(151,151,151,1);
+}
+
+]]>
+
+</style>
+</svg>

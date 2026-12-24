@@ -1,0 +1,10 @@
+012 Ason-Chess-Engine test case, full-point-bye 04
+XXR 3
+XXC black1
+001    1      P1                                                                 1.0    1     4 b 0  0000 - U
+001    2      P2                                                                 0.5    2     5 w =     7 b 0
+001    3      P3                                                                 1.0    3  0000 - F     6 b 0
+001    4      P4                                                                 1.0    4     1 w 1     5 b 0
+001    5      P5                                                                 1.5    5     2 b =     4 w 1
+001    6      P6                                                                 2.0    6  0000 - U     3 w 1
+001    7      P7                                                                 1.0    7  0000 - Z     2 w 1

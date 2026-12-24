@@ -1,0 +1,13 @@
+012 Ason-Chess-Engine test case, acceleration 04
+XXR 4
+XXC black1
+BBU  0.5
+001    1      P1                                                                 1.0    1     2 b 1
+001    2      P2                                                                 0.0    2     1 w 0
+001    3      P3                                                                 0.5    3  0000 - U
+001    4      P4                                                                 1.0    4  0000 - F
+001    5      P5                                                                 0.5    5  0000 - H  0000 - H
+XXA    1  1.0  0.5
+XXA    2  1.0  0.5
+XXA    3  1.0  0.5
+XXA    4  1.0  0.5

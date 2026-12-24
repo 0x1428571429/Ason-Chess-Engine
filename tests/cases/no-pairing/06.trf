@@ -1,0 +1,10 @@
+012 Ason-Chess-Engine test case, no-pairing 06
+XXR 6
+XXC black1
+BBU  0.5
+001    1      P1                                                                 1.5    1     2 b =     4 w =     3 w =
+001    2      P2                                                                 1.5    2     1 w =     3 b 0     4 b 1
+001    3      P3                                                                 2.0    3  0000 - U     2 w 1     1 b =  0000 - H
+001    4      P4                                                                 1.5    4  0000 - F     1 b =     2 w 0
+XXA    1  1.0  1.0  0.5  0.0
+XXA    2  1.0  1.0  0.5  0.0

@@ -1,0 +1,16 @@
+012 Ason-Chess-Engine test case, C13 02
+XXR 3
+XXC black1
+BBW  3.0
+BBD  1.0
+BBL  0.0
+BBF  0.0
+001    1      P1                                                                 0.0    1     3 b 0     5 w 0
+001    2      P2                                                                 3.0    2     4 w 1     3 b 0
+001    3      P3                                                                 6.0    3     1 w 1     2 w 1  0000 - Z
+001    4      P4                                                                 3.0    4     2 b 0  0000 - U
+001    5      P5                                                                 6.0    5  0000 - U     1 b 1
+XXA    1  3.0  1.5  0.0
+XXA    2  3.0  1.5  0.0
+XXA    3  3.0  1.5  0.0
+XXA    4  3.0  1.5  0.0

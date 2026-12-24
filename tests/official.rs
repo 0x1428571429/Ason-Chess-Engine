@@ -2,7 +2,7 @@
 //! Expected boards are the upstream `.output` files. issue_15 tests the
 //! Burstein system, which this application does not offer.
 
-use open_pairing_engine::{reference, pair_next, Board, ByeKind, Color, Constraints, Outcome, Round};
+use ason_chess_engine::{reference, pair_next, Board, ByeKind, Color, Constraints, Outcome, Round};
 use std::path::Path;
 
 /// The parts of a TRF report the three cases use.

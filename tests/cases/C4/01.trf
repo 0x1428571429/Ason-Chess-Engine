@@ -1,0 +1,13 @@
+012 Ason-Chess-Engine test case, C4 01
+XXR 7
+XXC white1
+BBU  0.5
+001    1      P1                                                                 0.5    1     3 w =
+001    2      P2                                                                 1.0    2     4 b +
+001    3      P3                                                                 0.5    3     1 b =
+001    4      P4                                                                 0.0    4     2 w -
+001    5      P5                                                                 0.5    5  0000 - U
+XXA    1  1.0  1.0
+XXA    2  1.0  1.0
+XXA    3  1.0  1.0
+XXA    4  1.0  1.0

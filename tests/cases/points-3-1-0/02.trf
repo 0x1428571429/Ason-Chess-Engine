@@ -1,0 +1,12 @@
+012 Ason-Chess-Engine test case, points-3-1-0 02
+XXR 3
+XXC white1
+BBW  3.0
+BBD  1.0
+BBL  0.0
+BBF  0.0
+BBU  1.0
+001    1      P1                                                                 6.0    1     2 w 1  0000 - F
+001    2      P2                                                                 1.0    2     1 b 0  0000 - U
+001    3      P3                                                                 4.0    3  0000 - U  0000 - F
+XXP 3 2 3
