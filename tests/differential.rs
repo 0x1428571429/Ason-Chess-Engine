@@ -53,9 +53,9 @@ fn play(seed: u64, players: usize) -> u32 {
     // Other point systems in a third of the events: 3/1/0, 2/1/0 and 3/2/1,
     // with and without something for losing by forfeit.
     let points = match rng.below(9) {
-        0 => Points { win: 6, draw: 2, loss: 0, forfeit_loss: 0 },
-        1 => Points { win: 4, draw: 2, loss: 0, forfeit_loss: 0 },
-        2 => Points { win: 6, draw: 4, loss: 2, forfeit_loss: 0 },
+        0 => Points { win: 6, draw: 2, loss: 0, forfeit_win: 6, forfeit_loss: 0 },
+        1 => Points { win: 4, draw: 2, loss: 0, forfeit_win: 4, forfeit_loss: 0 },
+        2 => Points { win: 6, draw: 4, loss: 2, forfeit_win: 6, forfeit_loss: 0 },
         _ => Points::default(),
     };
     let mut compared = 0;

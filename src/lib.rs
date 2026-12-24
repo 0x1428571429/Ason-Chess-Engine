@@ -71,13 +71,16 @@ pub struct Points {
     pub win: u32,
     pub draw: u32,
     pub loss: u32,
+    /// A game won because the opponent did not play it. TRF cannot say this
+    /// apart from `win`, so `report` readers see only the total.
+    pub forfeit_win: u32,
     /// A game lost by not playing it.
     pub forfeit_loss: u32,
 }
 
 impl Default for Points {
     fn default() -> Self {
-        Points { win: 2, draw: 1, loss: 0, forfeit_loss: 0 }
+        Points { win: 2, draw: 1, loss: 0, forfeit_win: 2, forfeit_loss: 0 }
     }
 }
 
@@ -85,7 +88,8 @@ impl Points {
     /// Points of one round, in halves.
     pub fn of(&self, round: &Round) -> u32 {
         match *round {
-            Round::Bye(ByeKind::Pairing | ByeKind::Full) | Round::Game { outcome: Outcome::Win, .. } => self.win,
+            Round::Bye(ByeKind::Pairing | ByeKind::Full) | Round::Game { outcome: Outcome::Win, forfeit: false, .. } => self.win,
+            Round::Game { outcome: Outcome::Win, forfeit: true, .. } => self.forfeit_win,
             Round::Bye(ByeKind::Half | ByeKind::PairingDraw) | Round::Game { outcome: Outcome::Draw, .. } => self.draw,
             Round::Bye(ByeKind::PairingLoss) | Round::Game { outcome: Outcome::Loss, forfeit: false, .. } => self.loss,
             Round::Bye(ByeKind::Zero) => 0,
