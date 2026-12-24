@@ -25,9 +25,11 @@
 [日本語](ja.md) ·
 [한국어](ko.md)
 
+## Tóm tắt
+
 Ason-Chess-Engine là công cụ xếp cặp mã nguồn mở dành cho các giải cờ vua. Công cụ triển khai hệ Hà Lan của FIDE (C.04.3), xác định các cặp đấu và màu quân của mỗi vòng. Đây không phải là phần mềm chơi cờ.
 
-## Đặc điểm
+## 1. Đặc điểm
 
 - **Tối ưu chính xác.** Các tiêu chí của hệ Hà Lan được mã hóa theo thứ tự ưu tiên chính thức vào một trọng số duy nhất cho mỗi cặp có thể có. Kết quả xếp cặp của vòng đấu là phép ghép cặp có trọng số lớn nhất, được tính bằng dạng gia tăng của thuật toán Edmonds.
 - **Tính khả chuyển.** Được viết bằng Rust, không có phụ thuộc bên ngoài. Cùng một mã nguồn chạy trong ứng dụng máy tính và, khi biên dịch sang WebAssembly, trong trình duyệt web. Mọi tính toán được thực hiện tại chỗ; không cần máy chủ.
@@ -36,7 +38,7 @@ Ason-Chess-Engine là công cụ xếp cặp mã nguồn mở dành cho các gi�
 - **Hỗ trợ trọng tài.** Cung cấp ưu tiên màu quân và tình trạng trôi nhóm của từng kỳ thủ để kiểm tra, đồng thời tạo dữ liệu TRF cho các chương trình xếp cặp khác.
 - **Giấy phép.** Apache License 2.0, cho phép sử dụng thương mại.
 
-## Hiệu năng
+## 2. Hiệu năng
 
 So sánh với bbpPairings trên máy MacBook dùng bộ xử lý Apple, qua 49 vòng với 64 đến 2000 kỳ thủ. Kết quả xếp cặp giống hệt nhau trong cả 49 vòng và công cụ này nhanh hơn ở mọi vòng. Ở vòng chậm nhất của mỗi quy mô, mức tăng tốc nằm trong khoảng từ 2.6 đến 8.3 lần.
 
@@ -68,7 +70,7 @@ So sánh với bbpPairings trên máy MacBook dùng bộ xử lý Apple, qua 49 
 
 *Hình 4. Mức tăng tốc so với bbpPairings ở vòng đầu tiên, theo số kỳ thủ*
 
-## Kiểm chứng
+## 3. Kiểm chứng
 
 - **So sánh với bbpPairings**, công cụ C++ mã nguồn mở mà công cụ này được chuyển từ đó sang: 4000 giải mô phỏng, 25381 vòng; tất cả các cặp và màu quân đều giống hệt.
 - **Ca kiểm thử đã công bố**: tất cả các ca kiểm thử hệ Hà Lan phân phối cùng bbpPairings đều đạt.
@@ -82,5 +84,12 @@ So sánh với bbpPairings trên máy MacBook dùng bộ xử lý Apple, qua 49 
 *Hình 5. Tỷ lệ vòng có kết quả xếp cặp giống hệt: so sánh với bbpPairings (trái) và chương trình kiểm tra của nó (phải)*
 
 Công cụ này chưa được FIDE công nhận hoặc chứng nhận.
+
+## Tài liệu tham khảo
+
+1. FIDE. *FIDE Handbook*, C.04.3: FIDE (Dutch) System.
+2. J. Edmonds. Paths, trees, and flowers. *Canadian Journal of Mathematics*, 17:449–467, 1965.
+3. J. Bierema. [bbpPairings](https://github.com/BieremaBoyzProgramming/bbpPairings), a Swiss-system chess tournament engine.
+4. Ason Chess Manager. [White paper](https://github.com/0x1428571429/Ason-Chess-Manager/blob/main/docs/whitepaper.md) and benchmark data.
 
 [Tài liệu đầy đủ (bằng tiếng Anh)](../../README.md)

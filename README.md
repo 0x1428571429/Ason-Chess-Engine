@@ -25,11 +25,16 @@
 [日本語](docs/intro/ja.md) ·
 [한국어](docs/intro/ko.md)
 
+The full paper is available in [English](docs/paper/Ason-Chess-Engine-paper-en.pdf) and
+[Chinese](docs/paper/Ason-Chess-Engine-paper-zh.pdf).
+
+## Abstract
+
 Ason-Chess-Engine is an open-source pairing engine for chess tournaments. It
 implements the FIDE Dutch system (C.04.3) and determines the pairings and
 colours of each round. It is not a chess-playing engine.
 
-## Features
+## 1. Features
 
 - **Exact optimisation.** The criteria of the Dutch system are encoded, in their
   official order of priority, in a single weight for each possible pair. The
@@ -46,7 +51,7 @@ colours of each round. It is not a chess-playing engine.
   for verification, and produces TRF data for use with other pairing programs.
 - **Licence.** Apache License 2.0, which permits commercial use.
 
-## Performance
+## 2. Performance
 
 Compared with bbpPairings on an Apple-silicon MacBook, over 49 rounds with 64 to
 2000 players. The pairings were identical in all 49 rounds, and this engine was
@@ -82,7 +87,7 @@ The figures are in [bench.csv](docs/intro/charts/bench.csv).
 
 *Figure 4. Speed-up over bbpPairings in the first round, by number of players*
 
-## Verification
+## 3. Verification
 
 - **Comparison with bbpPairings**, the open-source C++ engine from which this
   engine is ported: 4000 simulated tournaments, 25381 rounds; all pairings and
@@ -102,6 +107,13 @@ The figures are in [bench.csv](docs/intro/charts/bench.csv).
 The procedures are described in sections 7 and 8 of the
 [Ason Chess Manager white paper](https://github.com/0x1428571429/Ason-Chess-Manager/blob/main/docs/whitepaper.md#7-how-it-is-checked).
 This engine has not been endorsed or certified by FIDE.
+
+## References
+
+1. FIDE. *FIDE Handbook*, C.04.3: FIDE (Dutch) System.
+2. J. Edmonds. Paths, trees, and flowers. *Canadian Journal of Mathematics*, 17:449–467, 1965.
+3. J. Bierema. [bbpPairings](https://github.com/BieremaBoyzProgramming/bbpPairings), a Swiss-system chess tournament engine.
+4. Ason Chess Manager. [White paper](https://github.com/0x1428571429/Ason-Chess-Manager/blob/main/docs/whitepaper.md) and benchmark data.
 
 This project was named open-pairing-engine up to version 0.4.1.
 

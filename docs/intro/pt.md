@@ -25,9 +25,11 @@
 [日本語](ja.md) ·
 [한국어](ko.md)
 
+## Resumo
+
 O Ason-Chess-Engine é um motor de emparceiramento de código aberto para torneios de xadrez. Implementa o sistema holandês da FIDE (C.04.3) e determina os emparceiramentos e as cores de cada ronda. Não é um motor de jogo.
 
-## Características
+## 1. Características
 
 - **Otimização exata.** Os critérios do sistema holandês são codificados, na ordem oficial de prioridade, num único peso para cada par possível. O emparceiramento da ronda é obtido por um emparelhamento de peso máximo, com uma versão incremental do algoritmo de Edmonds.
 - **Portabilidade.** Escrito em Rust, sem dependências externas. O mesmo código é executado em aplicações de computador e, compilado para WebAssembly, em navegadores. Todos os cálculos são locais; não é necessário servidor.
@@ -36,7 +38,7 @@ O Ason-Chess-Engine é um motor de emparceiramento de código aberto para tornei
 - **Apoio ao árbitro.** Indica a preferência de cor e as flutuações de cada jogador para verificação e gera dados TRF para outros programas de emparceiramento.
 - **Licença.** Apache License 2.0, que permite a utilização comercial.
 
-## Desempenho
+## 2. Desempenho
 
 Comparação com o bbpPairings num MacBook com processador Apple, em 49 rondas de 64 a 2000 jogadores. Os emparceiramentos foram idênticos nas 49 rondas e este motor foi mais rápido em todas elas. Na ronda mais lenta de cada dimensão, o fator de aceleração situou-se entre 2.6 e 8.3.
 
@@ -68,7 +70,7 @@ Comparação com o bbpPairings num MacBook com processador Apple, em 49 rondas d
 
 *Figura 4. Aceleração face ao bbpPairings na primeira ronda, por número de jogadores*
 
-## Verificação
+## 3. Verificação
 
 - **Comparação com o bbpPairings**, o motor C++ de código aberto de que este motor deriva: 4000 torneios simulados, 25381 rondas; todos os emparceiramentos e cores idênticos.
 - **Casos de teste publicados**: todos os casos do sistema holandês distribuídos com o bbpPairings são aprovados.
@@ -82,5 +84,12 @@ Comparação com o bbpPairings num MacBook com processador Apple, em 49 rondas d
 *Figura 5. Proporção de rondas com emparceiramentos idênticos: comparação com o bbpPairings (à esquerda) e o seu verificador (à direita)*
 
 Este motor não é reconhecido nem certificado pela FIDE.
+
+## Referências
+
+1. FIDE. *FIDE Handbook*, C.04.3: FIDE (Dutch) System.
+2. J. Edmonds. Paths, trees, and flowers. *Canadian Journal of Mathematics*, 17:449–467, 1965.
+3. J. Bierema. [bbpPairings](https://github.com/BieremaBoyzProgramming/bbpPairings), a Swiss-system chess tournament engine.
+4. Ason Chess Manager. [White paper](https://github.com/0x1428571429/Ason-Chess-Manager/blob/main/docs/whitepaper.md) and benchmark data.
 
 [Documentação completa (em inglês)](../../README.md)

@@ -25,9 +25,11 @@
 [日本語](ja.md) ·
 [한국어](ko.md)
 
+## Résumé
+
 Ason-Chess-Engine est un moteur d’appariement open source pour les tournois d’échecs. Il met en œuvre le système néerlandais de la FIDE (C.04.3) et détermine les appariements et les couleurs de chaque ronde. Ce n’est pas un moteur de jeu.
 
-## Caractéristiques
+## 1. Caractéristiques
 
 - **Optimisation exacte.** Les critères du système néerlandais sont codés, dans leur ordre de priorité officiel, en un poids unique pour chaque paire possible. L’appariement de la ronde est obtenu par un couplage de poids maximum, au moyen d’une version incrémentale de l’algorithme d’Edmonds.
 - **Portabilité.** Écrit en Rust, sans dépendance externe. Le même code s’exécute dans les applications de bureau et, compilé en WebAssembly, dans les navigateurs. Tous les calculs sont locaux ; aucun serveur n’est requis.
@@ -36,7 +38,7 @@ Ason-Chess-Engine est un moteur d’appariement open source pour les tournois d�
 - **Assistance à l’arbitre.** Indique la préférence de couleur et les flottements de chaque joueur à des fins de vérification, et produit des données TRF destinées à d’autres logiciels d’appariement.
 - **Licence.** Apache License 2.0, qui autorise l’usage commercial.
 
-## Performances
+## 2. Performances
 
 Comparaison avec bbpPairings sur un MacBook à puce Apple, sur 49 rondes de 64 à 2000 joueurs. Les appariements étaient identiques dans les 49 rondes et ce moteur a été plus rapide dans chacune d’elles. Pour la ronde la plus lente de chaque effectif, le facteur d’accélération est compris entre 2.6 et 8.3.
 
@@ -68,7 +70,7 @@ Comparaison avec bbpPairings sur un MacBook à puce Apple, sur 49 rondes de 64 �
 
 *Figure 4. Accélération par rapport à bbpPairings pour la première ronde, selon le nombre de joueurs*
 
-## Vérification
+## 3. Vérification
 
 - **Comparaison avec bbpPairings**, le moteur C++ open source dont ce moteur est issu : 4000 tournois simulés, 25381 rondes ; tous les appariements et couleurs sont identiques.
 - **Cas de test publiés** : tous les cas du système néerlandais distribués avec bbpPairings sont réussis.
@@ -82,5 +84,12 @@ Comparaison avec bbpPairings sur un MacBook à puce Apple, sur 49 rondes de 64 �
 *Figure 5. Part des rondes aux appariements identiques : comparaison avec bbpPairings (à gauche) et son vérificateur (à droite)*
 
 Ce moteur n’est ni approuvé ni certifié par la FIDE.
+
+## Références
+
+1. FIDE. *FIDE Handbook*, C.04.3: FIDE (Dutch) System.
+2. J. Edmonds. Paths, trees, and flowers. *Canadian Journal of Mathematics*, 17:449–467, 1965.
+3. J. Bierema. [bbpPairings](https://github.com/BieremaBoyzProgramming/bbpPairings), a Swiss-system chess tournament engine.
+4. Ason Chess Manager. [White paper](https://github.com/0x1428571429/Ason-Chess-Manager/blob/main/docs/whitepaper.md) and benchmark data.
 
 [Documentation complète (en anglais)](../../README.md)

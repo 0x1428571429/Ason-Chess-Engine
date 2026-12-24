@@ -25,9 +25,11 @@
 [日本語](ja.md) ·
 [한국어](ko.md)
 
+## Abstrakt
+
 Ason-Chess-Engine je losovací engine s otevřeným zdrojovým kódem pro šachové turnaje. Implementuje holandský systém FIDE (C.04.3) a určuje dvojice a barvy v každém kole. Nejde o engine hrající šachy.
 
-## Vlastnosti
+## 1. Vlastnosti
 
 - **Přesná optimalizace.** Kritéria holandského systému jsou v oficiálním pořadí priorit zakódována do jediné váhy pro každou možnou dvojici. Losování kola je dáno párováním s maximální vahou, které se počítá přírůstkovou variantou Edmondsova algoritmu.
 - **Přenositelnost.** Napsán v jazyce Rust, bez externích závislostí. Stejný kód běží v desktopových aplikacích a po překladu do WebAssembly i ve webových prohlížečích. Veškeré výpočty probíhají lokálně; server není zapotřebí.
@@ -36,7 +38,7 @@ Ason-Chess-Engine je losovací engine s otevřeným zdrojovým kódem pro šacho
 - **Podpora rozhodčího.** Uvádí barevnou preferenci a plavání každého hráče ke kontrole a vytváří data TRF pro jiné losovací programy.
 - **Licence.** Apache License 2.0, která umožňuje komerční využití.
 
-## Výkon
+## 2. Výkon
 
 Srovnání s bbpPairings na počítači MacBook s procesorem Apple, celkem 49 kol se 64 až 2000 hráči. Losování bylo shodné ve všech 49 kolech a tento engine byl v každém z nich rychlejší. V nejpomalejším kole pro každý počet hráčů činilo zrychlení 2.6 až 8.3násobek.
 
@@ -68,7 +70,7 @@ Srovnání s bbpPairings na počítači MacBook s procesorem Apple, celkem 49 ko
 
 *Obrázek 4. Zrychlení oproti bbpPairings v prvním kole, podle počtu hráčů*
 
-## Ověření
+## 3. Ověření
 
 - **Srovnání s bbpPairings**, enginem v C++ s otevřeným zdrojovým kódem, ze kterého byl tento engine převeden: 4000 simulovaných turnajů, 25381 kol; všechny dvojice i barvy shodné.
 - **Zveřejněné testovací případy**: všechny případy holandského systému šířené s bbpPairings jsou splněny.
@@ -82,5 +84,12 @@ Srovnání s bbpPairings na počítači MacBook s procesorem Apple, celkem 49 ko
 *Obrázek 5. Podíl kol se shodným losováním: srovnání s bbpPairings (vlevo) a jeho kontrolní program (vpravo)*
 
 Tento engine není schválen ani certifikován FIDE.
+
+## Literatura
+
+1. FIDE. *FIDE Handbook*, C.04.3: FIDE (Dutch) System.
+2. J. Edmonds. Paths, trees, and flowers. *Canadian Journal of Mathematics*, 17:449–467, 1965.
+3. J. Bierema. [bbpPairings](https://github.com/BieremaBoyzProgramming/bbpPairings), a Swiss-system chess tournament engine.
+4. Ason Chess Manager. [White paper](https://github.com/0x1428571429/Ason-Chess-Manager/blob/main/docs/whitepaper.md) and benchmark data.
 
 [Úplná dokumentace (v angličtině)](../../README.md)

@@ -25,9 +25,11 @@
 [日本語](ja.md) ·
 [한국어](ko.md)
 
+## Samenvatting
+
 Ason-Chess-Engine is een opensource-indelingsengine voor schaaktoernooien. De engine implementeert het Nederlandse systeem van de FIDE (C.04.3) en bepaalt de indeling en kleuren van elke ronde. Het is geen schaakspelende engine.
 
-## Kenmerken
+## 1. Kenmerken
 
 - **Exacte optimalisatie.** De criteria van het Nederlandse systeem worden in hun officiële volgorde van prioriteit gecodeerd in één gewicht per mogelijke partij. De indeling volgt uit een koppeling met maximaal gewicht, berekend met een incrementele vorm van het algoritme van Edmonds.
 - **Overdraagbaarheid.** Geschreven in Rust, zonder externe afhankelijkheden. Dezelfde code werkt in desktopprogramma’s en, gecompileerd naar WebAssembly, in webbrowsers. Alle berekeningen vinden lokaal plaats; een server is niet vereist.
@@ -36,7 +38,7 @@ Ason-Chess-Engine is een opensource-indelingsengine voor schaaktoernooien. De en
 - **Ondersteuning voor arbiters.** Vermeldt de kleurvoorkeur en floats van elke speler ter controle en levert TRF-gegevens voor andere indelingsprogramma’s.
 - **Licentie.** Apache License 2.0; commercieel gebruik is toegestaan.
 
-## Prestaties
+## 2. Prestaties
 
 Vergelijking met bbpPairings op een MacBook met Apple-processor, over 49 ronden met 64 tot 2000 spelers. De indelingen waren in alle 49 ronden identiek en deze engine was in elke ronde sneller. In de traagste ronde per aantal spelers lag de versnellingsfactor tussen 2.6 en 8.3.
 
@@ -68,7 +70,7 @@ Vergelijking met bbpPairings op een MacBook met Apple-processor, over 49 ronden 
 
 *Figuur 4. Versnelling ten opzichte van bbpPairings in de eerste ronde, per aantal spelers*
 
-## Verificatie
+## 3. Verificatie
 
 - **Vergelijking met bbpPairings**, de opensource-engine in C++ waaruit deze engine is overgezet: 4000 gesimuleerde toernooien, 25381 ronden; alle indelingen en kleuren identiek.
 - **Gepubliceerde testgevallen**: alle met bbpPairings verspreide testgevallen van het Nederlandse systeem slagen.
@@ -82,5 +84,12 @@ Vergelijking met bbpPairings op een MacBook met Apple-processor, over 49 ronden 
 *Figuur 5. Aandeel ronden met identieke indeling: vergelijking met bbpPairings (links) en het controleprogramma ervan (rechts)*
 
 Deze engine is niet erkend of gecertificeerd door de FIDE.
+
+## Literatuur
+
+1. FIDE. *FIDE Handbook*, C.04.3: FIDE (Dutch) System.
+2. J. Edmonds. Paths, trees, and flowers. *Canadian Journal of Mathematics*, 17:449–467, 1965.
+3. J. Bierema. [bbpPairings](https://github.com/BieremaBoyzProgramming/bbpPairings), a Swiss-system chess tournament engine.
+4. Ason Chess Manager. [White paper](https://github.com/0x1428571429/Ason-Chess-Manager/blob/main/docs/whitepaper.md) and benchmark data.
 
 [Volledige documentatie (Engels)](../../README.md)

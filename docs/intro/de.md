@@ -25,9 +25,11 @@
 [日本語](ja.md) ·
 [한국어](ko.md)
 
+## Zusammenfassung
+
 Ason-Chess-Engine ist eine quelloffene Auslosungs-Engine für Schachturniere. Sie implementiert das niederländische System der FIDE (C.04.3) und bestimmt Paarungen und Farben jeder Runde. Sie ist keine Schach spielende Engine.
 
-## Merkmale
+## 1. Merkmale
 
 - **Exakte Optimierung.** Die Kriterien des niederländischen Systems werden in ihrer offiziellen Rangfolge in einem einzigen Gewicht je möglicher Paarung kodiert. Die Auslosung ergibt sich aus einem Matching maximalen Gewichts, berechnet mit einer inkrementellen Form des Algorithmus von Edmonds.
 - **Portabilität.** In Rust geschrieben, ohne externe Abhängigkeiten. Derselbe Code läuft in Desktop-Anwendungen und, zu WebAssembly kompiliert, in Webbrowsern. Alle Berechnungen erfolgen lokal; ein Server ist nicht erforderlich.
@@ -36,7 +38,7 @@ Ason-Chess-Engine ist eine quelloffene Auslosungs-Engine für Schachturniere. Si
 - **Unterstützung für Schiedsrichter.** Gibt Farbpräferenz und Floats jedes Spielers zur Prüfung aus und erzeugt TRF-Daten für andere Auslosungsprogramme.
 - **Lizenz.** Apache License 2.0; die kommerzielle Nutzung ist gestattet.
 
-## Leistung
+## 2. Leistung
 
 Vergleich mit bbpPairings auf einem MacBook mit Apple-Prozessor über 49 Runden mit 64 bis 2000 Spielern. Die Paarungen stimmten in allen 49 Runden überein, und diese Engine war in jeder davon schneller. In der langsamsten Runde je Teilnehmerzahl lag der Beschleunigungsfaktor zwischen 2.6 und 8.3.
 
@@ -68,7 +70,7 @@ Vergleich mit bbpPairings auf einem MacBook mit Apple-Prozessor über 49 Runden 
 
 *Abbildung 4. Beschleunigung gegenüber bbpPairings in der ersten Runde, nach Spielerzahl*
 
-## Verifikation
+## 3. Verifikation
 
 - **Vergleich mit bbpPairings**, der quelloffenen C++-Engine, aus der diese Engine portiert wurde: 4000 simulierte Turniere, 25381 Runden; alle Paarungen und Farben identisch.
 - **Veröffentlichte Testfälle**: Alle mit bbpPairings verteilten Testfälle des niederländischen Systems werden bestanden.
@@ -82,5 +84,12 @@ Vergleich mit bbpPairings auf einem MacBook mit Apple-Prozessor über 49 Runden 
 *Abbildung 5. Anteil der Runden mit identischen Paarungen: Vergleich mit bbpPairings (links) und dessen Prüfprogramm (rechts)*
 
 Diese Engine ist von der FIDE weder anerkannt noch zertifiziert.
+
+## Literatur
+
+1. FIDE. *FIDE Handbook*, C.04.3: FIDE (Dutch) System.
+2. J. Edmonds. Paths, trees, and flowers. *Canadian Journal of Mathematics*, 17:449–467, 1965.
+3. J. Bierema. [bbpPairings](https://github.com/BieremaBoyzProgramming/bbpPairings), a Swiss-system chess tournament engine.
+4. Ason Chess Manager. [White paper](https://github.com/0x1428571429/Ason-Chess-Manager/blob/main/docs/whitepaper.md) and benchmark data.
 
 [Vollständige Dokumentation (Englisch)](../../README.md)

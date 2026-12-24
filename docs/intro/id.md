@@ -25,9 +25,11 @@
 [日本語](ja.md) ·
 [한국어](ko.md)
 
+## Abstrak
+
 Ason-Chess-Engine adalah mesin penyusun pasangan sumber terbuka untuk turnamen catur. Mesin ini menerapkan sistem Belanda FIDE (C.04.3) serta menentukan pasangan dan warna pada setiap babak. Mesin ini bukan mesin yang bermain catur.
 
-## Fitur
+## 1. Fitur
 
 - **Optimasi eksak.** Kriteria sistem Belanda dikodekan, menurut urutan prioritas resminya, dalam satu bobot untuk setiap pasangan yang mungkin. Pasangan babak diperoleh dari pencocokan berbobot maksimum yang dihitung dengan bentuk inkremental algoritma Edmonds.
 - **Portabilitas.** Ditulis dalam Rust, tanpa dependensi eksternal. Kode yang sama berjalan di aplikasi desktop dan, setelah dikompilasi ke WebAssembly, di peramban web. Seluruh perhitungan dilakukan secara lokal; server tidak diperlukan.
@@ -36,7 +38,7 @@ Ason-Chess-Engine adalah mesin penyusun pasangan sumber terbuka untuk turnamen c
 - **Dukungan bagi wasit.** Melaporkan preferensi warna dan float setiap pemain untuk verifikasi, serta menghasilkan data TRF untuk program penyusun pasangan lain.
 - **Lisensi.** Apache License 2.0, yang mengizinkan penggunaan komersial.
 
-## Kinerja
+## 2. Kinerja
 
 Perbandingan dengan bbpPairings pada MacBook berprosesor Apple, dalam 49 babak dengan 64 hingga 2000 pemain. Pasangan yang dihasilkan identik pada seluruh 49 babak, dan mesin ini lebih cepat pada setiap babak. Pada babak paling lambat untuk setiap jumlah pemain, percepatannya antara 2.6 dan 8.3 kali.
 
@@ -68,7 +70,7 @@ Perbandingan dengan bbpPairings pada MacBook berprosesor Apple, dalam 49 babak d
 
 *Gambar 4. Percepatan terhadap bbpPairings pada babak pertama, menurut jumlah pemain*
 
-## Verifikasi
+## 3. Verifikasi
 
 - **Perbandingan dengan bbpPairings**, mesin C++ sumber terbuka yang menjadi asal mesin ini: 4000 turnamen simulasi, 25381 babak; semua pasangan dan warna identik.
 - **Kasus uji yang dipublikasikan**: semua kasus uji sistem Belanda yang disertakan dalam bbpPairings lulus.
@@ -82,5 +84,12 @@ Perbandingan dengan bbpPairings pada MacBook berprosesor Apple, dalam 49 babak d
 *Gambar 5. Proporsi babak dengan pasangan identik: perbandingan dengan bbpPairings (kiri) dan program pemeriksanya (kanan)*
 
 Mesin ini tidak didukung atau disertifikasi oleh FIDE.
+
+## Daftar pustaka
+
+1. FIDE. *FIDE Handbook*, C.04.3: FIDE (Dutch) System.
+2. J. Edmonds. Paths, trees, and flowers. *Canadian Journal of Mathematics*, 17:449–467, 1965.
+3. J. Bierema. [bbpPairings](https://github.com/BieremaBoyzProgramming/bbpPairings), a Swiss-system chess tournament engine.
+4. Ason Chess Manager. [White paper](https://github.com/0x1428571429/Ason-Chess-Manager/blob/main/docs/whitepaper.md) and benchmark data.
 
 [Dokumentasi lengkap (dalam bahasa Inggris)](../../README.md)

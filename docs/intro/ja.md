@@ -25,9 +25,11 @@
 **日本語** ·
 [한국어](ko.md)
 
+## 要旨
+
 Ason-Chess-Engine は、チェス大会のためのオープンソースの組み合わせエンジンです。FIDE ダッチ方式（C.04.3）を実装し、各ラウンドの対戦と色を決定します。チェスを指すエンジンではありません。
 
-## 特長
+## 1. 特長
 
 - **厳密な最適化。** ダッチ方式の各基準を、公式の優先順位に従い、可能な対戦ごとに単一の重みへ符号化します。ラウンドの組み合わせは、Edmonds のアルゴリズムの増分型により計算した最大重みマッチングから得られます。
 - **移植性。** Rust で記述され、外部依存はありません。同一のコードがデスクトップアプリケーションで動作し、WebAssembly にコンパイルすることで Web ブラウザーでも動作します。計算はすべてローカルで行われ、サーバーは不要です。
@@ -36,7 +38,7 @@ Ason-Chess-Engine は、チェス大会のためのオープンソースの組�
 - **審判への支援。** 検証のために各選手の色の優先度とフロートを出力し、他の組み合わせソフトウェア向けの TRF データを生成します。
 - **ライセンス。** Apache License 2.0。商用利用が可能です。
 
-## 性能
+## 2. 性能
 
 Apple プロセッサ搭載の MacBook において、64～2000 人、合計 49 ラウンドで bbpPairings と比較しました。49 ラウンドすべてで組み合わせは一致し、いずれのラウンドでも本エンジンの方が高速でした。各規模で最も時間を要したラウンドの高速化率は 2.6～8.3 倍です。
 
@@ -68,7 +70,7 @@ Apple プロセッサ搭載の MacBook において、64～2000 人、合計 49 
 
 *図 4　第 1 ラウンドの bbpPairings に対する高速化率（参加人数別）*
 
-## 検証
+## 3. 検証
 
 - **bbpPairings との比較**（本エンジンの移植元であるオープンソースの C++ エンジン）：模擬大会 4000、25381 ラウンドにおいて、対戦と色はすべて一致しました。
 - **公開テストケース**：bbpPairings に同梱されたダッチ方式のテストケースにすべて合格しています。
@@ -82,5 +84,12 @@ Apple プロセッサ搭載の MacBook において、64～2000 人、合計 49 
 *図 5　組み合わせが一致したラウンドの割合：bbpPairings との比較（左）、その検査プログラムによる確認（右）*
 
 本エンジンは FIDE の承認または認証を受けていません。
+
+## 参考文献
+
+1. FIDE. *FIDE Handbook*, C.04.3: FIDE (Dutch) System.
+2. J. Edmonds. Paths, trees, and flowers. *Canadian Journal of Mathematics*, 17:449–467, 1965.
+3. J. Bierema. [bbpPairings](https://github.com/BieremaBoyzProgramming/bbpPairings), a Swiss-system chess tournament engine.
+4. Ason Chess Manager. [White paper](https://github.com/0x1428571429/Ason-Chess-Manager/blob/main/docs/whitepaper.md) and benchmark data.
 
 [詳細な文書（英語）](../../README.md)

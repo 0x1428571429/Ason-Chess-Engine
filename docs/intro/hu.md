@@ -25,9 +25,11 @@
 [日本語](ja.md) ·
 [한국어](ko.md)
 
+## Kivonat
+
 Az Ason-Chess-Engine nyílt forráskódú párosítómotor sakkversenyekhez. A FIDE holland rendszerét (C.04.3) valósítja meg, és meghatározza az egyes fordulók párosítását és színeit. Nem sakkozó motor.
 
-## Jellemzők
+## 1. Jellemzők
 
 - **Pontos optimalizálás.** A holland rendszer szempontjai hivatalos fontossági sorrendjükben egyetlen súlyba vannak kódolva minden lehetséges párnál. A forduló párosítását maximális súlyú párosítás adja, amelyet Edmonds algoritmusának inkrementális változata számít ki.
 - **Hordozhatóság.** Rust nyelven készült, külső függőségek nélkül. Ugyanaz a kód fut asztali alkalmazásokban és WebAssembly formára fordítva webböngészőkben. Minden számítás helyben történik; kiszolgáló nem szükséges.
@@ -36,7 +38,7 @@ Az Ason-Chess-Engine nyílt forráskódú párosítómotor sakkversenyekhez. A F
 - **Versenybírói támogatás.** Ellenőrzés céljából megadja minden játékos színpreferenciáját és lebegését, és TRF-adatokat állít elő más párosítóprogramok számára.
 - **Licenc.** Apache License 2.0, amely engedélyezi a kereskedelmi felhasználást.
 
-## Teljesítmény
+## 2. Teljesítmény
 
 Összehasonlítás a bbpPairings programmal Apple processzoros MacBookon, 49 fordulóban, 64–2000 játékossal. A párosítások mind a 49 fordulóban megegyeztek, és ez a motor mindegyikben gyorsabb volt. Az egyes létszámok leglassabb fordulójában a gyorsulás 2.6 és 8.3 közötti volt.
 
@@ -68,7 +70,7 @@ Az Ason-Chess-Engine nyílt forráskódú párosítómotor sakkversenyekhez. A F
 
 *4. ábra. Gyorsulás a bbpPairings programhoz képest az első fordulóban, játékosszám szerint*
 
-## Ellenőrzés
+## 3. Ellenőrzés
 
 - **Összehasonlítás a bbpPairings programmal**, azzal a nyílt forráskódú C++ motorral, amelyből ezt a motort átültették: 4000 szimulált verseny, 25381 forduló; minden pár és szín azonos.
 - **Közzétett tesztesetek**: a bbpPairings programmal terjesztett összes holland rendszerű teszteset sikeres.
@@ -82,5 +84,12 @@ Az Ason-Chess-Engine nyílt forráskódú párosítómotor sakkversenyekhez. A F
 *5. ábra. Az azonos párosítású fordulók aránya: összehasonlítás a bbpPairings programmal (balra) és annak ellenőrző programja (jobbra)*
 
 A motort a FIDE nem hagyta jóvá és nem tanúsította.
+
+## Irodalom
+
+1. FIDE. *FIDE Handbook*, C.04.3: FIDE (Dutch) System.
+2. J. Edmonds. Paths, trees, and flowers. *Canadian Journal of Mathematics*, 17:449–467, 1965.
+3. J. Bierema. [bbpPairings](https://github.com/BieremaBoyzProgramming/bbpPairings), a Swiss-system chess tournament engine.
+4. Ason Chess Manager. [White paper](https://github.com/0x1428571429/Ason-Chess-Manager/blob/main/docs/whitepaper.md) and benchmark data.
 
 [Teljes dokumentáció (angol nyelven)](../../README.md)

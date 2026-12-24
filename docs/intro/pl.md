@@ -25,9 +25,11 @@
 [日本語](ja.md) ·
 [한국어](ko.md)
 
+## Streszczenie
+
 Ason-Chess-Engine to silnik kojarzeń o otwartym kodzie źródłowym przeznaczony dla turniejów szachowych. Realizuje system holenderski FIDE (C.04.3) i wyznacza pary oraz kolory w każdej rundzie. Nie jest silnikiem grającym w szachy.
 
-## Właściwości
+## 1. Właściwości
 
 - **Dokładna optymalizacja.** Kryteria systemu holenderskiego są kodowane, w oficjalnej kolejności ważności, w jednej wadze dla każdej możliwej pary. Kojarzenie rundy wyznacza skojarzenie o maksymalnej wadze, obliczane przyrostową odmianą algorytmu Edmondsa.
 - **Przenośność.** Napisany w języku Rust, bez zewnętrznych zależności. Ten sam kod działa w aplikacjach desktopowych oraz, po kompilacji do WebAssembly, w przeglądarkach. Wszystkie obliczenia są wykonywane lokalnie; serwer nie jest wymagany.
@@ -36,7 +38,7 @@ Ason-Chess-Engine to silnik kojarzeń o otwartym kodzie źródłowym przeznaczon
 - **Wsparcie dla sędziego.** Podaje preferencję koloru i spływy każdego gracza do weryfikacji oraz tworzy dane TRF dla innych programów kojarzących.
 - **Licencja.** Apache License 2.0, zezwalająca na użytek komercyjny.
 
-## Wydajność
+## 2. Wydajność
 
 Porównanie z bbpPairings na komputerze MacBook z procesorem Apple, w 49 rundach od 64 do 2000 graczy. Kojarzenia były identyczne we wszystkich 49 rundach, a ten silnik był szybszy w każdej z nich. Dla najwolniejszej rundy przy każdej liczbie graczy przyspieszenie wyniosło od 2.6 do 8.3 raza.
 
@@ -68,7 +70,7 @@ Porównanie z bbpPairings na komputerze MacBook z procesorem Apple, w 49 rundach
 
 *Rysunek 4. Przyspieszenie względem bbpPairings w pierwszej rundzie, według liczby graczy*
 
-## Weryfikacja
+## 3. Weryfikacja
 
 - **Porównanie z bbpPairings**, silnikiem C++ o otwartym kodzie, z którego przeniesiono ten silnik: 4000 symulowanych turniejów, 25381 rund; wszystkie pary i kolory identyczne.
 - **Opublikowane przypadki testowe**: wszystkie przypadki systemu holenderskiego rozpowszechniane z bbpPairings są zaliczane.
@@ -82,5 +84,12 @@ Porównanie z bbpPairings na komputerze MacBook z procesorem Apple, w 49 rundach
 *Rysunek 5. Udział rund z identycznymi kojarzeniami: porównanie z bbpPairings (po lewej) i jego program kontrolny (po prawej)*
 
 Silnik nie jest zatwierdzony ani certyfikowany przez FIDE.
+
+## Bibliografia
+
+1. FIDE. *FIDE Handbook*, C.04.3: FIDE (Dutch) System.
+2. J. Edmonds. Paths, trees, and flowers. *Canadian Journal of Mathematics*, 17:449–467, 1965.
+3. J. Bierema. [bbpPairings](https://github.com/BieremaBoyzProgramming/bbpPairings), a Swiss-system chess tournament engine.
+4. Ason Chess Manager. [White paper](https://github.com/0x1428571429/Ason-Chess-Manager/blob/main/docs/whitepaper.md) and benchmark data.
 
 [Pełna dokumentacja (w języku angielskim)](../../README.md)

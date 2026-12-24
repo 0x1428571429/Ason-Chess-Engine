@@ -25,9 +25,11 @@
 [日本語](ja.md) ·
 [한국어](ko.md)
 
+## Özet
+
 Ason-Chess-Engine, satranç turnuvaları için açık kaynaklı bir eşleştirme motorudur. FIDE Hollanda sistemini (C.04.3) uygular ve her turun eşleşmelerini ve renklerini belirler. Satranç oynayan bir motor değildir.
 
-## Özellikler
+## 1. Özellikler
 
 - **Kesin eniyileme.** Hollanda sisteminin ölçütleri, resmî öncelik sırasıyla, olası her eşleşme için tek bir ağırlıkta kodlanır. Turun eşleştirmesi, Edmonds algoritmasının artımlı bir biçimiyle hesaplanan en büyük ağırlıklı eşlemeden elde edilir.
 - **Taşınabilirlik.** Rust ile yazılmıştır, dış bağımlılığı yoktur. Aynı kod masaüstü uygulamalarında ve WebAssembly olarak derlendiğinde web tarayıcılarında çalışır. Tüm hesaplamalar yerel olarak yapılır; sunucu gerekmez.
@@ -36,7 +38,7 @@ Ason-Chess-Engine, satranç turnuvaları için açık kaynaklı bir eşleştirme
 - **Hakem desteği.** Denetim için her oyuncunun renk tercihini ve kaymalarını bildirir, diğer eşleştirme programları için TRF verisi üretir.
 - **Lisans.** Ticari kullanıma izin veren Apache License 2.0.
 
-## Başarım
+## 2. Başarım
 
 bbpPairings ile karşılaştırma, Apple işlemcili bir MacBook üzerinde, 64 ile 2000 arası oyuncuyla toplam 49 turda yapılmıştır. Eşleşmeler 49 turun tamamında aynıdır ve bu motor her turda daha hızlıdır. Her oyuncu sayısındaki en yavaş turda hızlanma 2.6 ile 8.3 kat arasındadır.
 
@@ -68,7 +70,7 @@ bbpPairings ile karşılaştırma, Apple işlemcili bir MacBook üzerinde, 64 il
 
 *Şekil 4. İlk turda bbpPairings’e göre hızlanma, oyuncu sayısına göre*
 
-## Doğrulama
+## 3. Doğrulama
 
 - **bbpPairings ile karşılaştırma** (bu motorun uyarlandığı açık kaynaklı C++ motoru): 4000 simüle turnuva, 25381 tur; tüm eşleşmeler ve renkler aynıdır.
 - **Yayımlanmış testler**: bbpPairings ile dağıtılan tüm Hollanda sistemi testleri başarılıdır.
@@ -82,5 +84,12 @@ bbpPairings ile karşılaştırma, Apple işlemcili bir MacBook üzerinde, 64 il
 *Şekil 5. Aynı eşleştirmeye sahip turların oranı: bbpPairings ile karşılaştırma (solda) ve onun denetim programı (sağda)*
 
 Bu motor FIDE tarafından onaylanmamış ve sertifikalandırılmamıştır.
+
+## Kaynakça
+
+1. FIDE. *FIDE Handbook*, C.04.3: FIDE (Dutch) System.
+2. J. Edmonds. Paths, trees, and flowers. *Canadian Journal of Mathematics*, 17:449–467, 1965.
+3. J. Bierema. [bbpPairings](https://github.com/BieremaBoyzProgramming/bbpPairings), a Swiss-system chess tournament engine.
+4. Ason Chess Manager. [White paper](https://github.com/0x1428571429/Ason-Chess-Manager/blob/main/docs/whitepaper.md) and benchmark data.
 
 [Tüm belgeler (İngilizce)](../../README.md)

@@ -25,9 +25,11 @@
 [日本語](ja.md) ·
 [한국어](ko.md)
 
+## Sammanfattning
+
 Ason-Chess-Engine är en lottningsmotor med öppen källkod för schackturneringar. Den implementerar FIDE:s holländska system (C.04.3) och bestämmer par och färger i varje rond. Den är inte en motor som spelar schack.
 
-## Egenskaper
+## 1. Egenskaper
 
 - **Exakt optimering.** Det holländska systemets kriterier kodas i officiell prioritetsordning i en enda vikt för varje möjligt par. Rondens lottning erhålls genom en matchning med maximal vikt, beräknad med en inkrementell form av Edmonds algoritm.
 - **Portabilitet.** Skriven i Rust, utan externa beroenden. Samma kod körs i skrivbordsprogram och, kompilerad till WebAssembly, i webbläsare. Alla beräkningar sker lokalt; ingen server krävs.
@@ -36,7 +38,7 @@ Ason-Chess-Engine är en lottningsmotor med öppen källkod för schackturnering
 - **Stöd för domaren.** Redovisar varje spelares färgpreferens och flyt för kontroll och skapar TRF-data för andra lottningsprogram.
 - **Licens.** Apache License 2.0, som tillåter kommersiell användning.
 
-## Prestanda
+## 2. Prestanda
 
 Jämförelse med bbpPairings på en MacBook med Apple-processor, över 49 ronder med 64 till 2000 spelare. Lottningen var identisk i alla 49 ronder och denna motor var snabbare i var och en av dem. I den långsammaste ronden för varje spelarantal var uppsnabbningen mellan 2.6 och 8.3 gånger.
 
@@ -68,7 +70,7 @@ Jämförelse med bbpPairings på en MacBook med Apple-processor, över 49 ronder
 
 *Figur 4. Uppsnabbning jämfört med bbpPairings i den första ronden, efter antal spelare*
 
-## Verifiering
+## 3. Verifiering
 
 - **Jämförelse med bbpPairings**, den C++-motor med öppen källkod som denna motor är porterad från: 4000 simulerade turneringar, 25381 ronder; alla par och färger identiska.
 - **Publicerade testfall**: alla testfall för det holländska systemet som distribueras med bbpPairings godkänns.
@@ -82,5 +84,12 @@ Jämförelse med bbpPairings på en MacBook med Apple-processor, över 49 ronder
 *Figur 5. Andel ronder med identisk lottning: jämförelse med bbpPairings (vänster) och dess kontrollprogram (höger)*
 
 Motorn är varken godkänd eller certifierad av FIDE.
+
+## Referenser
+
+1. FIDE. *FIDE Handbook*, C.04.3: FIDE (Dutch) System.
+2. J. Edmonds. Paths, trees, and flowers. *Canadian Journal of Mathematics*, 17:449–467, 1965.
+3. J. Bierema. [bbpPairings](https://github.com/BieremaBoyzProgramming/bbpPairings), a Swiss-system chess tournament engine.
+4. Ason Chess Manager. [White paper](https://github.com/0x1428571429/Ason-Chess-Manager/blob/main/docs/whitepaper.md) and benchmark data.
 
 [Fullständig dokumentation (på engelska)](../../README.md)

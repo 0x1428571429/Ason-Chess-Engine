@@ -25,9 +25,11 @@
 [日本語](ja.md) ·
 [한국어](ko.md)
 
+## Sommario
+
 Ason-Chess-Engine è un motore di abbinamento open source per tornei di scacchi. Implementa il sistema olandese della FIDE (C.04.3) e determina gli abbinamenti e i colori di ogni turno. Non è un motore di gioco.
 
-## Caratteristiche
+## 1. Caratteristiche
 
 - **Ottimizzazione esatta.** I criteri del sistema olandese sono codificati, nel loro ordine ufficiale di priorità, in un unico peso per ogni coppia possibile. L’abbinamento del turno si ottiene con un accoppiamento di peso massimo, mediante una versione incrementale dell’algoritmo di Edmonds.
 - **Portabilità.** Scritto in Rust, senza dipendenze esterne. Lo stesso codice funziona nelle applicazioni desktop e, compilato in WebAssembly, nei browser. Tutti i calcoli sono locali; non è richiesto alcun server.
@@ -36,7 +38,7 @@ Ason-Chess-Engine è un motore di abbinamento open source per tornei di scacchi.
 - **Supporto all’arbitro.** Riporta la preferenza di colore e i float di ogni giocatore per la verifica e produce dati TRF per altri programmi di abbinamento.
 - **Licenza.** Apache License 2.0, che consente l’uso commerciale.
 
-## Prestazioni
+## 2. Prestazioni
 
 Confronto con bbpPairings su un MacBook con processore Apple, su 49 turni con un numero di giocatori da 64 a 2000. Gli abbinamenti sono risultati identici in tutti i 49 turni e questo motore è stato più veloce in ciascuno di essi. Nel turno più lento di ogni dimensione, il fattore di accelerazione è compreso tra 2.6 e 8.3.
 
@@ -68,7 +70,7 @@ Confronto con bbpPairings su un MacBook con processore Apple, su 49 turni con un
 
 *Figura 4. Accelerazione rispetto a bbpPairings nel primo turno, per numero di giocatori*
 
-## Verifica
+## 3. Verifica
 
 - **Confronto con bbpPairings**, il motore C++ open source da cui deriva questo motore: 4000 tornei simulati, 25381 turni; tutti gli abbinamenti e i colori identici.
 - **Casi di test pubblicati**: tutti i casi del sistema olandese distribuiti con bbpPairings sono superati.
@@ -82,5 +84,12 @@ Confronto con bbpPairings su un MacBook con processore Apple, su 49 turni con un
 *Figura 5. Quota di turni con abbinamenti identici: confronto con bbpPairings (a sinistra) e il suo verificatore (a destra)*
 
 Questo motore non è approvato né certificato dalla FIDE.
+
+## Riferimenti bibliografici
+
+1. FIDE. *FIDE Handbook*, C.04.3: FIDE (Dutch) System.
+2. J. Edmonds. Paths, trees, and flowers. *Canadian Journal of Mathematics*, 17:449–467, 1965.
+3. J. Bierema. [bbpPairings](https://github.com/BieremaBoyzProgramming/bbpPairings), a Swiss-system chess tournament engine.
+4. Ason Chess Manager. [White paper](https://github.com/0x1428571429/Ason-Chess-Manager/blob/main/docs/whitepaper.md) and benchmark data.
 
 [Documentazione completa (in inglese)](../../README.md)

@@ -25,9 +25,11 @@
 [日本語](ja.md) ·
 [한국어](ko.md)
 
+## Rezumat
+
 Ason-Chess-Engine este un motor de împerechere open source pentru turnee de șah. Implementează sistemul olandez al FIDE (C.04.3) și stabilește perechile și culorile fiecărei runde. Nu este un motor care joacă șah.
 
-## Caracteristici
+## 1. Caracteristici
 
 - **Optimizare exactă.** Criteriile sistemului olandez sunt codificate, în ordinea oficială de prioritate, într-o singură pondere pentru fiecare pereche posibilă. Împerecherea rundei se obține printr-un cuplaj de pondere maximă, calculat cu o variantă incrementală a algoritmului lui Edmonds.
 - **Portabilitate.** Scris în Rust, fără dependențe externe. Același cod rulează în aplicații desktop și, compilat în WebAssembly, în browsere. Toate calculele sunt locale; nu este necesar un server.
@@ -36,7 +38,7 @@ Ason-Chess-Engine este un motor de împerechere open source pentru turnee de șa
 - **Sprijin pentru arbitru.** Prezintă preferința de culoare și flotările fiecărui jucător pentru verificare și generează date TRF pentru alte programe de împerechere.
 - **Licență.** Apache License 2.0, care permite utilizarea comercială.
 
-## Performanță
+## 2. Performanță
 
 Comparație cu bbpPairings pe un MacBook cu procesor Apple, în 49 de runde cu 64 până la 2000 de jucători. Împerecherile au fost identice în toate cele 49 de runde, iar acest motor a fost mai rapid în fiecare dintre ele. În cea mai lentă rundă pentru fiecare număr de jucători, factorul de accelerare a fost între 2.6 și 8.3.
 
@@ -68,7 +70,7 @@ Comparație cu bbpPairings pe un MacBook cu procesor Apple, în 49 de runde cu 6
 
 *Figura 4. Accelerarea față de bbpPairings în prima rundă, după numărul de jucători*
 
-## Verificare
+## 3. Verificare
 
 - **Comparație cu bbpPairings**, motorul C++ open source din care a fost portat acest motor: 4000 de turnee simulate, 25381 de runde; toate perechile și culorile identice.
 - **Cazuri de test publicate**: toate cazurile sistemului olandez distribuite cu bbpPairings sunt trecute.
@@ -82,5 +84,12 @@ Comparație cu bbpPairings pe un MacBook cu procesor Apple, în 49 de runde cu 6
 *Figura 5. Ponderea rundelor cu împerecheri identice: comparația cu bbpPairings (stânga) și verificatorul acestuia (dreapta)*
 
 Acest motor nu este aprobat și nici certificat de FIDE.
+
+## Bibliografie
+
+1. FIDE. *FIDE Handbook*, C.04.3: FIDE (Dutch) System.
+2. J. Edmonds. Paths, trees, and flowers. *Canadian Journal of Mathematics*, 17:449–467, 1965.
+3. J. Bierema. [bbpPairings](https://github.com/BieremaBoyzProgramming/bbpPairings), a Swiss-system chess tournament engine.
+4. Ason Chess Manager. [White paper](https://github.com/0x1428571429/Ason-Chess-Manager/blob/main/docs/whitepaper.md) and benchmark data.
 
 [Documentația completă (în limba engleză)](../../README.md)
