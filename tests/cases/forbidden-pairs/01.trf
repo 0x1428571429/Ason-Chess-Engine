@@ -1,0 +1,9 @@
+012 Ason-Chess-Engine test case, forbidden-pairs 01
+XXR 5
+XXC white1
+BBU  0.0
+001    1      P1                                                                 0.0    1     2 w 0
+001    2      P2                                                                 1.0    2     1 b 1
+001    3      P3                                                                 0.0    3  0000 - U
+XXP 1 1
+XXP 3 3 2

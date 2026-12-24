@@ -1,0 +1,17 @@
+012 Ason-Chess-Engine test case, points-3-2-1 05
+XXR 7
+XXC black1
+BBW  3.0
+BBD  2.0
+BBL  1.0
+BBF  0.0
+001    1      P1                                                                 6.0    1  0000 - F     6 b 0     2 w =
+001    2      P2                                                                 7.0    2     5 b 1     8 w =     1 b =
+001    3      P3                                                                 4.0    3     6 w -     7 w +     8 b 0
+001    4      P4                                                                 6.0    4     7 b 1     5 w 1     6 w -
+001    5      P5                                                                 5.0    5     2 w 0     4 b 0     7 w 1
+001    6      P6                                                                 9.0    6     3 b +     1 w 1     4 b +
+001    7      P7                                                                 2.0    7     4 w 0     3 b -     5 b 0
+001    8      P8                                                                 8.0    8  0000 - U     2 b =     3 w 1
+XXP 1 8 8
+XXP 5 6

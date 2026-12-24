@@ -1,0 +1,7 @@
+012 Ason-Chess-Engine test case, acceleration 03
+XXR 7
+XXC white1
+001    1      P1                                                                 0.0    1     2 w 0
+001    2      P2                                                                 1.0    2     1 b 1
+XXA    1  1.0  1.0
+XXA    2  1.0  1.0

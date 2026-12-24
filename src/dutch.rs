@@ -544,25 +544,35 @@ impl<const N: usize> Pairer<'_, N> {
             }
             let in_group = |vertex: usize| vertex >= group_begin_vertex && vertex < next_begin_vertex;
 
-            // base[larger][smaller], for larger positions from the score group on.
+            // The weight of a pair in this bracket, for larger positions from the
+            // score group on. It is worked out again at each use: kept, these
+            // weights would take half as much memory as the matcher's own.
             let bye = Bye { score: bye_score, single_downfloater, ranks: &ranks };
-            let mut base: Vec<Vec<W<N>>> = vec![Vec::new(); bracket.len()];
-            for larger in group_begin..bracket.len() {
-                base[larger] = (0..larger)
-                    .map(|smaller| {
-                        self.edge_weight(
-                            self.player(sorted[bracket[smaller]]),
-                            self.player(sorted[bracket[larger]]),
-                            larger < next_begin,
-                            larger >= next_begin,
-                            bye,
-                        )
-                    })
-                    .collect();
+            let mut dropped: Vec<Vec<bool>> = (0..bracket.len()).map(|larger| vec![false; larger]).collect();
+            let base = |dropped: &[Vec<bool>], larger: usize, smaller: usize| {
+                if dropped[larger][smaller] {
+                    return W::ZERO;
+                }
+                self.edge_weight(
+                    self.player(sorted[bracket[smaller]]),
+                    self.player(sorted[bracket[larger]]),
+                    larger < next_begin,
+                    larger >= next_begin,
+                    bye,
+                )
+            };
+            // Two players moved down never meet: had that helped, they would have
+            // in the bracket of the lower one, for one more pair there. Weights
+            // from that bracket would count as pairs of this one, more than the
+            // fields have room for.
+            for larger in 0..group_begin {
+                for smaller in 0..larger {
+                    matcher.set_weight(bracket[larger], bracket[smaller], W::ZERO);
+                }
             }
-            for (larger, row) in base.iter().enumerate() {
-                for (smaller, weight) in row.iter().enumerate() {
-                    matcher.set_weight(bracket[larger], bracket[smaller], *weight);
+            for larger in group_begin..bracket.len() {
+                for smaller in 0..larger {
+                    matcher.set_weight(bracket[larger], bracket[smaller], base(&dropped, larger, smaller));
                 }
             }
             matcher.solve();
@@ -589,7 +599,7 @@ impl<const N: usize> Pairer<'_, N> {
                 remaining -= 1;
                 if !in_group(matching[vertex]) {
                     for opponent in group_begin..next_begin {
-                        let mut weight = base[opponent][position];
+                        let mut weight = base(&dropped, opponent, position);
                         if !weight.is_zero() {
                             weight.or_small(1);
                             matcher.set_weight(vertex, bracket[opponent], weight);
@@ -602,7 +612,7 @@ impl<const N: usize> Pairer<'_, N> {
                     matched[vertex] = true;
                     to_match -= 1;
                     for opponent in group_begin..next_begin {
-                        let mut weight = base[opponent][position];
+                        let mut weight = base(&dropped, opponent, position);
                         if !weight.is_zero() {
                             weight.or_small((next_begin - group_begin) as u64);
                             matcher.set_weight(vertex, bracket[opponent], weight.add_small(1));
@@ -620,7 +630,7 @@ impl<const N: usize> Pairer<'_, N> {
                 let mut addend = bracket.len() as u64;
                 for opponent in (group_begin..next_begin).rev() {
                     let other = bracket[opponent];
-                    let weight = base[opponent][position];
+                    let weight = base(&dropped, opponent, position);
                     if !matched[other] && !weight.is_zero() {
                         matcher.set_weight(vertex, other, weight.add_small(addend));
                         addend += 1;
@@ -661,7 +671,7 @@ impl<const N: usize> Pairer<'_, N> {
                     if opponent <= player {
                         break;
                     }
-                    let weight = ordered(base[opponent][player], index, pairs);
+                    let weight = ordered(base(&dropped, opponent, player), index, pairs);
                     matcher.set_weight(bracket[player], bracket[opponent], weight);
                 }
             }
@@ -685,7 +695,7 @@ impl<const N: usize> Pairer<'_, N> {
                 let vertex = bracket[player];
                 if paired_up(&matching, vertex) {
                     for &opponent in &remainder[i + 1..] {
-                        let weight = ordered(base[opponent][player], i, pairs);
+                        let weight = ordered(base(&dropped, opponent, player), i, pairs);
                         if !weight.is_zero() {
                             matcher.set_weight(vertex, bracket[opponent], weight.sub_small(1));
                         }
@@ -697,9 +707,9 @@ impl<const N: usize> Pairer<'_, N> {
                 left -= usize::from(exchange);
                 for &opponent in &remainder[i + 1..] {
                     if exchange {
-                        base[opponent][player] = W::ZERO;
+                        dropped[opponent][player] = true;
                     }
-                    matcher.set_weight(vertex, bracket[opponent], ordered(base[opponent][player], i, pairs));
+                    matcher.set_weight(vertex, bracket[opponent], ordered(base(&dropped, opponent, player), i, pairs));
                 }
             }
 
@@ -712,7 +722,7 @@ impl<const N: usize> Pairer<'_, N> {
                 let already = paired_up(&matching, vertex);
                 if !already {
                     for &opponent in &remainder[i + 1..] {
-                        let weight = ordered(base[opponent][player], i, pairs);
+                        let weight = ordered(base(&dropped, opponent, player), i, pairs);
                         if !weight.is_zero() {
                             matcher.set_weight(vertex, bracket[opponent], weight.add_small(1));
                         }
@@ -723,17 +733,17 @@ impl<const N: usize> Pairer<'_, N> {
                 if paired_up(&matching, vertex) {
                     left -= 1;
                     for &opponent in &remainder[..i] {
-                        base[player][opponent] = W::ZERO;
+                        dropped[player][opponent] = true;
                         matcher.set_weight(vertex, bracket[opponent], W::ZERO);
                     }
                     for opponent in next_begin..bracket.len() {
-                        base[opponent][player] = W::ZERO;
+                        dropped[opponent][player] = true;
                         matcher.set_weight(vertex, bracket[opponent], W::ZERO);
                     }
                 }
                 if !already {
                     for &opponent in &remainder[i + 1..] {
-                        matcher.set_weight(vertex, bracket[opponent], ordered(base[opponent][player], i, pairs));
+                        matcher.set_weight(vertex, bracket[opponent], ordered(base(&dropped, opponent, player), i, pairs));
                     }
                 }
                 i += 1;
@@ -745,9 +755,9 @@ impl<const N: usize> Pairer<'_, N> {
                 for &opponent in &remainder[i + 1..] {
                     let other = bracket[opponent];
                     if !paired_up(&matching, vertex) || paired_up(&matching, other) {
-                        base[opponent][player] = W::ZERO;
+                        dropped[opponent][player] = true;
                     }
-                    matcher.set_weight(vertex, other, base[opponent][player]);
+                    matcher.set_weight(vertex, other, base(&dropped, opponent, player));
                 }
             }
 
@@ -763,7 +773,7 @@ impl<const N: usize> Pairer<'_, N> {
                     if opponent <= player || matched[other] {
                         continue;
                     }
-                    let weight = base[opponent][player];
+                    let weight = base(&dropped, opponent, player);
                     if !weight.is_zero() {
                         matcher.set_weight(vertex, other, weight.add_small(addend));
                     }
@@ -778,6 +788,9 @@ impl<const N: usize> Pairer<'_, N> {
             }
 
             // Everybody left over moves on to the next bracket.
+            if group_start == n && next_begin - bracket[..next_begin].iter().filter(|&&v| matched[v]).count() > 1 {
+                return Err(Error::Engine("more than one player is left over".into()));
+            }
             single_downfloater = odd && group_start < n && bye_score >= score(group_start);
             let mut rest = Vec::new();
             let mut new_group_begin = 0;
@@ -823,10 +836,10 @@ impl<const N: usize> Pairer<'_, N> {
 }
 
 fn pair_with<const N: usize>(event: &Event, layout: Layout, sorted: &[usize]) -> Result<Vec<(usize, Option<usize>)>, Error> {
-    // The matcher stores a weight, and up to two search entries, per ordered pair.
+    // The matcher stores eight bytes per ordered pair, and `run` one per pair.
     // In u64: 8 GiB does not fit a 32-bit usize, which wrapped to 0 and refused every field.
     let limit: u64 = if usize::BITS < 64 { 2 << 30 } else { 8 << 30 };
-    if (sorted.len() as u64).pow(2).saturating_mul(3 * (N as u64 + 1) * 8) > limit {
+    if (sorted.len() as u64).pow(2).saturating_mul(9) > limit {
         return Err(Error::Engine("too many players for this build".into()));
     }
     let max = W::ones(layout.width());
@@ -862,12 +875,20 @@ pub fn pair(
         2 => pair_with::<2>(&event, layout, &sorted),
         3 => pair_with::<3>(&event, layout, &sorted),
         4 => pair_with::<4>(&event, layout, &sorted),
-        5..=6 => pair_with::<6>(&event, layout, &sorted),
-        7..=8 => pair_with::<8>(&event, layout, &sorted),
-        9..=12 => pair_with::<12>(&event, layout, &sorted),
-        13..=16 => pair_with::<16>(&event, layout, &sorted),
-        17..=24 => pair_with::<24>(&event, layout, &sorted),
-        25..=40 => pair_with::<40>(&event, layout, &sorted),
+        5 => pair_with::<5>(&event, layout, &sorted),
+        6 => pair_with::<6>(&event, layout, &sorted),
+        7 => pair_with::<7>(&event, layout, &sorted),
+        8 => pair_with::<8>(&event, layout, &sorted),
+        9 => pair_with::<9>(&event, layout, &sorted),
+        10 => pair_with::<10>(&event, layout, &sorted),
+        11 => pair_with::<11>(&event, layout, &sorted),
+        12 => pair_with::<12>(&event, layout, &sorted),
+        13..=14 => pair_with::<14>(&event, layout, &sorted),
+        15..=16 => pair_with::<16>(&event, layout, &sorted),
+        17..=20 => pair_with::<20>(&event, layout, &sorted),
+        21..=24 => pair_with::<24>(&event, layout, &sorted),
+        25..=32 => pair_with::<32>(&event, layout, &sorted),
+        33..=40 => pair_with::<40>(&event, layout, &sorted),
         _ => Err(Error::Engine("too many score groups for this build".into())),
     }?;
 

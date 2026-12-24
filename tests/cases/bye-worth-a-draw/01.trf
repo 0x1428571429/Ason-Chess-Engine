@@ -1,0 +1,8 @@
+012 Ason-Chess-Engine test case, bye-worth-a-draw 01
+XXR 5
+XXC white1
+BBU  0.5
+001    1      P1                                                                 0.5    1  0000 - U  0000 - Z
+001    2      P2                                                                 1.0    2  0000 - H  0000 - U
+XXA    1  1.0  1.0  0.5
+XXA    2  1.0  1.0  0.5

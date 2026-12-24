@@ -1,0 +1,24 @@
+012 Ason-Chess-Engine test case, first-round 08
+XXR 2
+XXC black1
+BBW  2.0
+BBD  1.0
+BBL  0.0
+BBF  0.0
+001    1      P1                                                                 0.0    1
+001    2      P2                                                                 0.0    2
+001    3      P3                                                                 0.0    3
+001    4      P4                                                                 0.0    4
+001    5      P5                                                                 0.0    5
+001    6      P6                                                                 0.0    6
+001    7      P7                                                                 0.0    7
+001    8      P8                                                                 0.0    8
+001    9      P9                                                                 0.0    9
+001   10      P10                                                                0.0   10
+001   11      P11                                                                0.0   11
+XXA    1  2.0
+XXA    2  2.0
+XXA    3  2.0
+XXA    4  2.0
+XXA    5  2.0
+XXA    6  2.0
