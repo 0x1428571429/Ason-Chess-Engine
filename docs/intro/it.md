@@ -25,60 +25,62 @@
 [日本語](ja.md) ·
 [한국어](ko.md)
 
-Un motore open source che abbina i tornei di scacchi secondo il sistema svizzero olandese della FIDE. Decide chi gioca contro chi; non gioca a scacchi.
+Ason-Chess-Engine è un motore di abbinamento open source per tornei di scacchi. Implementa il sistema olandese della FIDE (C.04.3) e determina gli abbinamenti e i colori di ogni turno. Non è un motore di gioco.
 
-## I suoi punti di forza
+## Caratteristiche
 
-- **Ottimo esatto, non per tentativi.** I criteri del sistema olandese sono codificati, nel loro ordine ufficiale di priorità, in un unico peso per ogni coppia possibile; un accoppiamento di peso massimo fornisce il turno migliore.
-- **Veloce.** Un algoritmo di Edmonds incrementale riparte dall’ultima soluzione invece di ricominciare da capo. Nelle nostre misure il turno più lento è stato da 2.6 a 8 volte più veloce che con bbpPairings: con 1000 giocatori, 5.9 s contro 49 s.
-- **Davanti in ogni turno.** Più veloce in tutti i 49 turni misurati, sempre con abbinamenti identici; nel primo turno fino a 39 volte più veloce.
-- **Funziona ovunque.** Rust puro, senza dipendenze. Lo stesso codice serve per le applicazioni desktop e, come WebAssembly, per il browser. Tutto è calcolato in locale, senza server.
-- **Fatto per tornei veri.** Accelerazione Baku, assenze, bye, coppie vietate e sistemi di punteggio come 3/1/0.
-- **Affidabile.** Lo stesso input dà sempre lo stesso abbinamento. La libreria non contiene codice unsafe e non vede mai i nomi dei giocatori.
-- **Aiuta l’arbitro.** Riporta la preferenza di colore e i float di ogni giocatore per la verifica, e scrive i dati TRF letti da altri programmi.
-- **Libero da usare.** Apache 2.0, anche per prodotti commerciali. Provato automaticamente su Linux, macOS e Windows.
+- **Ottimizzazione esatta.** I criteri del sistema olandese sono codificati, nel loro ordine ufficiale di priorità, in un unico peso per ogni coppia possibile. L’abbinamento del turno si ottiene con un accoppiamento di peso massimo, mediante una versione incrementale dell’algoritmo di Edmonds.
+- **Portabilità.** Scritto in Rust, senza dipendenze esterne. Lo stesso codice funziona nelle applicazioni desktop e, compilato in WebAssembly, nei browser. Tutti i calcoli sono locali; non è richiesto alcun server.
+- **Regole di torneo.** Supporta l’accelerazione Baku, le assenze, i bye, le coppie vietate e sistemi di punteggio configurabili come 3/1/0.
+- **Determinismo e sicurezza.** Dati identici producono sempre gli stessi abbinamenti. La libreria non contiene codice unsafe e non tratta i nomi dei giocatori.
+- **Supporto all’arbitro.** Riporta la preferenza di colore e i float di ogni giocatore per la verifica e produce dati TRF per altri programmi di abbinamento.
+- **Licenza.** Apache License 2.0, che consente l’uso commerciale.
 
-**Secondi per turno con 1000 giocatori (meno è meglio)**
+## Prestazioni
+
+Confronto con bbpPairings su un MacBook con processore Apple, su 49 turni con un numero di giocatori da 64 a 2000. Gli abbinamenti sono risultati identici in tutti i 49 turni e questo motore è stato più veloce in ciascuno di essi. Nel turno più lento di ogni dimensione, il fattore di accelerazione è compreso tra 2.6 e 8.3.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/rounds-dark.svg">
-  <img src="charts/rounds-light.svg" alt="Secondi per turno con 1000 giocatori (meno è meglio)" width="840">
+  <img src="charts/rounds-light.svg" alt="Tempo per turno con 1000 giocatori, in secondi" width="840">
 </picture>
 
-**Un torneo intero, 11 turni con 1000 giocatori: tempo totale di abbinamento**
+*Figura 1. Tempo per turno con 1000 giocatori, in secondi*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/event-dark.svg">
-  <img src="charts/event-light.svg" alt="Un torneo intero, 11 turni con 1000 giocatori: tempo totale di abbinamento" width="840">
+  <img src="charts/event-light.svg" alt="Tempo totale di abbinamento di un torneo di 11 turni con 1000 giocatori" width="840">
 </picture>
 
-**Turno più lento: quante volte più veloce di bbpPairings, per numero di giocatori**
+*Figura 2. Tempo totale di abbinamento di un torneo di 11 turni con 1000 giocatori*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/speedup-dark.svg">
-  <img src="charts/speedup-light.svg" alt="Turno più lento: quante volte più veloce di bbpPairings, per numero di giocatori" width="840">
+  <img src="charts/speedup-light.svg" alt="Accelerazione rispetto a bbpPairings nel turno più lento, per numero di giocatori" width="840">
 </picture>
 
-**Primo turno: quante volte più veloce di bbpPairings, per numero di giocatori**
+*Figura 3. Accelerazione rispetto a bbpPairings nel turno più lento, per numero di giocatori*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/first-dark.svg">
-  <img src="charts/first-light.svg" alt="Primo turno: quante volte più veloce di bbpPairings, per numero di giocatori" width="840">
+  <img src="charts/first-light.svg" alt="Accelerazione rispetto a bbpPairings nel primo turno, per numero di giocatori" width="840">
 </picture>
 
-## Con che cosa è confrontato nei test
+*Figura 4. Accelerazione rispetto a bbpPairings nel primo turno, per numero di giocatori*
 
-- **bbpPairings**, il motore C++ open source da cui deriva: 4000 tornei simulati, 25381 turni, tutti gli abbinamenti e i colori identici.
-- **I casi di test del sistema olandese pubblicati con bbpPairings**: tutti superati.
-- **Il verificatore indipendente di bbpPairings**: 1935 tornei casuali, 15482 turni, nessuna differenza.
+## Verifica
 
-**Turni con abbinamenti identici: rispetto a bbpPairings (a sinistra), secondo il suo verificatore indipendente (a destra)**
+- **Confronto con bbpPairings**, il motore C++ open source da cui deriva questo motore: 4000 tornei simulati, 25381 turni; tutti gli abbinamenti e i colori identici.
+- **Casi di test pubblicati**: tutti i casi del sistema olandese distribuiti con bbpPairings sono superati.
+- **Controllo indipendente**: 1935 tornei generati casualmente, 15482 turni, esaminati con il verificatore di bbpPairings; nessuna discrepanza.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/identical-dark.svg">
-  <img src="charts/identical-light.svg" alt="Turni con abbinamenti identici: rispetto a bbpPairings (a sinistra), secondo il suo verificatore indipendente (a destra)" width="840">
+  <img src="charts/identical-light.svg" alt="Quota di turni con abbinamenti identici: confronto con bbpPairings (a sinistra) e il suo verificatore (a destra)" width="840">
 </picture>
 
-Non è approvato né certificato dalla FIDE.
+*Figura 5. Quota di turni con abbinamenti identici: confronto con bbpPairings (a sinistra) e il suo verificatore (a destra)*
+
+Questo motore non è approvato né certificato dalla FIDE.
 
 [Documentazione completa (in inglese)](../../README.md)

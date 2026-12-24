@@ -25,60 +25,62 @@
 [日本語](ja.md) ·
 [한국어](ko.md)
 
-Mesin sumber terbuka yang menyusun pasangan turnamen catur dengan sistem Swiss Belanda FIDE. Mesin ini menentukan siapa melawan siapa; bukan mesin yang bermain catur.
+Ason-Chess-Engine adalah mesin penyusun pasangan sumber terbuka untuk turnamen catur. Mesin ini menerapkan sistem Belanda FIDE (C.04.3) serta menentukan pasangan dan warna pada setiap babak. Mesin ini bukan mesin yang bermain catur.
 
-## Keunggulannya
+## Fitur
 
-- **Optimum yang pasti, bukan coba-coba.** Kriteria sistem Belanda dikodekan, sesuai urutan prioritas resminya, menjadi satu bobot untuk setiap pasangan yang mungkin; pencocokan berbobot maksimum memberikan babak terbaik.
-- **Cepat.** Algoritma Edmonds inkremental melanjutkan dari solusi sebelumnya, tidak mengulang dari awal. Dalam pengukuran kami, babak paling lambat 2.6 sampai 8 kali lebih cepat daripada bbpPairings: 5.9 detik berbanding 49 detik untuk 1000 pemain.
-- **Unggul di setiap babak.** Lebih cepat di semua 49 babak yang diukur, selalu dengan pasangan identik; di babak pertama hingga 39 kali lebih cepat.
-- **Berjalan di mana saja.** Rust murni tanpa dependensi. Kode yang sama berjalan di aplikasi desktop dan, sebagai WebAssembly, di peramban. Semua dihitung secara lokal, tanpa server.
-- **Untuk turnamen nyata.** Akselerasi Baku, ketidakhadiran, bye, pasangan terlarang, dan sistem poin seperti 3/1/0.
-- **Andal.** Masukan yang sama selalu menghasilkan pasangan yang sama. Pustaka ini tidak berisi kode unsafe dan tidak pernah melihat nama pemain.
-- **Membantu wasit.** Menampilkan preferensi warna dan float setiap pemain untuk pemeriksaan, serta menulis data TRF yang dibaca program lain.
-- **Bebas digunakan.** Apache 2.0, juga untuk produk komersial. Diuji otomatis di Linux, macOS, dan Windows.
+- **Optimasi eksak.** Kriteria sistem Belanda dikodekan, menurut urutan prioritas resminya, dalam satu bobot untuk setiap pasangan yang mungkin. Pasangan babak diperoleh dari pencocokan berbobot maksimum yang dihitung dengan bentuk inkremental algoritma Edmonds.
+- **Portabilitas.** Ditulis dalam Rust, tanpa dependensi eksternal. Kode yang sama berjalan di aplikasi desktop dan, setelah dikompilasi ke WebAssembly, di peramban web. Seluruh perhitungan dilakukan secara lokal; server tidak diperlukan.
+- **Peraturan turnamen.** Mendukung akselerasi Baku, ketidakhadiran, bye, pasangan terlarang, dan sistem poin yang dapat diatur seperti 3/1/0.
+- **Determinisme dan keamanan.** Masukan yang sama selalu menghasilkan pasangan yang sama. Pustaka ini tidak memuat kode unsafe dan tidak memproses nama pemain.
+- **Dukungan bagi wasit.** Melaporkan preferensi warna dan float setiap pemain untuk verifikasi, serta menghasilkan data TRF untuk program penyusun pasangan lain.
+- **Lisensi.** Apache License 2.0, yang mengizinkan penggunaan komersial.
 
-**Detik per babak dengan 1000 pemain (lebih rendah lebih baik)**
+## Kinerja
+
+Perbandingan dengan bbpPairings pada MacBook berprosesor Apple, dalam 49 babak dengan 64 hingga 2000 pemain. Pasangan yang dihasilkan identik pada seluruh 49 babak, dan mesin ini lebih cepat pada setiap babak. Pada babak paling lambat untuk setiap jumlah pemain, percepatannya antara 2.6 dan 8.3 kali.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/rounds-dark.svg">
-  <img src="charts/rounds-light.svg" alt="Detik per babak dengan 1000 pemain (lebih rendah lebih baik)" width="840">
+  <img src="charts/rounds-light.svg" alt="Waktu per babak dengan 1000 pemain, dalam detik" width="840">
 </picture>
 
-**Satu turnamen penuh, 11 babak dengan 1000 pemain: total waktu penyusunan pasangan**
+*Gambar 1. Waktu per babak dengan 1000 pemain, dalam detik*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/event-dark.svg">
-  <img src="charts/event-light.svg" alt="Satu turnamen penuh, 11 babak dengan 1000 pemain: total waktu penyusunan pasangan" width="840">
+  <img src="charts/event-light.svg" alt="Total waktu penyusunan pasangan turnamen 11 babak dengan 1000 pemain" width="840">
 </picture>
 
-**Babak paling lambat: berapa kali lebih cepat daripada bbpPairings, menurut jumlah pemain**
+*Gambar 2. Total waktu penyusunan pasangan turnamen 11 babak dengan 1000 pemain*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/speedup-dark.svg">
-  <img src="charts/speedup-light.svg" alt="Babak paling lambat: berapa kali lebih cepat daripada bbpPairings, menurut jumlah pemain" width="840">
+  <img src="charts/speedup-light.svg" alt="Percepatan terhadap bbpPairings pada babak paling lambat, menurut jumlah pemain" width="840">
 </picture>
 
-**Babak pertama: berapa kali lebih cepat daripada bbpPairings, menurut jumlah pemain**
+*Gambar 3. Percepatan terhadap bbpPairings pada babak paling lambat, menurut jumlah pemain*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/first-dark.svg">
-  <img src="charts/first-light.svg" alt="Babak pertama: berapa kali lebih cepat daripada bbpPairings, menurut jumlah pemain" width="840">
+  <img src="charts/first-light.svg" alt="Percepatan terhadap bbpPairings pada babak pertama, menurut jumlah pemain" width="840">
 </picture>
 
-## Pembanding dalam pengujian
+*Gambar 4. Percepatan terhadap bbpPairings pada babak pertama, menurut jumlah pemain*
 
-- **bbpPairings**, mesin C++ sumber terbuka yang menjadi asalnya: 4000 turnamen simulasi, 25381 babak, semua pasangan dan warna sama.
-- **Kasus uji sistem Belanda yang diterbitkan bersama bbpPairings**: semuanya lulus.
-- **Program pemeriksa independen dari bbpPairings**: 1935 turnamen acak, 15482 babak, tidak ada perbedaan.
+## Verifikasi
 
-**Babak dengan pasangan identik: dibandingkan bbpPairings (kiri), menurut program pemeriksa independennya (kanan)**
+- **Perbandingan dengan bbpPairings**, mesin C++ sumber terbuka yang menjadi asal mesin ini: 4000 turnamen simulasi, 25381 babak; semua pasangan dan warna identik.
+- **Kasus uji yang dipublikasikan**: semua kasus uji sistem Belanda yang disertakan dalam bbpPairings lulus.
+- **Pemeriksaan independen**: 1935 turnamen yang dibuat secara acak, 15482 babak, diperiksa dengan program pemeriksa bbpPairings; tidak ada perbedaan.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/identical-dark.svg">
-  <img src="charts/identical-light.svg" alt="Babak dengan pasangan identik: dibandingkan bbpPairings (kiri), menurut program pemeriksa independennya (kanan)" width="840">
+  <img src="charts/identical-light.svg" alt="Proporsi babak dengan pasangan identik: perbandingan dengan bbpPairings (kiri) dan program pemeriksanya (kanan)" width="840">
 </picture>
+
+*Gambar 5. Proporsi babak dengan pasangan identik: perbandingan dengan bbpPairings (kiri) dan program pemeriksanya (kanan)*
 
 Mesin ini tidak didukung atau disertifikasi oleh FIDE.
 
-[Dokumentasi lengkap (bahasa Inggris)](../../README.md)
+[Dokumentasi lengkap (dalam bahasa Inggris)](../../README.md)

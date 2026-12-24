@@ -25,60 +25,62 @@
 [日本語](ja.md) ·
 [한국어](ko.md)
 
-Eine Open-Source-Engine, die Schachturniere nach dem niederländischen Schweizer System der FIDE auslost. Sie entscheidet, wer gegen wen spielt; sie spielt selbst kein Schach.
+Ason-Chess-Engine ist eine quelloffene Auslosungs-Engine für Schachturniere. Sie implementiert das niederländische System der FIDE (C.04.3) und bestimmt Paarungen und Farben jeder Runde. Sie ist keine Schach spielende Engine.
 
-## Was sie stark macht
+## Merkmale
 
-- **Exaktes Optimum statt Ausprobieren.** Die Kriterien des niederländischen Systems werden in ihrer offiziellen Rangfolge in ein einziges Gewicht je möglicher Paarung kodiert; ein Matching mit maximalem Gewicht liefert die beste Runde.
-- **Schnell.** Ein inkrementeller Edmonds-Algorithmus rechnet von der letzten Lösung aus weiter, statt neu zu beginnen. In unseren Messungen war die langsamste Runde 2.6- bis 8-mal so schnell wie mit bbpPairings: 5.9 s gegenüber 49 s bei 1000 Spielern.
-- **In jeder Runde vorn.** Schneller in allen 49 gemessenen Runden, immer mit identischen Paarungen; in der ersten Runde bis zu 39-mal so schnell.
-- **Läuft überall.** Reines Rust ohne Abhängigkeiten. Derselbe Code läuft in Desktop-Programmen und als WebAssembly im Browser. Alles wird lokal berechnet, ohne Server.
-- **Für echte Turniere gemacht.** Baku-Beschleunigung, Abwesenheiten, Freilose, verbotene Paarungen und Punktesysteme wie 3/1/0.
-- **Verlässlich.** Gleiche Eingabe ergibt immer die gleiche Auslosung. Die Bibliothek enthält keinen unsafe-Code und sieht nie die Namen der Spieler.
-- **Hilft dem Schiedsrichter.** Sie nennt Farbpräferenz und Floats jedes Spielers für die Kontrolle und schreibt TRF-Daten, die andere Programme lesen.
-- **Frei nutzbar.** Apache 2.0, auch für kommerzielle Produkte. Automatisch getestet unter Linux, macOS und Windows.
+- **Exakte Optimierung.** Die Kriterien des niederländischen Systems werden in ihrer offiziellen Rangfolge in einem einzigen Gewicht je möglicher Paarung kodiert. Die Auslosung ergibt sich aus einem Matching maximalen Gewichts, berechnet mit einer inkrementellen Form des Algorithmus von Edmonds.
+- **Portabilität.** In Rust geschrieben, ohne externe Abhängigkeiten. Derselbe Code läuft in Desktop-Anwendungen und, zu WebAssembly kompiliert, in Webbrowsern. Alle Berechnungen erfolgen lokal; ein Server ist nicht erforderlich.
+- **Turnierregeln.** Unterstützt Baku-Beschleunigung, Abwesenheiten, Freilose, verbotene Paarungen und konfigurierbare Punktesysteme wie 3/1/0.
+- **Determinismus und Sicherheit.** Gleiche Eingaben führen stets zu gleichen Paarungen. Die Bibliothek enthält keinen unsafe-Code und verarbeitet keine Spielernamen.
+- **Unterstützung für Schiedsrichter.** Gibt Farbpräferenz und Floats jedes Spielers zur Prüfung aus und erzeugt TRF-Daten für andere Auslosungsprogramme.
+- **Lizenz.** Apache License 2.0; die kommerzielle Nutzung ist gestattet.
 
-**Sekunden pro Runde bei 1000 Spielern (weniger ist besser)**
+## Leistung
+
+Vergleich mit bbpPairings auf einem MacBook mit Apple-Prozessor über 49 Runden mit 64 bis 2000 Spielern. Die Paarungen stimmten in allen 49 Runden überein, und diese Engine war in jeder davon schneller. In der langsamsten Runde je Teilnehmerzahl lag der Beschleunigungsfaktor zwischen 2.6 und 8.3.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/rounds-dark.svg">
-  <img src="charts/rounds-light.svg" alt="Sekunden pro Runde bei 1000 Spielern (weniger ist besser)" width="840">
+  <img src="charts/rounds-light.svg" alt="Zeit pro Runde bei 1000 Spielern, in Sekunden" width="840">
 </picture>
 
-**Ein ganzes Turnier, 11 Runden mit 1000 Spielern: gesamte Auslosungszeit**
+*Abbildung 1. Zeit pro Runde bei 1000 Spielern, in Sekunden*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/event-dark.svg">
-  <img src="charts/event-light.svg" alt="Ein ganzes Turnier, 11 Runden mit 1000 Spielern: gesamte Auslosungszeit" width="840">
+  <img src="charts/event-light.svg" alt="Gesamte Auslosungszeit eines Turniers über 11 Runden mit 1000 Spielern" width="840">
 </picture>
 
-**Langsamste Runde: wievielmal so schnell wie bbpPairings, nach Spielerzahl**
+*Abbildung 2. Gesamte Auslosungszeit eines Turniers über 11 Runden mit 1000 Spielern*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/speedup-dark.svg">
-  <img src="charts/speedup-light.svg" alt="Langsamste Runde: wievielmal so schnell wie bbpPairings, nach Spielerzahl" width="840">
+  <img src="charts/speedup-light.svg" alt="Beschleunigung gegenüber bbpPairings in der langsamsten Runde, nach Spielerzahl" width="840">
 </picture>
 
-**Erste Runde: wievielmal so schnell wie bbpPairings, nach Spielerzahl**
+*Abbildung 3. Beschleunigung gegenüber bbpPairings in der langsamsten Runde, nach Spielerzahl*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/first-dark.svg">
-  <img src="charts/first-light.svg" alt="Erste Runde: wievielmal so schnell wie bbpPairings, nach Spielerzahl" width="840">
+  <img src="charts/first-light.svg" alt="Beschleunigung gegenüber bbpPairings in der ersten Runde, nach Spielerzahl" width="840">
 </picture>
 
-## Woran sie getestet wird
+*Abbildung 4. Beschleunigung gegenüber bbpPairings in der ersten Runde, nach Spielerzahl*
 
-- **bbpPairings**, die Open-Source-Engine in C++, aus der sie portiert wurde: 4000 simulierte Turniere, 25381 Runden, alle Paarungen und Farben identisch.
-- **Die mit bbpPairings veröffentlichten Testfälle zum niederländischen System**: alle bestanden.
-- **Das unabhängige Prüfprogramm von bbpPairings**: 1935 zufällige Turniere, 15482 Runden, keine Abweichung.
+## Verifikation
 
-**Runden mit identischen Paarungen: gegen bbpPairings (links), laut dessen unabhängigem Prüfprogramm (rechts)**
+- **Vergleich mit bbpPairings**, der quelloffenen C++-Engine, aus der diese Engine portiert wurde: 4000 simulierte Turniere, 25381 Runden; alle Paarungen und Farben identisch.
+- **Veröffentlichte Testfälle**: Alle mit bbpPairings verteilten Testfälle des niederländischen Systems werden bestanden.
+- **Unabhängige Prüfung**: 1935 zufällig erzeugte Turniere, 15482 Runden, geprüft mit dem Prüfprogramm von bbpPairings; keine Abweichungen.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/identical-dark.svg">
-  <img src="charts/identical-light.svg" alt="Runden mit identischen Paarungen: gegen bbpPairings (links), laut dessen unabhängigem Prüfprogramm (rechts)" width="840">
+  <img src="charts/identical-light.svg" alt="Anteil der Runden mit identischen Paarungen: Vergleich mit bbpPairings (links) und dessen Prüfprogramm (rechts)" width="840">
 </picture>
 
-Sie ist von der FIDE weder anerkannt noch zertifiziert.
+*Abbildung 5. Anteil der Runden mit identischen Paarungen: Vergleich mit bbpPairings (links) und dessen Prüfprogramm (rechts)*
+
+Diese Engine ist von der FIDE weder anerkannt noch zertifiziert.
 
 [Vollständige Dokumentation (Englisch)](../../README.md)

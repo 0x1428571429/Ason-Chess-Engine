@@ -25,60 +25,62 @@
 [日本語](ja.md) ·
 [한국어](ko.md)
 
-Un motor open source care face împerecherile turneelor de șah după sistemul elvețian olandez al FIDE. Decide cine joacă împotriva cui; nu joacă șah.
+Ason-Chess-Engine este un motor de împerechere open source pentru turnee de șah. Implementează sistemul olandez al FIDE (C.04.3) și stabilește perechile și culorile fiecărei runde. Nu este un motor care joacă șah.
 
-## De ce este puternic
+## Caracteristici
 
-- **Optim exact, nu încercare și eroare.** Criteriile sistemului olandez sunt codificate, în ordinea lor oficială de prioritate, într-o singură pondere pentru fiecare pereche posibilă; un cuplaj de pondere maximă dă cea mai bună rundă.
-- **Rapid.** Un algoritm Edmonds incremental continuă de la soluția anterioară în loc să o ia de la capăt. În măsurătorile noastre, cea mai lentă rundă a fost de 2.6 până la 8 ori mai rapidă decât cu bbpPairings: 5.9 s față de 49 s la 1000 de jucători.
-- **În față în fiecare rundă.** Mai rapid în toate cele 49 de runde măsurate, mereu cu împerecheri identice; în prima rundă, de până la 39 de ori mai rapid.
-- **Merge oriunde.** Rust pur, fără dependențe. Același cod rulează în programe de calculator și, ca WebAssembly, în browser. Totul se calculează local, fără server.
-- **Făcut pentru turnee reale.** Accelerare Baku, absențe, runde libere, perechi interzise și sisteme de punctaj precum 3/1/0.
-- **De încredere.** Aceleași date dau mereu aceeași împerechere. Biblioteca nu conține cod unsafe și nu vede niciodată numele jucătorilor.
-- **Ajută arbitrul.** Arată preferința de culoare și flotările fiecărui jucător pentru verificare și scrie datele TRF citite de alte programe.
-- **Liber de folosit.** Apache 2.0, inclusiv în produse comerciale. Testat automat pe Linux, macOS și Windows.
+- **Optimizare exactă.** Criteriile sistemului olandez sunt codificate, în ordinea oficială de prioritate, într-o singură pondere pentru fiecare pereche posibilă. Împerecherea rundei se obține printr-un cuplaj de pondere maximă, calculat cu o variantă incrementală a algoritmului lui Edmonds.
+- **Portabilitate.** Scris în Rust, fără dependențe externe. Același cod rulează în aplicații desktop și, compilat în WebAssembly, în browsere. Toate calculele sunt locale; nu este necesar un server.
+- **Reguli de turneu.** Acceptă accelerarea Baku, absențele, rundele libere, perechile interzise și sisteme de punctaj configurabile, precum 3/1/0.
+- **Determinism și siguranță.** Date identice produc întotdeauna aceleași împerecheri. Biblioteca nu conține cod unsafe și nu prelucrează numele jucătorilor.
+- **Sprijin pentru arbitru.** Prezintă preferința de culoare și flotările fiecărui jucător pentru verificare și generează date TRF pentru alte programe de împerechere.
+- **Licență.** Apache License 2.0, care permite utilizarea comercială.
 
-**Secunde pe rundă la 1000 de jucători (mai puțin este mai bine)**
+## Performanță
+
+Comparație cu bbpPairings pe un MacBook cu procesor Apple, în 49 de runde cu 64 până la 2000 de jucători. Împerecherile au fost identice în toate cele 49 de runde, iar acest motor a fost mai rapid în fiecare dintre ele. În cea mai lentă rundă pentru fiecare număr de jucători, factorul de accelerare a fost între 2.6 și 8.3.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/rounds-dark.svg">
-  <img src="charts/rounds-light.svg" alt="Secunde pe rundă la 1000 de jucători (mai puțin este mai bine)" width="840">
+  <img src="charts/rounds-light.svg" alt="Timpul pe rundă la 1000 de jucători, în secunde" width="840">
 </picture>
 
-**Un turneu întreg, 11 runde cu 1000 de jucători: timpul total de împerechere**
+*Figura 1. Timpul pe rundă la 1000 de jucători, în secunde*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/event-dark.svg">
-  <img src="charts/event-light.svg" alt="Un turneu întreg, 11 runde cu 1000 de jucători: timpul total de împerechere" width="840">
+  <img src="charts/event-light.svg" alt="Timpul total de împerechere al unui turneu de 11 runde cu 1000 de jucători" width="840">
 </picture>
 
-**Cea mai lentă rundă: de câte ori mai rapidă decât bbpPairings, după numărul de jucători**
+*Figura 2. Timpul total de împerechere al unui turneu de 11 runde cu 1000 de jucători*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/speedup-dark.svg">
-  <img src="charts/speedup-light.svg" alt="Cea mai lentă rundă: de câte ori mai rapidă decât bbpPairings, după numărul de jucători" width="840">
+  <img src="charts/speedup-light.svg" alt="Accelerarea față de bbpPairings în cea mai lentă rundă, după numărul de jucători" width="840">
 </picture>
 
-**Prima rundă: de câte ori mai rapidă decât bbpPairings, după numărul de jucători**
+*Figura 3. Accelerarea față de bbpPairings în cea mai lentă rundă, după numărul de jucători*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/first-dark.svg">
-  <img src="charts/first-light.svg" alt="Prima rundă: de câte ori mai rapidă decât bbpPairings, după numărul de jucători" width="840">
+  <img src="charts/first-light.svg" alt="Accelerarea față de bbpPairings în prima rundă, după numărul de jucători" width="840">
 </picture>
 
-## Cu ce este comparat în teste
+*Figura 4. Accelerarea față de bbpPairings în prima rundă, după numărul de jucători*
 
-- **bbpPairings**, motorul C++ open source din care a fost portat: 4000 de turnee simulate, 25381 de runde, toate perechile și culorile identice.
-- **Cazurile de test pentru sistemul olandez publicate cu bbpPairings**: toate trecute.
-- **Verificatorul independent din bbpPairings**: 1935 de turnee aleatorii, 15482 de runde, nicio diferență.
+## Verificare
 
-**Runde cu împerecheri identice: față de bbpPairings (stânga), după verificatorul său independent (dreapta)**
+- **Comparație cu bbpPairings**, motorul C++ open source din care a fost portat acest motor: 4000 de turnee simulate, 25381 de runde; toate perechile și culorile identice.
+- **Cazuri de test publicate**: toate cazurile sistemului olandez distribuite cu bbpPairings sunt trecute.
+- **Verificare independentă**: 1935 de turnee generate aleatoriu, 15482 de runde, examinate cu verificatorul bbpPairings; nicio discrepanță.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/identical-dark.svg">
-  <img src="charts/identical-light.svg" alt="Runde cu împerecheri identice: față de bbpPairings (stânga), după verificatorul său independent (dreapta)" width="840">
+  <img src="charts/identical-light.svg" alt="Ponderea rundelor cu împerecheri identice: comparația cu bbpPairings (stânga) și verificatorul acestuia (dreapta)" width="840">
 </picture>
 
-Nu este aprobat și nici certificat de FIDE.
+*Figura 5. Ponderea rundelor cu împerecheri identice: comparația cu bbpPairings (stânga) și verificatorul acestuia (dreapta)*
 
-[Documentația completă (în engleză)](../../README.md)
+Acest motor nu este aprobat și nici certificat de FIDE.
+
+[Documentația completă (în limba engleză)](../../README.md)

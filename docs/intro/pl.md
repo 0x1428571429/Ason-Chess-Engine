@@ -25,60 +25,62 @@
 [日本語](ja.md) ·
 [한국어](ko.md)
 
-Silnik open source kojarzący turnieje szachowe według holenderskiego systemu szwajcarskiego FIDE. Decyduje, kto z kim gra; sam nie gra w szachy.
+Ason-Chess-Engine to silnik kojarzeń o otwartym kodzie źródłowym przeznaczony dla turniejów szachowych. Realizuje system holenderski FIDE (C.04.3) i wyznacza pary oraz kolory w każdej rundzie. Nie jest silnikiem grającym w szachy.
 
-## Co jest jego siłą
+## Właściwości
 
-- **Dokładne optimum, a nie próby i błędy.** Kryteria systemu holenderskiego są zapisane, w oficjalnej kolejności ważności, w jednej wadze dla każdej możliwej pary; skojarzenie o największej wadze daje najlepszą rundę.
-- **Szybki.** Przyrostowy algorytm Edmondsa kontynuuje od poprzedniego rozwiązania, zamiast zaczynać od nowa. W naszych pomiarach najwolniejsza runda była 2.6 do 8 razy szybsza niż w bbpPairings: 5.9 s wobec 49 s przy 1000 graczy.
-- **Szybszy w każdej rundzie.** Szybszy we wszystkich 49 zmierzonych rundach, zawsze z identycznymi parami; w pierwszej rundzie nawet 39 razy szybszy.
-- **Działa wszędzie.** Czysty Rust, bez zależności. Ten sam kod działa w programach na komputer i, jako WebAssembly, w przeglądarce. Wszystko jest liczone lokalnie, bez serwera.
-- **Do prawdziwych turniejów.** Przyspieszenie Baku, nieobecności, wolne losy, zakazane pary i systemy punktacji takie jak 3/1/0.
-- **Niezawodny.** Te same dane zawsze dają to samo kojarzenie. Biblioteka nie zawiera kodu unsafe i nigdy nie widzi nazwisk graczy.
-- **Pomaga sędziemu.** Podaje preferencję koloru i spływy każdego gracza do sprawdzenia oraz zapisuje dane TRF czytane przez inne programy.
-- **Wolny w użyciu.** Apache 2.0, także w produktach komercyjnych. Testowany automatycznie w systemach Linux, macOS i Windows.
+- **Dokładna optymalizacja.** Kryteria systemu holenderskiego są kodowane, w oficjalnej kolejności ważności, w jednej wadze dla każdej możliwej pary. Kojarzenie rundy wyznacza skojarzenie o maksymalnej wadze, obliczane przyrostową odmianą algorytmu Edmondsa.
+- **Przenośność.** Napisany w języku Rust, bez zewnętrznych zależności. Ten sam kod działa w aplikacjach desktopowych oraz, po kompilacji do WebAssembly, w przeglądarkach. Wszystkie obliczenia są wykonywane lokalnie; serwer nie jest wymagany.
+- **Przepisy turniejowe.** Obsługuje przyspieszenie Baku, nieobecności, wolne losy, zakazane pary oraz konfigurowalne systemy punktacji, takie jak 3/1/0.
+- **Determinizm i bezpieczeństwo.** Te same dane zawsze dają te same kojarzenia. Biblioteka nie zawiera kodu unsafe i nie przetwarza nazwisk graczy.
+- **Wsparcie dla sędziego.** Podaje preferencję koloru i spływy każdego gracza do weryfikacji oraz tworzy dane TRF dla innych programów kojarzących.
+- **Licencja.** Apache License 2.0, zezwalająca na użytek komercyjny.
 
-**Sekundy na rundę przy 1000 graczy (mniej znaczy lepiej)**
+## Wydajność
+
+Porównanie z bbpPairings na komputerze MacBook z procesorem Apple, w 49 rundach od 64 do 2000 graczy. Kojarzenia były identyczne we wszystkich 49 rundach, a ten silnik był szybszy w każdej z nich. Dla najwolniejszej rundy przy każdej liczbie graczy przyspieszenie wyniosło od 2.6 do 8.3 raza.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/rounds-dark.svg">
-  <img src="charts/rounds-light.svg" alt="Sekundy na rundę przy 1000 graczy (mniej znaczy lepiej)" width="840">
+  <img src="charts/rounds-light.svg" alt="Czas rundy przy 1000 graczy, w sekundach" width="840">
 </picture>
 
-**Cały turniej, 11 rund z 1000 graczy: łączny czas kojarzenia**
+*Rysunek 1. Czas rundy przy 1000 graczy, w sekundach*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/event-dark.svg">
-  <img src="charts/event-light.svg" alt="Cały turniej, 11 rund z 1000 graczy: łączny czas kojarzenia" width="840">
+  <img src="charts/event-light.svg" alt="Łączny czas kojarzenia turnieju 11-rundowego z 1000 graczy" width="840">
 </picture>
 
-**Najwolniejsza runda: ile razy szybciej niż bbpPairings, według liczby graczy**
+*Rysunek 2. Łączny czas kojarzenia turnieju 11-rundowego z 1000 graczy*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/speedup-dark.svg">
-  <img src="charts/speedup-light.svg" alt="Najwolniejsza runda: ile razy szybciej niż bbpPairings, według liczby graczy" width="840">
+  <img src="charts/speedup-light.svg" alt="Przyspieszenie względem bbpPairings w najwolniejszej rundzie, według liczby graczy" width="840">
 </picture>
 
-**Pierwsza runda: ile razy szybciej niż bbpPairings, według liczby graczy**
+*Rysunek 3. Przyspieszenie względem bbpPairings w najwolniejszej rundzie, według liczby graczy*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/first-dark.svg">
-  <img src="charts/first-light.svg" alt="Pierwsza runda: ile razy szybciej niż bbpPairings, według liczby graczy" width="840">
+  <img src="charts/first-light.svg" alt="Przyspieszenie względem bbpPairings w pierwszej rundzie, według liczby graczy" width="840">
 </picture>
 
-## Z czym jest porównywany w testach
+*Rysunek 4. Przyspieszenie względem bbpPairings w pierwszej rundzie, według liczby graczy*
 
-- **bbpPairings**, silnik C++ open source, z którego został przeniesiony: 4000 symulowanych turniejów, 25381 rund, wszystkie pary i kolory identyczne.
-- **Przypadki testowe systemu holenderskiego opublikowane z bbpPairings**: wszystkie zaliczone.
-- **Niezależny program sprawdzający z bbpPairings**: 1935 losowych turniejów, 15482 rundy, żadnych różnic.
+## Weryfikacja
 
-**Rundy z identycznymi parami: w porównaniu z bbpPairings (po lewej), według jego niezależnego programu sprawdzającego (po prawej)**
+- **Porównanie z bbpPairings**, silnikiem C++ o otwartym kodzie, z którego przeniesiono ten silnik: 4000 symulowanych turniejów, 25381 rund; wszystkie pary i kolory identyczne.
+- **Opublikowane przypadki testowe**: wszystkie przypadki systemu holenderskiego rozpowszechniane z bbpPairings są zaliczane.
+- **Niezależna kontrola**: 1935 losowo wygenerowanych turniejów, 15482 rundy, sprawdzone programem kontrolnym bbpPairings; brak rozbieżności.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/identical-dark.svg">
-  <img src="charts/identical-light.svg" alt="Rundy z identycznymi parami: w porównaniu z bbpPairings (po lewej), według jego niezależnego programu sprawdzającego (po prawej)" width="840">
+  <img src="charts/identical-light.svg" alt="Udział rund z identycznymi kojarzeniami: porównanie z bbpPairings (po lewej) i jego program kontrolny (po prawej)" width="840">
 </picture>
 
-Nie jest zatwierdzony ani certyfikowany przez FIDE.
+*Rysunek 5. Udział rund z identycznymi kojarzeniami: porównanie z bbpPairings (po lewej) i jego program kontrolny (po prawej)*
 
-[Pełna dokumentacja (po angielsku)](../../README.md)
+Silnik nie jest zatwierdzony ani certyfikowany przez FIDE.
+
+[Pełna dokumentacja (w języku angielskim)](../../README.md)

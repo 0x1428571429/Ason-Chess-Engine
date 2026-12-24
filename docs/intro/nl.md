@@ -25,60 +25,62 @@
 [日本語](ja.md) ·
 [한국어](ko.md)
 
-Een opensource-engine die schaaktoernooien indeelt volgens het Nederlandse Zwitserse systeem van de FIDE. Hij bepaalt wie tegen wie speelt; zelf schaken doet hij niet.
+Ason-Chess-Engine is een opensource-indelingsengine voor schaaktoernooien. De engine implementeert het Nederlandse systeem van de FIDE (C.04.3) en bepaalt de indeling en kleuren van elke ronde. Het is geen schaakspelende engine.
 
-## Waarom hij sterk is
+## Kenmerken
 
-- **Een exact optimum, geen gok- en probeerwerk.** De criteria van het Nederlandse systeem worden in hun officiële volgorde vastgelegd in één gewicht per mogelijke partij; een koppeling met maximaal gewicht geeft de beste ronde.
-- **Snel.** Een incrementeel Edmonds-algoritme gaat verder vanaf de vorige oplossing in plaats van opnieuw te beginnen. In onze metingen was de traagste ronde 2.6 tot 8 keer zo snel als met bbpPairings: 5.9 s tegen 49 s bij 1000 spelers.
-- **In elke ronde voorop.** Sneller in alle 49 gemeten ronden, altijd met een identieke indeling; in de eerste ronde tot 39 keer zo snel.
-- **Werkt overal.** Puur Rust, zonder afhankelijkheden. Dezelfde code draait in desktopprogramma’s en als WebAssembly in de browser. Alles wordt lokaal berekend, zonder server.
-- **Gemaakt voor echte toernooien.** Baku-versnelling, afwezigen, byes, verboden partijen en puntensystemen zoals 3/1/0.
-- **Betrouwbaar.** Dezelfde invoer geeft altijd dezelfde indeling. De bibliotheek bevat geen unsafe-code en ziet nooit de namen van spelers.
-- **Helpt de arbiter.** Hij geeft de kleurvoorkeur en floats van elke speler ter controle, en schrijft de TRF-gegevens die andere programma’s lezen.
-- **Vrij te gebruiken.** Apache 2.0, ook voor commerciële producten. Automatisch getest op Linux, macOS en Windows.
+- **Exacte optimalisatie.** De criteria van het Nederlandse systeem worden in hun officiële volgorde van prioriteit gecodeerd in één gewicht per mogelijke partij. De indeling volgt uit een koppeling met maximaal gewicht, berekend met een incrementele vorm van het algoritme van Edmonds.
+- **Overdraagbaarheid.** Geschreven in Rust, zonder externe afhankelijkheden. Dezelfde code werkt in desktopprogramma’s en, gecompileerd naar WebAssembly, in webbrowsers. Alle berekeningen vinden lokaal plaats; een server is niet vereist.
+- **Toernooiregels.** Ondersteunt Baku-versnelling, afwezigheid, byes, verboden partijen en instelbare puntensystemen zoals 3/1/0.
+- **Determinisme en veiligheid.** Gelijke invoer leidt altijd tot gelijke indelingen. De bibliotheek bevat geen unsafe-code en verwerkt geen spelersnamen.
+- **Ondersteuning voor arbiters.** Vermeldt de kleurvoorkeur en floats van elke speler ter controle en levert TRF-gegevens voor andere indelingsprogramma’s.
+- **Licentie.** Apache License 2.0; commercieel gebruik is toegestaan.
 
-**Seconden per ronde bij 1000 spelers (lager is beter)**
+## Prestaties
+
+Vergelijking met bbpPairings op een MacBook met Apple-processor, over 49 ronden met 64 tot 2000 spelers. De indelingen waren in alle 49 ronden identiek en deze engine was in elke ronde sneller. In de traagste ronde per aantal spelers lag de versnellingsfactor tussen 2.6 en 8.3.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/rounds-dark.svg">
-  <img src="charts/rounds-light.svg" alt="Seconden per ronde bij 1000 spelers (lager is beter)" width="840">
+  <img src="charts/rounds-light.svg" alt="Tijd per ronde bij 1000 spelers, in seconden" width="840">
 </picture>
 
-**Een heel toernooi, 11 ronden met 1000 spelers: totale indelingstijd**
+*Figuur 1. Tijd per ronde bij 1000 spelers, in seconden*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/event-dark.svg">
-  <img src="charts/event-light.svg" alt="Een heel toernooi, 11 ronden met 1000 spelers: totale indelingstijd" width="840">
+  <img src="charts/event-light.svg" alt="Totale indelingstijd van een toernooi van 11 ronden met 1000 spelers" width="840">
 </picture>
 
-**Traagste ronde: hoeveel keer zo snel als bbpPairings, per aantal spelers**
+*Figuur 2. Totale indelingstijd van een toernooi van 11 ronden met 1000 spelers*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/speedup-dark.svg">
-  <img src="charts/speedup-light.svg" alt="Traagste ronde: hoeveel keer zo snel als bbpPairings, per aantal spelers" width="840">
+  <img src="charts/speedup-light.svg" alt="Versnelling ten opzichte van bbpPairings in de traagste ronde, per aantal spelers" width="840">
 </picture>
 
-**Eerste ronde: hoeveel keer zo snel als bbpPairings, per aantal spelers**
+*Figuur 3. Versnelling ten opzichte van bbpPairings in de traagste ronde, per aantal spelers*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/first-dark.svg">
-  <img src="charts/first-light.svg" alt="Eerste ronde: hoeveel keer zo snel als bbpPairings, per aantal spelers" width="840">
+  <img src="charts/first-light.svg" alt="Versnelling ten opzichte van bbpPairings in de eerste ronde, per aantal spelers" width="840">
 </picture>
 
-## Waarmee hij in de tests wordt vergeleken
+*Figuur 4. Versnelling ten opzichte van bbpPairings in de eerste ronde, per aantal spelers*
 
-- **bbpPairings**, de opensource-engine in C++ waaruit hij is overgezet: 4000 gesimuleerde toernooien, 25381 ronden, alle partijen en kleuren identiek.
-- **De testgevallen voor het Nederlandse systeem die met bbpPairings zijn gepubliceerd**: allemaal geslaagd.
-- **Het onafhankelijke controleprogramma van bbpPairings**: 1935 willekeurige toernooien, 15482 ronden, geen verschillen.
+## Verificatie
 
-**Ronden met identieke indeling: tegenover bbpPairings (links), volgens het onafhankelijke controleprogramma ervan (rechts)**
+- **Vergelijking met bbpPairings**, de opensource-engine in C++ waaruit deze engine is overgezet: 4000 gesimuleerde toernooien, 25381 ronden; alle indelingen en kleuren identiek.
+- **Gepubliceerde testgevallen**: alle met bbpPairings verspreide testgevallen van het Nederlandse systeem slagen.
+- **Onafhankelijke controle**: 1935 willekeurig gegenereerde toernooien, 15482 ronden, onderzocht met het controleprogramma van bbpPairings; geen afwijkingen.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/identical-dark.svg">
-  <img src="charts/identical-light.svg" alt="Ronden met identieke indeling: tegenover bbpPairings (links), volgens het onafhankelijke controleprogramma ervan (rechts)" width="840">
+  <img src="charts/identical-light.svg" alt="Aandeel ronden met identieke indeling: vergelijking met bbpPairings (links) en het controleprogramma ervan (rechts)" width="840">
 </picture>
 
-Hij is niet erkend of gecertificeerd door de FIDE.
+*Figuur 5. Aandeel ronden met identieke indeling: vergelijking met bbpPairings (links) en het controleprogramma ervan (rechts)*
+
+Deze engine is niet erkend of gecertificeerd door de FIDE.
 
 [Volledige documentatie (Engels)](../../README.md)

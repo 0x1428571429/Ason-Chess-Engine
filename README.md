@@ -25,78 +25,85 @@
 [日本語](docs/intro/ja.md) ·
 [한국어](docs/intro/ko.md)
 
-An open-source engine that pairs chess tournaments under the FIDE Dutch Swiss
-rules. It decides who plays whom; it does not play chess. It is a Rust library
-with no dependencies. Up to v0.4.1 it was named open-pairing-engine.
+Ason-Chess-Engine is an open-source pairing engine for chess tournaments. It
+implements the FIDE Dutch system (C.04.3) and determines the pairings and
+colours of each round. It is not a chess-playing engine.
 
-## Why it is strong
+## Features
 
-- **An exact optimum, not trial and error.** The Dutch criteria are encoded, in
-  their official order of priority, in one weight per possible pair. A maximum
-  weight matching then gives the best round.
-- **Fast.** An incremental Edmonds blossom solver continues from the last
-  solution instead of starting over. In our measurements the slowest round was
-  2.6 to 8 times faster than with bbpPairings: 5.9 s against 49 s for 1000 players
-  ([data](docs/intro/charts/bench.csv),
-  Apple-silicon MacBook).
-- **Ahead in every round.** Faster in all 49 measured rounds, always with
-  identical pairings; in the first round up to 39 times faster.
-- **Runs anywhere.** The same code runs in desktop programs and, as
-  WebAssembly, in the browser. Everything is computed locally, with no server.
-- **Made for real tournaments.** Baku acceleration, absences, byes, forbidden
-  pairs, and point systems such as 3/1/0.
-- **Dependable.** The same input always gives the same pairing. The library
-  contains no unsafe code and never sees players' names.
-- **Helps the arbiter.** It reports every player's colour preference and floats
-  for the checklist, and writes the TRF data that other pairing programs read.
-- **Free to use.** Apache 2.0, also for commercial products. Tested
-  automatically on Linux, macOS and Windows.
+- **Exact optimisation.** The criteria of the Dutch system are encoded, in their
+  official order of priority, in a single weight for each possible pair. The
+  pairing of the round is then obtained by maximum weight matching, using an
+  incremental form of Edmonds' blossom algorithm.
+- **Portability.** Written in Rust, without external dependencies. The same code
+  runs in desktop applications and, compiled to WebAssembly, in web browsers.
+  All computation is local; no server is required.
+- **Tournament rules.** Supports Baku acceleration, absences, byes, forbidden
+  pairs, and configurable point systems such as 3/1/0.
+- **Determinism and safety.** Identical input always yields identical pairings.
+  The library contains no unsafe code and does not process players' names.
+- **Arbiter support.** Reports the colour preference and floats of each player
+  for verification, and produces TRF data for use with other pairing programs.
+- **Licence.** Apache License 2.0, which permits commercial use.
 
-**Seconds per round with 1000 players (lower is better)**
+## Performance
+
+Compared with bbpPairings on an Apple-silicon MacBook, over 49 rounds with 64 to
+2000 players. The pairings were identical in all 49 rounds, and this engine was
+faster in each of them. For the slowest round of each field size, the speed-up
+was between 2.6 and 8.3.
+The figures are in [bench.csv](docs/intro/charts/bench.csv).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/intro/charts/rounds-dark.svg">
-  <img src="docs/intro/charts/rounds-light.svg" alt="Seconds per round with 1000 players (lower is better)" width="840">
+  <img src="docs/intro/charts/rounds-light.svg" alt="Time per round with 1000 players, in seconds" width="840">
 </picture>
 
-**A whole event, 11 rounds with 1000 players: total pairing time**
+*Figure 1. Time per round with 1000 players, in seconds*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/intro/charts/event-dark.svg">
-  <img src="docs/intro/charts/event-light.svg" alt="A whole event, 11 rounds with 1000 players: total pairing time" width="840">
+  <img src="docs/intro/charts/event-light.svg" alt="Total pairing time of an 11-round tournament with 1000 players" width="840">
 </picture>
 
-**Slowest round: times faster than bbpPairings, by number of players**
+*Figure 2. Total pairing time of an 11-round tournament with 1000 players*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/intro/charts/speedup-dark.svg">
-  <img src="docs/intro/charts/speedup-light.svg" alt="Slowest round: times faster than bbpPairings, by number of players" width="840">
+  <img src="docs/intro/charts/speedup-light.svg" alt="Speed-up over bbpPairings in the slowest round, by number of players" width="840">
 </picture>
 
-**First round: times faster than bbpPairings, by number of players**
+*Figure 3. Speed-up over bbpPairings in the slowest round, by number of players*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/intro/charts/first-dark.svg">
-  <img src="docs/intro/charts/first-light.svg" alt="First round: times faster than bbpPairings, by number of players" width="840">
+  <img src="docs/intro/charts/first-light.svg" alt="Speed-up over bbpPairings in the first round, by number of players" width="840">
 </picture>
 
-## What it is tested against
+*Figure 4. Speed-up over bbpPairings in the first round, by number of players*
 
-- **bbpPairings**, the open-source C++ engine it is ported from: 4000 simulated
-  events, 25381 rounds, all pairings and colours identical.
-- **The Dutch test cases published with bbpPairings**: all pass.
-- **The independent checker of bbpPairings**: 1935 random tournaments, 15482
-  rounds, no differences.
+## Verification
 
-**Rounds with identical pairings: against bbpPairings (left), by its independent checker (right)**
+- **Comparison with bbpPairings**, the open-source C++ engine from which this
+  engine is ported: 4000 simulated tournaments, 25381 rounds; all pairings and
+  colours identical.
+- **Published test cases**: all Dutch-system test cases distributed with
+  bbpPairings pass.
+- **Independent checking**: 1935 randomly generated tournaments, 15482 rounds,
+  examined by the checker of bbpPairings; no discrepancies.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/intro/charts/identical-dark.svg">
-  <img src="docs/intro/charts/identical-light.svg" alt="Rounds with identical pairings: against bbpPairings (left), by its independent checker (right)" width="840">
+  <img src="docs/intro/charts/identical-light.svg" alt="Share of rounds with identical pairings: comparison with bbpPairings (left) and its checker (right)" width="840">
 </picture>
 
-How these were run: [white paper of Ason Chess Manager, sections 7 and 8](https://github.com/0x1428571429/Ason-Chess-Manager/blob/main/docs/whitepaper.md#7-how-it-is-checked).
-This library is not endorsed or certified by FIDE.
+*Figure 5. Share of rounds with identical pairings: comparison with bbpPairings (left) and its checker (right)*
+
+The procedures are described in sections 7 and 8 of the
+[Ason Chess Manager white paper](https://github.com/0x1428571429/Ason-Chess-Manager/blob/main/docs/whitepaper.md#7-how-it-is-checked).
+This engine has not been endorsed or certified by FIDE.
+
+This project was named open-pairing-engine up to version 0.4.1.
 
 ## Use
 

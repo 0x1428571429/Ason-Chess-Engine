@@ -25,60 +25,62 @@
 [日本語](ja.md) ·
 [한국어](ko.md)
 
-Um motor de código aberto que emparceira torneios de xadrez segundo o sistema suíço holandês da FIDE. Decide quem joga contra quem; não joga xadrez.
+O Ason-Chess-Engine é um motor de emparceiramento de código aberto para torneios de xadrez. Implementa o sistema holandês da FIDE (C.04.3) e determina os emparceiramentos e as cores de cada ronda. Não é um motor de jogo.
 
-## O que o torna forte
+## Características
 
-- **Ótimo exato, não tentativa e erro.** Os critérios do sistema holandês são codificados, na ordem oficial de prioridade, num único peso por cada par possível; um emparelhamento de peso máximo dá a melhor ronda.
-- **Rápido.** Um algoritmo de Edmonds incremental continua a partir da última solução em vez de recomeçar do zero. Nas nossas medições, a ronda mais lenta foi 2.6 a 8 vezes mais rápida do que no bbpPairings: com 1000 jogadores, 5.9 s contra 49 s.
-- **À frente em cada ronda.** Mais rápido em todas as 49 rondas medidas, sempre com emparceiramentos idênticos; na primeira ronda, até 39 vezes mais rápido.
-- **Funciona em todo o lado.** Rust puro, sem dependências. O mesmo código serve aplicações de computador e, como WebAssembly, o navegador. Tudo é calculado localmente, sem servidor.
-- **Feito para torneios reais.** Aceleração Baku, ausências, byes, pares proibidos e sistemas de pontos como 3/1/0.
-- **Fiável.** A mesma entrada dá sempre o mesmo emparceiramento. A biblioteca não contém código unsafe e nunca vê os nomes dos jogadores.
-- **Ajuda o árbitro.** Indica a preferência de cor e as flutuações de cada jogador para verificação, e escreve os dados TRF lidos por outros programas.
-- **De uso livre.** Apache 2.0, também para produtos comerciais. Testado automaticamente em Linux, macOS e Windows.
+- **Otimização exata.** Os critérios do sistema holandês são codificados, na ordem oficial de prioridade, num único peso para cada par possível. O emparceiramento da ronda é obtido por um emparelhamento de peso máximo, com uma versão incremental do algoritmo de Edmonds.
+- **Portabilidade.** Escrito em Rust, sem dependências externas. O mesmo código é executado em aplicações de computador e, compilado para WebAssembly, em navegadores. Todos os cálculos são locais; não é necessário servidor.
+- **Regras de torneio.** Suporta a aceleração Baku, ausências, byes, pares proibidos e sistemas de pontuação configuráveis, como 3/1/0.
+- **Determinismo e segurança.** Dados idênticos produzem sempre os mesmos emparceiramentos. A biblioteca não contém código unsafe nem processa nomes de jogadores.
+- **Apoio ao árbitro.** Indica a preferência de cor e as flutuações de cada jogador para verificação e gera dados TRF para outros programas de emparceiramento.
+- **Licença.** Apache License 2.0, que permite a utilização comercial.
 
-**Segundos por ronda com 1000 jogadores (menos é melhor)**
+## Desempenho
+
+Comparação com o bbpPairings num MacBook com processador Apple, em 49 rondas de 64 a 2000 jogadores. Os emparceiramentos foram idênticos nas 49 rondas e este motor foi mais rápido em todas elas. Na ronda mais lenta de cada dimensão, o fator de aceleração situou-se entre 2.6 e 8.3.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/rounds-dark.svg">
-  <img src="charts/rounds-light.svg" alt="Segundos por ronda com 1000 jogadores (menos é melhor)" width="840">
+  <img src="charts/rounds-light.svg" alt="Tempo por ronda com 1000 jogadores, em segundos" width="840">
 </picture>
 
-**Um torneio inteiro, 11 rondas com 1000 jogadores: tempo total de emparceiramento**
+*Figura 1. Tempo por ronda com 1000 jogadores, em segundos*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/event-dark.svg">
-  <img src="charts/event-light.svg" alt="Um torneio inteiro, 11 rondas com 1000 jogadores: tempo total de emparceiramento" width="840">
+  <img src="charts/event-light.svg" alt="Tempo total de emparceiramento de um torneio de 11 rondas com 1000 jogadores" width="840">
 </picture>
 
-**Ronda mais lenta: quantas vezes mais rápida do que o bbpPairings, por número de jogadores**
+*Figura 2. Tempo total de emparceiramento de um torneio de 11 rondas com 1000 jogadores*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/speedup-dark.svg">
-  <img src="charts/speedup-light.svg" alt="Ronda mais lenta: quantas vezes mais rápida do que o bbpPairings, por número de jogadores" width="840">
+  <img src="charts/speedup-light.svg" alt="Aceleração face ao bbpPairings na ronda mais lenta, por número de jogadores" width="840">
 </picture>
 
-**Primeira ronda: quantas vezes mais rápida do que o bbpPairings, por número de jogadores**
+*Figura 3. Aceleração face ao bbpPairings na ronda mais lenta, por número de jogadores*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/first-dark.svg">
-  <img src="charts/first-light.svg" alt="Primeira ronda: quantas vezes mais rápida do que o bbpPairings, por número de jogadores" width="840">
+  <img src="charts/first-light.svg" alt="Aceleração face ao bbpPairings na primeira ronda, por número de jogadores" width="840">
 </picture>
 
-## Com o que é comparado nos testes
+*Figura 4. Aceleração face ao bbpPairings na primeira ronda, por número de jogadores*
 
-- **bbpPairings**, o motor C++ de código aberto de que deriva: 4000 torneios simulados, 25381 rondas, todos os pares e cores idênticos.
-- **Os casos de teste do sistema holandês publicados com o bbpPairings**: todos passaram.
-- **O verificador independente do bbpPairings**: 1935 torneios aleatórios, 15482 rondas, nenhuma diferença.
+## Verificação
 
-**Rondas com emparceiramentos idênticos: face ao bbpPairings (à esquerda), pelo seu verificador independente (à direita)**
+- **Comparação com o bbpPairings**, o motor C++ de código aberto de que este motor deriva: 4000 torneios simulados, 25381 rondas; todos os emparceiramentos e cores idênticos.
+- **Casos de teste publicados**: todos os casos do sistema holandês distribuídos com o bbpPairings são aprovados.
+- **Verificação independente**: 1935 torneios gerados aleatoriamente, 15482 rondas, examinados com o verificador do bbpPairings; sem discrepâncias.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/identical-dark.svg">
-  <img src="charts/identical-light.svg" alt="Rondas com emparceiramentos idênticos: face ao bbpPairings (à esquerda), pelo seu verificador independente (à direita)" width="840">
+  <img src="charts/identical-light.svg" alt="Proporção de rondas com emparceiramentos idênticos: comparação com o bbpPairings (à esquerda) e o seu verificador (à direita)" width="840">
 </picture>
 
-Não é reconhecido nem certificado pela FIDE.
+*Figura 5. Proporção de rondas com emparceiramentos idênticos: comparação com o bbpPairings (à esquerda) e o seu verificador (à direita)*
+
+Este motor não é reconhecido nem certificado pela FIDE.
 
 [Documentação completa (em inglês)](../../README.md)

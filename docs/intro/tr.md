@@ -25,60 +25,62 @@
 [日本語](ja.md) ·
 [한국어](ko.md)
 
-Satranç turnuvalarını FIDE’nin Hollanda İsviçre sistemine göre eşleştiren açık kaynaklı bir motor. Kimin kiminle oynayacağına karar verir; satranç oynamaz.
+Ason-Chess-Engine, satranç turnuvaları için açık kaynaklı bir eşleştirme motorudur. FIDE Hollanda sistemini (C.04.3) uygular ve her turun eşleşmelerini ve renklerini belirler. Satranç oynayan bir motor değildir.
 
-## Gücü nereden geliyor
+## Özellikler
 
-- **Deneme yanılma değil, kesin en iyi çözüm.** Hollanda sisteminin ölçütleri resmî öncelik sırasıyla her olası eşleşme için tek bir ağırlığa yazılır; en büyük ağırlıklı eşleme en iyi turu verir.
-- **Hızlı.** Artımlı Edmonds algoritması baştan başlamak yerine önceki çözümden devam eder. Ölçümlerimizde en yavaş tur bbpPairings’e göre 2.6 ila 8 kat hızlıydı: 1000 oyuncuda 49 sn yerine 5.9 sn.
-- **Her turda önde.** Ölçülen 49 turun hepsinde daha hızlı, eşleşmeler her zaman aynı; ilk turda 39 kata kadar daha hızlı.
-- **Her yerde çalışır.** Bağımlılığı olmayan saf Rust. Aynı kod masaüstü programlarında ve WebAssembly olarak tarayıcıda çalışır. Her şey yerelde hesaplanır, sunucu gerekmez.
-- **Gerçek turnuvalar için.** Bakü hızlandırması, katılmayanlar, bye, yasak eşleşmeler ve 3/1/0 gibi puan sistemleri.
-- **Güvenilir.** Aynı girdi her zaman aynı eşleştirmeyi verir. Kitaplıkta unsafe kod yoktur ve oyuncu adlarını hiç görmez.
-- **Hakeme yardımcı olur.** Denetim için her oyuncunun renk tercihini ve kaymalarını bildirir, diğer programların okuduğu TRF verisini yazar.
-- **Serbestçe kullanılır.** Apache 2.0, ticari ürünlerde de. Linux, macOS ve Windows’ta otomatik test edilir.
+- **Kesin eniyileme.** Hollanda sisteminin ölçütleri, resmî öncelik sırasıyla, olası her eşleşme için tek bir ağırlıkta kodlanır. Turun eşleştirmesi, Edmonds algoritmasının artımlı bir biçimiyle hesaplanan en büyük ağırlıklı eşlemeden elde edilir.
+- **Taşınabilirlik.** Rust ile yazılmıştır, dış bağımlılığı yoktur. Aynı kod masaüstü uygulamalarında ve WebAssembly olarak derlendiğinde web tarayıcılarında çalışır. Tüm hesaplamalar yerel olarak yapılır; sunucu gerekmez.
+- **Turnuva kuralları.** Bakü hızlandırmasını, katılmamaları, bye durumlarını, yasak eşleşmeleri ve 3/1/0 gibi ayarlanabilir puan sistemlerini destekler.
+- **Belirlenimcilik ve güvenlik.** Aynı girdi her zaman aynı eşleştirmeyi üretir. Kitaplık unsafe kod içermez ve oyuncu adlarını işlemez.
+- **Hakem desteği.** Denetim için her oyuncunun renk tercihini ve kaymalarını bildirir, diğer eşleştirme programları için TRF verisi üretir.
+- **Lisans.** Ticari kullanıma izin veren Apache License 2.0.
 
-**1000 oyuncuda tur başına saniye (az olan daha iyi)**
+## Başarım
+
+bbpPairings ile karşılaştırma, Apple işlemcili bir MacBook üzerinde, 64 ile 2000 arası oyuncuyla toplam 49 turda yapılmıştır. Eşleşmeler 49 turun tamamında aynıdır ve bu motor her turda daha hızlıdır. Her oyuncu sayısındaki en yavaş turda hızlanma 2.6 ile 8.3 kat arasındadır.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/rounds-dark.svg">
-  <img src="charts/rounds-light.svg" alt="1000 oyuncuda tur başına saniye (az olan daha iyi)" width="840">
+  <img src="charts/rounds-light.svg" alt="1000 oyuncuda tur başına süre, saniye" width="840">
 </picture>
 
-**Bütün bir turnuva, 1000 oyuncuyla 11 tur: toplam eşleştirme süresi**
+*Şekil 1. 1000 oyuncuda tur başına süre, saniye*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/event-dark.svg">
-  <img src="charts/event-light.svg" alt="Bütün bir turnuva, 1000 oyuncuyla 11 tur: toplam eşleştirme süresi" width="840">
+  <img src="charts/event-light.svg" alt="1000 oyunculu, 11 turluk bir turnuvanın toplam eşleştirme süresi" width="840">
 </picture>
 
-**En yavaş tur: oyuncu sayısına göre bbpPairings’ten kaç kat hızlı**
+*Şekil 2. 1000 oyunculu, 11 turluk bir turnuvanın toplam eşleştirme süresi*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/speedup-dark.svg">
-  <img src="charts/speedup-light.svg" alt="En yavaş tur: oyuncu sayısına göre bbpPairings’ten kaç kat hızlı" width="840">
+  <img src="charts/speedup-light.svg" alt="En yavaş turda bbpPairings’e göre hızlanma, oyuncu sayısına göre" width="840">
 </picture>
 
-**İlk tur: oyuncu sayısına göre bbpPairings’ten kaç kat hızlı**
+*Şekil 3. En yavaş turda bbpPairings’e göre hızlanma, oyuncu sayısına göre*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/first-dark.svg">
-  <img src="charts/first-light.svg" alt="İlk tur: oyuncu sayısına göre bbpPairings’ten kaç kat hızlı" width="840">
+  <img src="charts/first-light.svg" alt="İlk turda bbpPairings’e göre hızlanma, oyuncu sayısına göre" width="840">
 </picture>
 
-## Testlerde neyle karşılaştırılıyor
+*Şekil 4. İlk turda bbpPairings’e göre hızlanma, oyuncu sayısına göre*
 
-- **bbpPairings**, uyarlandığı açık kaynaklı C++ motoru: 4000 simüle turnuva, 25381 tur, tüm eşleşmeler ve renkler aynı.
-- **bbpPairings ile yayımlanan Hollanda sistemi testleri**: hepsi geçti.
-- **bbpPairings’in bağımsız denetim programı**: 1935 rastgele turnuva, 15482 tur, hiçbir fark yok.
+## Doğrulama
 
-**Eşleşmeleri aynı çıkan turlar: bbpPairings ile karşılaştırma (solda), onun bağımsız denetim programı (sağda)**
+- **bbpPairings ile karşılaştırma** (bu motorun uyarlandığı açık kaynaklı C++ motoru): 4000 simüle turnuva, 25381 tur; tüm eşleşmeler ve renkler aynıdır.
+- **Yayımlanmış testler**: bbpPairings ile dağıtılan tüm Hollanda sistemi testleri başarılıdır.
+- **Bağımsız denetim**: Rastgele üretilen 1935 turnuva, 15482 tur, bbpPairings denetim programıyla incelenmiştir; fark bulunmamıştır.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/identical-dark.svg">
-  <img src="charts/identical-light.svg" alt="Eşleşmeleri aynı çıkan turlar: bbpPairings ile karşılaştırma (solda), onun bağımsız denetim programı (sağda)" width="840">
+  <img src="charts/identical-light.svg" alt="Aynı eşleştirmeye sahip turların oranı: bbpPairings ile karşılaştırma (solda) ve onun denetim programı (sağda)" width="840">
 </picture>
 
-FIDE tarafından onaylanmamış ve sertifikalandırılmamıştır.
+*Şekil 5. Aynı eşleştirmeye sahip turların oranı: bbpPairings ile karşılaştırma (solda) ve onun denetim programı (sağda)*
+
+Bu motor FIDE tarafından onaylanmamış ve sertifikalandırılmamıştır.
 
 [Tüm belgeler (İngilizce)](../../README.md)

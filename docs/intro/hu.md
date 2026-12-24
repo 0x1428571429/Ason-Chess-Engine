@@ -25,60 +25,62 @@
 [日本語](ja.md) ·
 [한국어](ko.md)
 
-Nyílt forráskódú motor, amely a FIDE holland svájci rendszere szerint párosít sakkversenyeket. Azt dönti el, ki kivel játszik; sakkozni nem tud.
+Az Ason-Chess-Engine nyílt forráskódú párosítómotor sakkversenyekhez. A FIDE holland rendszerét (C.04.3) valósítja meg, és meghatározza az egyes fordulók párosítását és színeit. Nem sakkozó motor.
 
-## Miben erős
+## Jellemzők
 
-- **Pontos optimum, nem próbálgatás.** A holland rendszer szempontjai hivatalos fontossági sorrendjükben egyetlen súlyba kerülnek minden lehetséges párnál; a legnagyobb súlyú párosítás adja a legjobb fordulót.
-- **Gyors.** Az inkrementális Edmonds-algoritmus az előző megoldásból folytatja, nem kezdi elölről. Méréseinkben a leglassabb forduló 2.6–8-szor gyorsabb volt, mint a bbpPairings esetén: 1000 játékosnál 5.9 s a 49 s-mal szemben.
-- **Minden fordulóban az élen.** Mind a 49 mért fordulóban gyorsabb, mindig azonos párosítással; az első fordulóban akár 39-szer gyorsabb.
-- **Mindenhol fut.** Tiszta Rust, függőségek nélkül. Ugyanaz a kód fut asztali programokban és WebAssemblyként a böngészőben. Minden helyben számolódik, kiszolgáló nélkül.
-- **Valódi versenyekre.** Baku-gyorsítás, hiányzások, erőnyerők, tiltott párok és olyan pontrendszerek, mint a 3/1/0.
-- **Megbízható.** Ugyanaz a bemenet mindig ugyanazt a párosítást adja. A könyvtárban nincs unsafe kód, és sosem látja a játékosok nevét.
-- **Segíti a versenybírót.** Megadja minden játékos színpreferenciáját és lebegését az ellenőrzéshez, és más programok által olvasható TRF-adatokat ír.
-- **Szabadon használható.** Apache 2.0, kereskedelmi termékekben is. Automatikusan tesztelve Linuxon, macOS-en és Windowson.
+- **Pontos optimalizálás.** A holland rendszer szempontjai hivatalos fontossági sorrendjükben egyetlen súlyba vannak kódolva minden lehetséges párnál. A forduló párosítását maximális súlyú párosítás adja, amelyet Edmonds algoritmusának inkrementális változata számít ki.
+- **Hordozhatóság.** Rust nyelven készült, külső függőségek nélkül. Ugyanaz a kód fut asztali alkalmazásokban és WebAssembly formára fordítva webböngészőkben. Minden számítás helyben történik; kiszolgáló nem szükséges.
+- **Versenyszabályok.** Támogatja a Baku-gyorsítást, a hiányzásokat, az erőnyerőket, a tiltott párokat és a beállítható pontrendszereket, például 3/1/0.
+- **Determinizmus és biztonság.** Azonos bemenet mindig azonos párosítást eredményez. A könyvtár nem tartalmaz unsafe kódot, és nem kezeli a játékosok nevét.
+- **Versenybírói támogatás.** Ellenőrzés céljából megadja minden játékos színpreferenciáját és lebegését, és TRF-adatokat állít elő más párosítóprogramok számára.
+- **Licenc.** Apache License 2.0, amely engedélyezi a kereskedelmi felhasználást.
 
-**Másodperc fordulónként 1000 játékosnál (a kevesebb a jobb)**
+## Teljesítmény
+
+Összehasonlítás a bbpPairings programmal Apple processzoros MacBookon, 49 fordulóban, 64–2000 játékossal. A párosítások mind a 49 fordulóban megegyeztek, és ez a motor mindegyikben gyorsabb volt. Az egyes létszámok leglassabb fordulójában a gyorsulás 2.6 és 8.3 közötti volt.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/rounds-dark.svg">
-  <img src="charts/rounds-light.svg" alt="Másodperc fordulónként 1000 játékosnál (a kevesebb a jobb)" width="840">
+  <img src="charts/rounds-light.svg" alt="Fordulónkénti idő 1000 játékosnál, másodpercben" width="840">
 </picture>
 
-**Egy teljes verseny, 11 forduló 1000 játékossal: a párosítás összes ideje**
+*1. ábra. Fordulónkénti idő 1000 játékosnál, másodpercben*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/event-dark.svg">
-  <img src="charts/event-light.svg" alt="Egy teljes verseny, 11 forduló 1000 játékossal: a párosítás összes ideje" width="840">
+  <img src="charts/event-light.svg" alt="Egy 11 fordulós, 1000 játékosos verseny teljes párosítási ideje" width="840">
 </picture>
 
-**A leglassabb forduló: hányszor gyorsabb a bbpPairingsnél, játékosszám szerint**
+*2. ábra. Egy 11 fordulós, 1000 játékosos verseny teljes párosítási ideje*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/speedup-dark.svg">
-  <img src="charts/speedup-light.svg" alt="A leglassabb forduló: hányszor gyorsabb a bbpPairingsnél, játékosszám szerint" width="840">
+  <img src="charts/speedup-light.svg" alt="Gyorsulás a bbpPairings programhoz képest a leglassabb fordulóban, játékosszám szerint" width="840">
 </picture>
 
-**Első forduló: hányszor gyorsabb a bbpPairingsnél, játékosszám szerint**
+*3. ábra. Gyorsulás a bbpPairings programhoz képest a leglassabb fordulóban, játékosszám szerint*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/first-dark.svg">
-  <img src="charts/first-light.svg" alt="Első forduló: hányszor gyorsabb a bbpPairingsnél, játékosszám szerint" width="840">
+  <img src="charts/first-light.svg" alt="Gyorsulás a bbpPairings programhoz képest az első fordulóban, játékosszám szerint" width="840">
 </picture>
 
-## Mihez mérik a tesztek
+*4. ábra. Gyorsulás a bbpPairings programhoz képest az első fordulóban, játékosszám szerint*
 
-- **bbpPairings**, a nyílt forráskódú C++ motor, amelyből átültették: 4000 szimulált verseny, 25381 forduló, minden pár és szín azonos.
-- **A bbpPairingsszel közzétett holland tesztesetek**: mind sikeres.
-- **A bbpPairings független ellenőrző programja**: 1935 véletlenszerű verseny, 15482 forduló, nincs eltérés.
+## Ellenőrzés
 
-**Azonos párosítású fordulók: a bbpPairingshez képest (balra), annak független ellenőrzője szerint (jobbra)**
+- **Összehasonlítás a bbpPairings programmal**, azzal a nyílt forráskódú C++ motorral, amelyből ezt a motort átültették: 4000 szimulált verseny, 25381 forduló; minden pár és szín azonos.
+- **Közzétett tesztesetek**: a bbpPairings programmal terjesztett összes holland rendszerű teszteset sikeres.
+- **Független ellenőrzés**: 1935 véletlenszerűen előállított verseny, 15482 forduló, a bbpPairings ellenőrző programjával vizsgálva; eltérés nem volt.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/identical-dark.svg">
-  <img src="charts/identical-light.svg" alt="Azonos párosítású fordulók: a bbpPairingshez képest (balra), annak független ellenőrzője szerint (jobbra)" width="840">
+  <img src="charts/identical-light.svg" alt="Az azonos párosítású fordulók aránya: összehasonlítás a bbpPairings programmal (balra) és annak ellenőrző programja (jobbra)" width="840">
 </picture>
 
-A FIDE nem hagyta jóvá és nem tanúsította.
+*5. ábra. Az azonos párosítású fordulók aránya: összehasonlítás a bbpPairings programmal (balra) és annak ellenőrző programja (jobbra)*
 
-[Teljes dokumentáció (angolul)](../../README.md)
+A motort a FIDE nem hagyta jóvá és nem tanúsította.
+
+[Teljes dokumentáció (angol nyelven)](../../README.md)

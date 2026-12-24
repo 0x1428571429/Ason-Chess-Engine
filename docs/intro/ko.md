@@ -25,60 +25,62 @@
 [日本語](ja.md) ·
 **한국어**
 
-FIDE 더치 스위스 방식으로 체스 대회의 대진을 짜는 오픈소스 엔진입니다. 누가 누구와 둘지를 정하며, 체스를 두지는 않습니다.
+Ason-Chess-Engine은 체스 대회를 위한 오픈소스 대진 엔진입니다. FIDE 더치 방식(C.04.3)을 구현하며, 각 라운드의 대진과 색을 결정합니다. 체스를 두는 엔진이 아닙니다.
 
-## 강점
+## 주요 특징
 
-- **시행착오가 아닌 정확한 최적해.** 더치 방식의 기준을 공식 우선순위 그대로 가능한 대진마다 하나의 가중치로 담고, 최대 가중치 매칭으로 가장 좋은 라운드를 구합니다.
-- **빠릅니다.** 증분식 Edmonds 알고리즘이 처음부터 다시 하지 않고 이전 해에서 이어서 계산합니다. 자체 측정에서 가장 느린 라운드가 bbpPairings보다 2.6~8배 빨랐습니다. 1000명일 때 49초 대 5.9초입니다.
-- **모든 라운드에서 앞섭니다.** 측정한 49개 라운드 모두에서 더 빠르고 대진은 항상 같습니다. 첫 라운드에서는 최대 39배 빠릅니다.
-- **어디서나 실행됩니다.** 의존성이 없는 순수 Rust입니다. 같은 코드가 데스크톱 앱에서도, WebAssembly로 브라우저에서도 실행됩니다. 모든 계산은 기기에서 이루어지며 서버가 필요 없습니다.
-- **실제 대회를 위해.** 바쿠 가속, 결석, 부전승, 금지된 대진, 3/1/0 같은 점수 방식을 지원합니다.
-- **믿을 수 있습니다.** 같은 입력은 항상 같은 대진을 만듭니다. 라이브러리에는 unsafe 코드가 없고 선수 이름을 전혀 보지 않습니다.
-- **심판을 돕습니다.** 점검을 위해 선수별 색 선호와 플로트를 알려 주고, 다른 프로그램이 읽는 TRF 데이터를 씁니다.
-- **자유롭게 쓸 수 있습니다.** Apache 2.0이며 상용 제품에도 가능합니다. Linux, macOS, Windows에서 자동으로 테스트합니다.
+- **정확한 최적화.** 더치 방식의 기준을 공식 우선순위에 따라 가능한 대진마다 하나의 가중치로 부호화합니다. 라운드의 대진은 Edmonds 알고리즘의 증분 형태로 계산한 최대 가중치 매칭에서 얻습니다.
+- **이식성.** Rust로 작성되었으며 외부 의존성이 없습니다. 동일한 코드가 데스크톱 애플리케이션에서 실행되고, WebAssembly로 컴파일하면 웹 브라우저에서도 실행됩니다. 모든 계산은 로컬에서 수행되며 서버가 필요하지 않습니다.
+- **대회 규정.** 바쿠 가속, 결석, 부전승, 금지된 대진 및 3/1/0과 같은 설정 가능한 점수 방식을 지원합니다.
+- **결정성과 안전성.** 동일한 입력은 항상 동일한 대진을 산출합니다. 라이브러리에는 unsafe 코드가 없으며 선수 이름을 처리하지 않습니다.
+- **심판 지원.** 검증을 위해 선수별 색 선호와 플로트를 제공하고, 다른 대진 프로그램에서 사용할 TRF 데이터를 생성합니다.
+- **라이선스.** 상업적 사용을 허용하는 Apache License 2.0입니다.
 
-**1000명일 때 라운드당 시간(초, 낮을수록 좋음)**
+## 성능
+
+Apple 프로세서를 탑재한 MacBook에서 64~2000명, 총 49개 라운드로 bbpPairings와 비교하였습니다. 49개 라운드 모두에서 대진이 일치하였으며, 모든 라운드에서 본 엔진이 더 빨랐습니다. 각 규모에서 가장 오래 걸린 라운드의 속도 향상은 2.6~8.3배입니다.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/rounds-dark.svg">
-  <img src="charts/rounds-light.svg" alt="1000명일 때 라운드당 시간(초, 낮을수록 좋음)" width="840">
+  <img src="charts/rounds-light.svg" alt="1000명 규모의 라운드별 소요 시간(초)" width="840">
 </picture>
 
-**대회 전체(1000명, 11라운드)의 총 대진 시간**
+*그림 1. 1000명 규모의 라운드별 소요 시간(초)*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/event-dark.svg">
-  <img src="charts/event-light.svg" alt="대회 전체(1000명, 11라운드)의 총 대진 시간" width="840">
+  <img src="charts/event-light.svg" alt="1000명, 11라운드 대회의 총 대진 소요 시간" width="840">
 </picture>
 
-**가장 느린 라운드가 bbpPairings보다 몇 배 빠른지(참가자 수별)**
+*그림 2. 1000명, 11라운드 대회의 총 대진 소요 시간*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/speedup-dark.svg">
-  <img src="charts/speedup-light.svg" alt="가장 느린 라운드가 bbpPairings보다 몇 배 빠른지(참가자 수별)" width="840">
+  <img src="charts/speedup-light.svg" alt="가장 오래 걸린 라운드의 bbpPairings 대비 속도 향상(참가자 수별)" width="840">
 </picture>
 
-**첫 라운드가 bbpPairings보다 몇 배 빠른지(참가자 수별)**
+*그림 3. 가장 오래 걸린 라운드의 bbpPairings 대비 속도 향상(참가자 수별)*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/first-dark.svg">
-  <img src="charts/first-light.svg" alt="첫 라운드가 bbpPairings보다 몇 배 빠른지(참가자 수별)" width="840">
+  <img src="charts/first-light.svg" alt="첫 라운드의 bbpPairings 대비 속도 향상(참가자 수별)" width="840">
 </picture>
 
-## 무엇과 비교해 테스트하나
+*그림 4. 첫 라운드의 bbpPairings 대비 속도 향상(참가자 수별)*
 
-- **bbpPairings**(이 엔진의 원본인 오픈소스 C++ 엔진): 모의 대회 4000개, 25381라운드에서 대진과 색이 모두 일치.
-- **bbpPairings와 함께 공개된 더치 방식 테스트 사례**: 모두 통과.
-- **bbpPairings의 독립 검사 프로그램**: 무작위 대회 1935개, 15482라운드에서 차이 없음.
+## 검증
 
-**대진이 완전히 일치한 라운드: bbpPairings와 비교(왼쪽), 그 독립 검사 프로그램으로 확인(오른쪽)**
+- **bbpPairings와의 비교**(본 엔진의 원본인 오픈소스 C++ 엔진): 모의 대회 4000개, 25381라운드에서 대진과 색이 모두 일치하였습니다.
+- **공개 테스트 사례**: bbpPairings와 함께 배포되는 더치 방식 테스트 사례를 모두 통과하였습니다.
+- **독립 검사**: 무작위로 생성한 대회 1935개, 15482라운드를 bbpPairings의 검사 프로그램으로 확인한 결과 차이가 없었습니다.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/identical-dark.svg">
-  <img src="charts/identical-light.svg" alt="대진이 완전히 일치한 라운드: bbpPairings와 비교(왼쪽), 그 독립 검사 프로그램으로 확인(오른쪽)" width="840">
+  <img src="charts/identical-light.svg" alt="대진이 일치한 라운드의 비율: bbpPairings와의 비교(왼쪽), 그 검사 프로그램에 의한 확인(오른쪽)" width="840">
 </picture>
 
-FIDE의 승인이나 인증을 받지 않았습니다.
+*그림 5. 대진이 일치한 라운드의 비율: bbpPairings와의 비교(왼쪽), 그 검사 프로그램에 의한 확인(오른쪽)*
+
+본 엔진은 FIDE의 승인이나 인증을 받지 않았습니다.
 
 [전체 문서(영어)](../../README.md)

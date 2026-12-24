@@ -25,60 +25,62 @@
 [日本語](ja.md) ·
 [한국어](ko.md)
 
-Công cụ mã nguồn mở xếp cặp giải cờ vua theo hệ Thụy Sĩ Hà Lan của FIDE. Nó quyết định ai gặp ai; nó không chơi cờ.
+Ason-Chess-Engine là công cụ xếp cặp mã nguồn mở dành cho các giải cờ vua. Công cụ triển khai hệ Hà Lan của FIDE (C.04.3), xác định các cặp đấu và màu quân của mỗi vòng. Đây không phải là phần mềm chơi cờ.
 
-## Điểm mạnh
+## Đặc điểm
 
-- **Tối ưu chính xác, không phải thử sai.** Các tiêu chí của hệ Hà Lan được mã hóa theo đúng thứ tự ưu tiên chính thức thành một trọng số cho mỗi cặp có thể có; phép ghép cặp trọng số lớn nhất cho ra vòng đấu tốt nhất.
-- **Nhanh.** Thuật toán Edmonds gia tăng tiếp tục từ lời giải trước thay vì làm lại từ đầu. Theo phép đo của chúng tôi, vòng chậm nhất nhanh hơn bbpPairings từ 2.6 đến 8 lần: 5.9 giây so với 49 giây với 1000 kỳ thủ.
-- **Dẫn trước ở mọi vòng.** Nhanh hơn trong cả 49 vòng đã đo, luôn cho kết quả xếp cặp giống hệt; ở vòng đầu nhanh hơn tới 39 lần.
-- **Chạy ở mọi nơi.** Thuần Rust, không phụ thuộc thư viện nào. Cùng một mã nguồn chạy trong ứng dụng máy tính và, dưới dạng WebAssembly, trong trình duyệt. Mọi tính toán đều tại chỗ, không cần máy chủ.
-- **Dành cho giải đấu thật.** Tăng tốc Baku, vắng mặt, miễn đấu, cặp bị cấm và các hệ điểm như 3/1/0.
-- **Đáng tin cậy.** Cùng dữ liệu vào luôn cho cùng kết quả xếp cặp. Thư viện không có mã unsafe và không bao giờ thấy tên kỳ thủ.
-- **Hỗ trợ trọng tài.** Cho biết ưu tiên màu quân và việc trôi nhóm của từng kỳ thủ để kiểm tra, và ghi dữ liệu TRF mà các chương trình khác đọc được.
-- **Tự do sử dụng.** Apache 2.0, kể cả trong sản phẩm thương mại. Được kiểm thử tự động trên Linux, macOS và Windows.
+- **Tối ưu chính xác.** Các tiêu chí của hệ Hà Lan được mã hóa theo thứ tự ưu tiên chính thức vào một trọng số duy nhất cho mỗi cặp có thể có. Kết quả xếp cặp của vòng đấu là phép ghép cặp có trọng số lớn nhất, được tính bằng dạng gia tăng của thuật toán Edmonds.
+- **Tính khả chuyển.** Được viết bằng Rust, không có phụ thuộc bên ngoài. Cùng một mã nguồn chạy trong ứng dụng máy tính và, khi biên dịch sang WebAssembly, trong trình duyệt web. Mọi tính toán được thực hiện tại chỗ; không cần máy chủ.
+- **Quy tắc giải đấu.** Hỗ trợ tăng tốc Baku, vắng mặt, miễn đấu, cặp bị cấm và các hệ điểm có thể cấu hình như 3/1/0.
+- **Tính tất định và an toàn.** Dữ liệu đầu vào giống nhau luôn cho kết quả xếp cặp giống nhau. Thư viện không chứa mã unsafe và không xử lý tên kỳ thủ.
+- **Hỗ trợ trọng tài.** Cung cấp ưu tiên màu quân và tình trạng trôi nhóm của từng kỳ thủ để kiểm tra, đồng thời tạo dữ liệu TRF cho các chương trình xếp cặp khác.
+- **Giấy phép.** Apache License 2.0, cho phép sử dụng thương mại.
 
-**Số giây mỗi vòng với 1000 kỳ thủ (thấp hơn là tốt hơn)**
+## Hiệu năng
+
+So sánh với bbpPairings trên máy MacBook dùng bộ xử lý Apple, qua 49 vòng với 64 đến 2000 kỳ thủ. Kết quả xếp cặp giống hệt nhau trong cả 49 vòng và công cụ này nhanh hơn ở mọi vòng. Ở vòng chậm nhất của mỗi quy mô, mức tăng tốc nằm trong khoảng từ 2.6 đến 8.3 lần.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/rounds-dark.svg">
-  <img src="charts/rounds-light.svg" alt="Số giây mỗi vòng với 1000 kỳ thủ (thấp hơn là tốt hơn)" width="840">
+  <img src="charts/rounds-light.svg" alt="Thời gian mỗi vòng với 1000 kỳ thủ, tính bằng giây" width="840">
 </picture>
 
-**Cả một giải, 11 vòng với 1000 kỳ thủ: tổng thời gian xếp cặp**
+*Hình 1. Thời gian mỗi vòng với 1000 kỳ thủ, tính bằng giây*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/event-dark.svg">
-  <img src="charts/event-light.svg" alt="Cả một giải, 11 vòng với 1000 kỳ thủ: tổng thời gian xếp cặp" width="840">
+  <img src="charts/event-light.svg" alt="Tổng thời gian xếp cặp của giải 11 vòng với 1000 kỳ thủ" width="840">
 </picture>
 
-**Vòng chậm nhất: nhanh hơn bbpPairings bao nhiêu lần, theo số kỳ thủ**
+*Hình 2. Tổng thời gian xếp cặp của giải 11 vòng với 1000 kỳ thủ*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/speedup-dark.svg">
-  <img src="charts/speedup-light.svg" alt="Vòng chậm nhất: nhanh hơn bbpPairings bao nhiêu lần, theo số kỳ thủ" width="840">
+  <img src="charts/speedup-light.svg" alt="Mức tăng tốc so với bbpPairings ở vòng chậm nhất, theo số kỳ thủ" width="840">
 </picture>
 
-**Vòng đầu: nhanh hơn bbpPairings bao nhiêu lần, theo số kỳ thủ**
+*Hình 3. Mức tăng tốc so với bbpPairings ở vòng chậm nhất, theo số kỳ thủ*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/first-dark.svg">
-  <img src="charts/first-light.svg" alt="Vòng đầu: nhanh hơn bbpPairings bao nhiêu lần, theo số kỳ thủ" width="840">
+  <img src="charts/first-light.svg" alt="Mức tăng tốc so với bbpPairings ở vòng đầu tiên, theo số kỳ thủ" width="840">
 </picture>
 
-## Được kiểm thử so với gì
+*Hình 4. Mức tăng tốc so với bbpPairings ở vòng đầu tiên, theo số kỳ thủ*
 
-- **bbpPairings**, công cụ C++ mã nguồn mở mà nó được chuyển từ đó sang: 4000 giải mô phỏng, 25381 vòng, mọi cặp và màu quân đều giống hệt.
-- **Các ca kiểm thử hệ Hà Lan công bố cùng bbpPairings**: đều đạt.
-- **Chương trình kiểm tra độc lập của bbpPairings**: 1935 giải ngẫu nhiên, 15482 vòng, không có khác biệt.
+## Kiểm chứng
 
-**Số vòng có kết quả xếp cặp giống hệt: so với bbpPairings (trái), theo chương trình kiểm tra độc lập của nó (phải)**
+- **So sánh với bbpPairings**, công cụ C++ mã nguồn mở mà công cụ này được chuyển từ đó sang: 4000 giải mô phỏng, 25381 vòng; tất cả các cặp và màu quân đều giống hệt.
+- **Ca kiểm thử đã công bố**: tất cả các ca kiểm thử hệ Hà Lan phân phối cùng bbpPairings đều đạt.
+- **Kiểm tra độc lập**: 1935 giải được tạo ngẫu nhiên, 15482 vòng, được kiểm tra bằng chương trình kiểm tra của bbpPairings; không có sai lệch.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/identical-dark.svg">
-  <img src="charts/identical-light.svg" alt="Số vòng có kết quả xếp cặp giống hệt: so với bbpPairings (trái), theo chương trình kiểm tra độc lập của nó (phải)" width="840">
+  <img src="charts/identical-light.svg" alt="Tỷ lệ vòng có kết quả xếp cặp giống hệt: so sánh với bbpPairings (trái) và chương trình kiểm tra của nó (phải)" width="840">
 </picture>
 
-Công cụ này không được FIDE công nhận hay chứng nhận.
+*Hình 5. Tỷ lệ vòng có kết quả xếp cặp giống hệt: so sánh với bbpPairings (trái) và chương trình kiểm tra của nó (phải)*
 
-[Tài liệu đầy đủ (tiếng Anh)](../../README.md)
+Công cụ này chưa được FIDE công nhận hoặc chứng nhận.
+
+[Tài liệu đầy đủ (bằng tiếng Anh)](../../README.md)

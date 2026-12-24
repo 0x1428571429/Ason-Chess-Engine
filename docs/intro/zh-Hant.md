@@ -25,59 +25,61 @@
 [日本語](ja.md) ·
 [한국어](ko.md)
 
-開源的西洋棋賽事編排引擎，依 FIDE 荷蘭制瑞士制規則決定每一輪誰對誰。它只負責編排，不會下棋。
+Ason-Chess-Engine 是一款開源的西洋棋賽事編排引擎，實作 FIDE 荷蘭制（C.04.3），用於決定每一輪的對陣與執棋顏色。本引擎不具備對弈功能。
 
-## 強在哪裡
+## 主要特性
 
-- **精確求最佳解，不靠試湊。** 荷蘭制的各條準則依官方優先順序寫進每個可能對陣的一個權重，再以最大權匹配求出整輪的最佳編排。
-- **快。** 增量式 Edmonds 帶花樹演算法：情況改變後從上一次的解繼續計算，不必從頭再來。實測最慢一輪比 bbpPairings 快 2.6 到 8 倍：1000 人時 5.9 秒，對方 49 秒。
-- **每一輪都領先。** 實測的 49 輪全部更快，編排結果全部一致；第一輪最多快 39 倍。
-- **到處能跑。** 純 Rust，無相依套件。同一套程式碼既用於桌面軟體，也能編譯成 WebAssembly 在瀏覽器中執行。全部在本機計算，不需要伺服器。
-- **適應真實比賽。** 支援 Baku 加速、缺席、輪空、禁止對陣，以及 3/1/0 等計分方式。
-- **可靠。** 同樣的輸入永遠得到同樣的編排。函式庫中沒有 unsafe 程式碼，也從不接觸棋手姓名。
-- **幫裁判核對。** 給出每位棋手的顏色傾向與升降組情況供檢查，並能匯出其他編排軟體可讀的 TRF 資料。
-- **免費可用。** Apache 2.0 授權，商業產品也能用。在 Linux、macOS 和 Windows 上自動測試。
+- **精確最佳化。** 荷蘭制的各項準則依官方規定的優先順序編碼為每個可能對陣的單一權重，再以增量式 Edmonds 帶花樹演算法求解最大權匹配，得出該輪編排。
+- **可攜性。** 以 Rust 撰寫，無外部相依套件。同一套程式碼可用於桌面應用程式，亦可編譯為 WebAssembly 在瀏覽器中執行。全部計算於本機完成，無需伺服器。
+- **賽事規則。** 支援 Baku 加速、缺席、輪空、禁止對陣，以及 3/1/0 等可設定的計分方式。
+- **確定性與安全性。** 相同輸入始終產生相同編排。函式庫不含 unsafe 程式碼，且不處理棋手姓名。
+- **裁判支援。** 提供每位棋手的顏色傾向與升降組資訊以供核查，並可產生供其他編排軟體使用的 TRF 資料。
+- **授權條款。** Apache License 2.0，允許商業使用。
 
-**1000 人時每一輪的用時（秒，越低越好）**
+## 效能
+
+在搭載 Apple 晶片的 MacBook 上與 bbpPairings 進行比較，規模為 64 至 2000 人，共 49 輪。兩者在全部 49 輪中的編排結果一致，且本引擎每一輪用時均較短。以各規模下用時最長的一輪計，加速比為 2.6 至 8.3。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/rounds-dark.svg">
-  <img src="charts/rounds-light.svg" alt="1000 人時每一輪的用時（秒，越低越好）" width="840">
+  <img src="charts/rounds-light.svg" alt="1000 人規模下各輪用時（秒）" width="840">
 </picture>
 
-**1000 人、11 輪整場比賽的編排總用時**
+*圖 1　1000 人規模下各輪用時（秒）*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/event-dark.svg">
-  <img src="charts/event-light.svg" alt="1000 人、11 輪整場比賽的編排總用時" width="840">
+  <img src="charts/event-light.svg" alt="1000 人、11 輪賽事的編排總用時" width="840">
 </picture>
 
-**最慢一輪比 bbpPairings 快多少倍（按人數）**
+*圖 2　1000 人、11 輪賽事的編排總用時*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/speedup-dark.svg">
-  <img src="charts/speedup-light.svg" alt="最慢一輪比 bbpPairings 快多少倍（按人數）" width="840">
+  <img src="charts/speedup-light.svg" alt="用時最長一輪相對 bbpPairings 的加速比（依人數）" width="840">
 </picture>
 
-**第一輪比 bbpPairings 快多少倍（按人數）**
+*圖 3　用時最長一輪相對 bbpPairings 的加速比（依人數）*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/first-dark.svg">
-  <img src="charts/first-light.svg" alt="第一輪比 bbpPairings 快多少倍（按人數）" width="840">
+  <img src="charts/first-light.svg" alt="第一輪相對 bbpPairings 的加速比（依人數）" width="840">
 </picture>
 
-## 測試以什麼為基準
+*圖 4　第一輪相對 bbpPairings 的加速比（依人數）*
 
-- **bbpPairings**，本引擎移植所依據的開源 C++ 引擎：4000 場模擬賽事、25381 輪，對陣與顏色全部一致。
-- **隨 bbpPairings 發布的荷蘭制測試案例**：全部通過。
-- **bbpPairings 的獨立檢查程式**：檢查了 1935 場隨機賽事、15482 輪，沒有差異。
+## 驗證
 
-**編排完全一致的輪數：與 bbpPairings 對比（左），由其獨立檢查程式核對（右）**
+- **與 bbpPairings 比較**（本引擎移植所依據的開源 C++ 引擎）：4000 場模擬賽事，共 25381 輪，對陣與顏色全部一致。
+- **公開測試案例**：隨 bbpPairings 發布的荷蘭制測試案例全部通過。
+- **獨立檢查**：使用 bbpPairings 的檢查程式核驗 1935 場隨機產生的賽事，共 15482 輪，未發現差異。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/identical-dark.svg">
-  <img src="charts/identical-light.svg" alt="編排完全一致的輪數：與 bbpPairings 對比（左），由其獨立檢查程式核對（右）" width="840">
+  <img src="charts/identical-light.svg" alt="編排結果一致的輪次占比：與 bbpPairings 比較（左）；經其檢查程式核驗（右）" width="840">
 </picture>
+
+*圖 5　編排結果一致的輪次占比：與 bbpPairings 比較（左）；經其檢查程式核驗（右）*
 
 本引擎未獲 FIDE 認可或認證。
 

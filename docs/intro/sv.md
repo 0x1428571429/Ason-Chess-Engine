@@ -25,60 +25,62 @@
 [日本語](ja.md) ·
 [한국어](ko.md)
 
-En motor med öppen källkod som lottar schackturneringar enligt FIDE:s holländska schweizersystem. Den avgör vem som möter vem; den spelar inte schack.
+Ason-Chess-Engine är en lottningsmotor med öppen källkod för schackturneringar. Den implementerar FIDE:s holländska system (C.04.3) och bestämmer par och färger i varje rond. Den är inte en motor som spelar schack.
 
-## Varför den är stark
+## Egenskaper
 
-- **Exakt optimum, inte försök och misstag.** Det holländska systemets kriterier kodas i sin officiella prioritetsordning i en enda vikt för varje möjligt par; en matchning med maximal vikt ger den bästa ronden.
-- **Snabb.** En inkrementell Edmonds-algoritm fortsätter från den förra lösningen i stället för att börja om. I våra mätningar var den långsammaste ronden 2.6 till 8 gånger snabbare än med bbpPairings: 5.9 s mot 49 s för 1000 spelare.
-- **Före i varje rond.** Snabbare i alla 49 uppmätta ronder, alltid med identiska par; i första ronden upp till 39 gånger snabbare.
-- **Fungerar överallt.** Ren Rust utan beroenden. Samma kod körs i skrivbordsprogram och, som WebAssembly, i webbläsaren. Allt beräknas lokalt, utan server.
-- **Gjord för riktiga turneringar.** Baku-acceleration, frånvaro, frironder, förbjudna par och poängsystem som 3/1/0.
-- **Pålitlig.** Samma indata ger alltid samma lottning. Biblioteket innehåller ingen unsafe-kod och ser aldrig spelarnas namn.
-- **Hjälper domaren.** Den visar varje spelares färgpreferens och flyt för kontroll och skriver TRF-data som andra program läser.
-- **Fri att använda.** Apache 2.0, även i kommersiella produkter. Testas automatiskt på Linux, macOS och Windows.
+- **Exakt optimering.** Det holländska systemets kriterier kodas i officiell prioritetsordning i en enda vikt för varje möjligt par. Rondens lottning erhålls genom en matchning med maximal vikt, beräknad med en inkrementell form av Edmonds algoritm.
+- **Portabilitet.** Skriven i Rust, utan externa beroenden. Samma kod körs i skrivbordsprogram och, kompilerad till WebAssembly, i webbläsare. Alla beräkningar sker lokalt; ingen server krävs.
+- **Turneringsregler.** Stöder Baku-acceleration, frånvaro, frironder, förbjudna par och konfigurerbara poängsystem som 3/1/0.
+- **Determinism och säkerhet.** Samma indata ger alltid samma lottning. Biblioteket innehåller ingen unsafe-kod och behandlar inte spelarnas namn.
+- **Stöd för domaren.** Redovisar varje spelares färgpreferens och flyt för kontroll och skapar TRF-data för andra lottningsprogram.
+- **Licens.** Apache License 2.0, som tillåter kommersiell användning.
 
-**Sekunder per rond med 1000 spelare (lägre är bättre)**
+## Prestanda
+
+Jämförelse med bbpPairings på en MacBook med Apple-processor, över 49 ronder med 64 till 2000 spelare. Lottningen var identisk i alla 49 ronder och denna motor var snabbare i var och en av dem. I den långsammaste ronden för varje spelarantal var uppsnabbningen mellan 2.6 och 8.3 gånger.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/rounds-dark.svg">
-  <img src="charts/rounds-light.svg" alt="Sekunder per rond med 1000 spelare (lägre är bättre)" width="840">
+  <img src="charts/rounds-light.svg" alt="Tid per rond med 1000 spelare, i sekunder" width="840">
 </picture>
 
-**En hel turnering, 11 ronder med 1000 spelare: total lottningstid**
+*Figur 1. Tid per rond med 1000 spelare, i sekunder*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/event-dark.svg">
-  <img src="charts/event-light.svg" alt="En hel turnering, 11 ronder med 1000 spelare: total lottningstid" width="840">
+  <img src="charts/event-light.svg" alt="Total lottningstid för en turnering med 11 ronder och 1000 spelare" width="840">
 </picture>
 
-**Långsammaste ronden: hur många gånger snabbare än bbpPairings, efter antal spelare**
+*Figur 2. Total lottningstid för en turnering med 11 ronder och 1000 spelare*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/speedup-dark.svg">
-  <img src="charts/speedup-light.svg" alt="Långsammaste ronden: hur många gånger snabbare än bbpPairings, efter antal spelare" width="840">
+  <img src="charts/speedup-light.svg" alt="Uppsnabbning jämfört med bbpPairings i den långsammaste ronden, efter antal spelare" width="840">
 </picture>
 
-**Första ronden: hur många gånger snabbare än bbpPairings, efter antal spelare**
+*Figur 3. Uppsnabbning jämfört med bbpPairings i den långsammaste ronden, efter antal spelare*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/first-dark.svg">
-  <img src="charts/first-light.svg" alt="Första ronden: hur många gånger snabbare än bbpPairings, efter antal spelare" width="840">
+  <img src="charts/first-light.svg" alt="Uppsnabbning jämfört med bbpPairings i den första ronden, efter antal spelare" width="840">
 </picture>
 
-## Vad den testas mot
+*Figur 4. Uppsnabbning jämfört med bbpPairings i den första ronden, efter antal spelare*
 
-- **bbpPairings**, C++-motorn med öppen källkod som den är porterad från: 4000 simulerade turneringar, 25381 ronder, alla par och färger identiska.
-- **Testfallen för det holländska systemet som publicerats med bbpPairings**: alla godkända.
-- **Det oberoende kontrollprogrammet i bbpPairings**: 1935 slumpade turneringar, 15482 ronder, inga skillnader.
+## Verifiering
 
-**Ronder med identiska par: mot bbpPairings (vänster), enligt dess oberoende kontrollprogram (höger)**
+- **Jämförelse med bbpPairings**, den C++-motor med öppen källkod som denna motor är porterad från: 4000 simulerade turneringar, 25381 ronder; alla par och färger identiska.
+- **Publicerade testfall**: alla testfall för det holländska systemet som distribueras med bbpPairings godkänns.
+- **Oberoende kontroll**: 1935 slumpmässigt genererade turneringar, 15482 ronder, granskade med kontrollprogrammet i bbpPairings; inga avvikelser.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/identical-dark.svg">
-  <img src="charts/identical-light.svg" alt="Ronder med identiska par: mot bbpPairings (vänster), enligt dess oberoende kontrollprogram (höger)" width="840">
+  <img src="charts/identical-light.svg" alt="Andel ronder med identisk lottning: jämförelse med bbpPairings (vänster) och dess kontrollprogram (höger)" width="840">
 </picture>
 
-Den är varken godkänd eller certifierad av FIDE.
+*Figur 5. Andel ronder med identisk lottning: jämförelse med bbpPairings (vänster) och dess kontrollprogram (höger)*
 
-[Fullständig dokumentation (engelska)](../../README.md)
+Motorn är varken godkänd eller certifierad av FIDE.
+
+[Fullständig dokumentation (på engelska)](../../README.md)
