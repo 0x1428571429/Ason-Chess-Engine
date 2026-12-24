@@ -34,6 +34,24 @@ En motor med öppen källkod som lottar schackturneringar enligt FIDE:s holländ
 - **Fungerar överallt.** Ren Rust utan beroenden. Samma kod körs i skrivbordsprogram och, som WebAssembly, i webbläsaren. Allt beräknas lokalt, utan server.
 - **Gjord för riktiga turneringar.** Baku-acceleration, frånvaro, frironder, förbjudna par och poängsystem som 3/1/0.
 
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
+xychart-beta
+  title "bbpPairings ÷ Ason-Chess-Engine"
+  x-axis ["64", "128", "250", "500", "1000", "2000"]
+  y-axis "×" 0 --> 10
+  bar [2.6, 3.2, 3.4, 3.2, 8.3, 3.7]
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
+xychart-beta horizontal
+  title "1000"
+  x-axis ["Ason-Chess-Engine", "bbpPairings"]
+  y-axis "s" 0 --> 55
+  bar [5.9, 48.9]
+```
+
 ## Vad den testas mot
 
 - **bbpPairings**, C++-motorn med öppen källkod som den är porterad från: 4000 simulerade turneringar, 25381 ronder, alla par och färger identiska.

@@ -34,6 +34,24 @@
 - **हर जगह चलता है।** शुद्ध Rust, कोई निर्भरता नहीं। वही कोड डेस्कटॉप ऐप में और WebAssembly के रूप में ब्राउज़र में चलता है। सारी गणना आपके डिवाइस पर होती है, सर्वर नहीं चाहिए।
 - **असली टूर्नामेंटों के लिए।** बाकू एक्सेलेरेशन, अनुपस्थिति, बाई, वर्जित जोड़ियाँ और 3/1/0 जैसी अंक प्रणालियाँ।
 
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
+xychart-beta
+  title "bbpPairings ÷ Ason-Chess-Engine"
+  x-axis ["64", "128", "250", "500", "1000", "2000"]
+  y-axis "×" 0 --> 10
+  bar [2.6, 3.2, 3.4, 3.2, 8.3, 3.7]
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
+xychart-beta horizontal
+  title "1000"
+  x-axis ["Ason-Chess-Engine", "bbpPairings"]
+  y-axis "s" 0 --> 55
+  bar [5.9, 48.9]
+```
+
 ## जाँच किससे की जाती है
 
 - **bbpPairings**, वह ओपन-सोर्स C++ इंजन जिससे इसे पोर्ट किया गया: 4000 सिम्युलेटेड टूर्नामेंट, 25381 राउंड, सभी जोड़ियाँ और रंग समान।

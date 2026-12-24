@@ -34,6 +34,24 @@ Công cụ mã nguồn mở xếp cặp giải cờ vua theo hệ Thụy Sĩ Hà
 - **Chạy ở mọi nơi.** Thuần Rust, không phụ thuộc thư viện nào. Cùng một mã nguồn chạy trong ứng dụng máy tính và, dưới dạng WebAssembly, trong trình duyệt. Mọi tính toán đều tại chỗ, không cần máy chủ.
 - **Dành cho giải đấu thật.** Tăng tốc Baku, vắng mặt, miễn đấu, cặp bị cấm và các hệ điểm như 3/1/0.
 
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
+xychart-beta
+  title "bbpPairings ÷ Ason-Chess-Engine"
+  x-axis ["64", "128", "250", "500", "1000", "2000"]
+  y-axis "×" 0 --> 10
+  bar [2.6, 3.2, 3.4, 3.2, 8.3, 3.7]
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
+xychart-beta horizontal
+  title "1000"
+  x-axis ["Ason-Chess-Engine", "bbpPairings"]
+  y-axis "s" 0 --> 55
+  bar [5.9, 48.9]
+```
+
 ## Được kiểm thử so với gì
 
 - **bbpPairings**, công cụ C++ mã nguồn mở mà nó được chuyển từ đó sang: 4000 giải mô phỏng, 25381 vòng, mọi cặp và màu quân đều giống hệt.

@@ -34,6 +34,24 @@ Um motor de código aberto que emparceira torneios de xadrez segundo o sistema s
 - **Funciona em todo o lado.** Rust puro, sem dependências. O mesmo código serve aplicações de computador e, como WebAssembly, o navegador. Tudo é calculado localmente, sem servidor.
 - **Feito para torneios reais.** Aceleração Baku, ausências, byes, pares proibidos e sistemas de pontos como 3/1/0.
 
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
+xychart-beta
+  title "bbpPairings ÷ Ason-Chess-Engine"
+  x-axis ["64", "128", "250", "500", "1000", "2000"]
+  y-axis "×" 0 --> 10
+  bar [2.6, 3.2, 3.4, 3.2, 8.3, 3.7]
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
+xychart-beta horizontal
+  title "1000"
+  x-axis ["Ason-Chess-Engine", "bbpPairings"]
+  y-axis "s" 0 --> 55
+  bar [5.9, 48.9]
+```
+
 ## Com o que é comparado nos testes
 
 - **bbpPairings**, o motor C++ de código aberto de que deriva: 4000 torneios simulados, 25381 rondas, todos os pares e cores idênticos.

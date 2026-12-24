@@ -34,6 +34,24 @@ Eine Open-Source-Engine, die Schachturniere nach dem niederländischen Schweizer
 - **Läuft überall.** Reines Rust ohne Abhängigkeiten. Derselbe Code läuft in Desktop-Programmen und als WebAssembly im Browser. Alles wird lokal berechnet, ohne Server.
 - **Für echte Turniere gemacht.** Baku-Beschleunigung, Abwesenheiten, Freilose, verbotene Paarungen und Punktesysteme wie 3/1/0.
 
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
+xychart-beta
+  title "bbpPairings ÷ Ason-Chess-Engine"
+  x-axis ["64", "128", "250", "500", "1000", "2000"]
+  y-axis "×" 0 --> 10
+  bar [2.6, 3.2, 3.4, 3.2, 8.3, 3.7]
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
+xychart-beta horizontal
+  title "1000"
+  x-axis ["Ason-Chess-Engine", "bbpPairings"]
+  y-axis "s" 0 --> 55
+  bar [5.9, 48.9]
+```
+
 ## Woran sie getestet wird
 
 - **bbpPairings**, die Open-Source-Engine in C++, aus der sie portiert wurde: 4000 simulierte Turniere, 25381 Runden, alle Paarungen und Farben identisch.

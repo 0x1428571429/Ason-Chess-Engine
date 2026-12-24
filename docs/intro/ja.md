@@ -34,6 +34,24 @@ FIDE のダッチ方式スイス式ルールでチェス大会の組み合わせ
 - **どこでも動く。** 依存ライブラリのない純粋な Rust です。同じコードがデスクトップアプリでも、WebAssembly としてブラウザーでも動きます。計算はすべて手元で行い、サーバーは不要です。
 - **実際の大会のために。** バクー方式の加速、欠席、不戦（バイ）、禁止された対戦、3/1/0 などの得点方式に対応します。
 
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
+xychart-beta
+  title "bbpPairings ÷ Ason-Chess-Engine"
+  x-axis ["64", "128", "250", "500", "1000", "2000"]
+  y-axis "×" 0 --> 10
+  bar [2.6, 3.2, 3.4, 3.2, 8.3, 3.7]
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
+xychart-beta horizontal
+  title "1000"
+  x-axis ["Ason-Chess-Engine", "bbpPairings"]
+  y-axis "s" 0 --> 55
+  bar [5.9, 48.9]
+```
+
 ## テストの比較対象
 
 - **bbpPairings**（移植元であるオープンソースの C++ エンジン）：模擬大会 4000、25381 ラウンドで、対戦と色がすべて一致。

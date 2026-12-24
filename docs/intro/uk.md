@@ -34,6 +34,24 @@
 - **Працює всюди.** Чистий Rust без залежностей. Той самий код працює в настільних програмах і, як WebAssembly, у браузері. Усе обчислюється локально, сервер не потрібен.
 - **Для справжніх турнірів.** Бакинське прискорення, відсутності, пропуски турів, заборонені пари та системи очок на зразок 3/1/0.
 
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
+xychart-beta
+  title "bbpPairings ÷ Ason-Chess-Engine"
+  x-axis ["64", "128", "250", "500", "1000", "2000"]
+  y-axis "×" 0 --> 10
+  bar [2.6, 3.2, 3.4, 3.2, 8.3, 3.7]
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
+xychart-beta horizontal
+  title "1000"
+  x-axis ["Ason-Chess-Engine", "bbpPairings"]
+  y-axis "s" 0 --> 55
+  bar [5.9, 48.9]
+```
+
 ## З чим його звіряють у тестах
 
 - **bbpPairings**, рушій на C++ з відкритим кодом, з якого його портовано: 4000 змодельованих турнірів, 25381 тур, усі пари й кольори збіглися.

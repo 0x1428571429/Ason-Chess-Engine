@@ -34,6 +34,24 @@ FIDE 더치 스위스 방식으로 체스 대회의 대진을 짜는 오픈소�
 - **어디서나 실행됩니다.** 의존성이 없는 순수 Rust입니다. 같은 코드가 데스크톱 앱에서도, WebAssembly로 브라우저에서도 실행됩니다. 모든 계산은 기기에서 이루어지며 서버가 필요 없습니다.
 - **실제 대회를 위해.** 바쿠 가속, 결석, 부전승, 금지된 대진, 3/1/0 같은 점수 방식을 지원합니다.
 
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
+xychart-beta
+  title "bbpPairings ÷ Ason-Chess-Engine"
+  x-axis ["64", "128", "250", "500", "1000", "2000"]
+  y-axis "×" 0 --> 10
+  bar [2.6, 3.2, 3.4, 3.2, 8.3, 3.7]
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
+xychart-beta horizontal
+  title "1000"
+  x-axis ["Ason-Chess-Engine", "bbpPairings"]
+  y-axis "s" 0 --> 55
+  bar [5.9, 48.9]
+```
+
 ## 무엇과 비교해 테스트하나
 
 - **bbpPairings**(이 엔진의 원본인 오픈소스 C++ 엔진): 모의 대회 4000개, 25381라운드에서 대진과 색이 모두 일치.

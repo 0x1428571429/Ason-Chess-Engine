@@ -34,6 +34,24 @@
 - **到处能跑。** 纯 Rust，无依赖。同一套代码既用于桌面软件，也能编译成 WebAssembly 在浏览器里运行。全部在本地计算，不需要服务器。
 - **适应真实比赛。** 支持 Baku 加速、缺席、轮空、禁止对阵，以及 3/1/0 等计分方式。
 
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
+xychart-beta
+  title "bbpPairings ÷ Ason-Chess-Engine"
+  x-axis ["64", "128", "250", "500", "1000", "2000"]
+  y-axis "×" 0 --> 10
+  bar [2.6, 3.2, 3.4, 3.2, 8.3, 3.7]
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
+xychart-beta horizontal
+  title "1000"
+  x-axis ["Ason-Chess-Engine", "bbpPairings"]
+  y-axis "s" 0 --> 55
+  bar [5.9, 48.9]
+```
+
 ## 测试对标什么
 
 - **bbpPairings**，本引擎移植所依据的开源 C++ 引擎：4000 场模拟赛事、25381 轮，对阵和颜色全部一致。

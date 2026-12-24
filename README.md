@@ -44,6 +44,24 @@ with no dependencies. Up to v0.4.1 it was named open-pairing-engine.
 - **Made for real tournaments.** Baku acceleration, absences, byes, forbidden
   pairs, and point systems such as 3/1/0.
 
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
+xychart-beta
+  title "Slowest round: times faster than bbpPairings, by number of players"
+  x-axis ["64", "128", "250", "500", "1000", "2000"]
+  y-axis "×" 0 --> 10
+  bar [2.6, 3.2, 3.4, 3.2, 8.3, 3.7]
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
+xychart-beta horizontal
+  title "Slowest round with 1000 players, in seconds (shorter is better)"
+  x-axis ["Ason-Chess-Engine", "bbpPairings"]
+  y-axis "s" 0 --> 55
+  bar [5.9, 48.9]
+```
+
 ## What it is tested against
 
 - **bbpPairings**, the open-source C++ engine it is ported from: 4000 simulated

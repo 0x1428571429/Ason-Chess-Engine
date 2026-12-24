@@ -34,6 +34,24 @@
 - **Τρέχει παντού.** Καθαρή Rust, χωρίς εξαρτήσεις. Ο ίδιος κώδικας τρέχει σε εφαρμογές υπολογιστή και, ως WebAssembly, στον περιηγητή. Όλα υπολογίζονται τοπικά, χωρίς διακομιστή.
 - **Για πραγματικά τουρνουά.** Επιτάχυνση Baku, απουσίες, bye, απαγορευμένα ζευγάρια και συστήματα βαθμολογίας όπως 3/1/0.
 
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
+xychart-beta
+  title "bbpPairings ÷ Ason-Chess-Engine"
+  x-axis ["64", "128", "250", "500", "1000", "2000"]
+  y-axis "×" 0 --> 10
+  bar [2.6, 3.2, 3.4, 3.2, 8.3, 3.7]
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
+xychart-beta horizontal
+  title "1000"
+  x-axis ["Ason-Chess-Engine", "bbpPairings"]
+  y-axis "s" 0 --> 55
+  bar [5.9, 48.9]
+```
+
 ## Με τι συγκρίνεται στις δοκιμές
 
 - **bbpPairings**, η μηχανή C++ ανοιχτού κώδικα από την οποία μεταφέρθηκε: 4000 προσομοιωμένα τουρνουά, 25381 γύροι, όλα τα ζευγάρια και τα χρώματα ίδια.

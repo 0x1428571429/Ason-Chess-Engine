@@ -34,6 +34,24 @@ Satranç turnuvalarını FIDE’nin Hollanda İsviçre sistemine göre eşleşti
 - **Her yerde çalışır.** Bağımlılığı olmayan saf Rust. Aynı kod masaüstü programlarında ve WebAssembly olarak tarayıcıda çalışır. Her şey yerelde hesaplanır, sunucu gerekmez.
 - **Gerçek turnuvalar için.** Bakü hızlandırması, katılmayanlar, bye, yasak eşleşmeler ve 3/1/0 gibi puan sistemleri.
 
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
+xychart-beta
+  title "bbpPairings ÷ Ason-Chess-Engine"
+  x-axis ["64", "128", "250", "500", "1000", "2000"]
+  y-axis "×" 0 --> 10
+  bar [2.6, 3.2, 3.4, 3.2, 8.3, 3.7]
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
+xychart-beta horizontal
+  title "1000"
+  x-axis ["Ason-Chess-Engine", "bbpPairings"]
+  y-axis "s" 0 --> 55
+  bar [5.9, 48.9]
+```
+
 ## Testlerde neyle karşılaştırılıyor
 
 - **bbpPairings**, uyarlandığı açık kaynaklı C++ motoru: 4000 simüle turnuva, 25381 tur, tüm eşleşmeler ve renkler aynı.
