@@ -5,7 +5,7 @@
 //! `OP_EVENTS` scales the number of events, `OP_PLAYERS` fixes one size and
 //! `OP_ROUNDS` stops each event early.
 
-use open_pairing_engine::{Points, reference, pair_next, pair_next_wide, Board, ByeKind, Color, Constraints, Error, Outcome, Round};
+use ason_chess_engine::{Points, reference, pair_next, pair_next_wide, Board, ByeKind, Color, Constraints, Error, Outcome, Round};
 
 struct Rng(u64);
 

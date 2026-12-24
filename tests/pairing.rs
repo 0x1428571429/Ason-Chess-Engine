@@ -1,4 +1,4 @@
-use open_pairing_engine::{reference,  Board, Color, Constraints, Outcome, Round};
+use ason_chess_engine::{reference,  Board, Color, Constraints, Outcome, Round};
 
 /// The engine's own Dutch pairing fixtures: the bridge must give the boards the
 /// command line tool is expected to give. (issue_15 tests the Burstein checker.)

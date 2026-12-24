@@ -3,7 +3,7 @@
 //! column fingerprints the boards, so that can be checked.
 //! usage: compare <rust|bbp> <players> <rounds to pair> [total rounds]
 
-use open_pairing_engine::{reference, pair_next, ByeKind, Color, Constraints, Outcome, Round};
+use ason_chess_engine::{reference, pair_next, ByeKind, Color, Constraints, Outcome, Round};
 use std::time::Instant;
 
 fn main() {
