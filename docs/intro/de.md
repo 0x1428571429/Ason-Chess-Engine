@@ -40,7 +40,7 @@ Ason-Chess-Engine ist eine quelloffene Auslosungs-Engine für Schachturniere. Si
 
 ## 2. Leistung
 
-Vergleich mit bbpPairings auf einem MacBook mit Apple-Prozessor über 49 Runden mit 64 bis 2000 Spielern. Die Paarungen stimmten in allen 49 Runden überein, und diese Engine war in jeder davon schneller. In der langsamsten Runde je Teilnehmerzahl lag der Beschleunigungsfaktor zwischen 2.6 und 8.3.
+Vergleich mit bbpPairings auf einer virtuellen Linux-x86-64-Maschine (Intel Xeon, 2.1 GHz, ein Kern genutzt) über 51 Runden mit 64 bis 2000 Spielern (bei 2000 die ersten 4 Runden). Die Paarungen waren in allen 51 Runden identisch, und diese Engine war in jeder schneller. In der langsamsten Runde jeder Feldgröße lag die Beschleunigung zwischen 2.9 und 7.3. Der Spitzenspeicher war bei jeder Größe geringer: 19.7 MB gegenüber 129.9 MB bei 1000 Spielern und 58.8 MB gegenüber 335.7 MB bei 2000.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/rounds-dark.svg">
@@ -70,18 +70,25 @@ Vergleich mit bbpPairings auf einem MacBook mit Apple-Prozessor über 49 Runden 
 
 *Abbildung 4. Beschleunigung gegenüber bbpPairings in der ersten Runde, nach Spielerzahl*
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/memory-dark.svg">
+  <img src="charts/memory-light.svg" alt="Spitzenspeicher in MB nach Spielerzahl" width="840">
+</picture>
+
+*Abbildung 5. Spitzenspeicher in MB nach Spielerzahl*
+
 ## 3. Verifikation
 
-- **Vergleich mit bbpPairings**, der quelloffenen C++-Engine, aus der diese Engine portiert wurde: 4000 simulierte Turniere, 25381 Runden; alle Paarungen und Farben identisch.
-- **Veröffentlichte Testfälle**: Alle mit bbpPairings verteilten Testfälle des niederländischen Systems werden bestanden.
-- **Unabhängige Prüfung**: 1935 zufällig erzeugte Turniere, 15482 Runden, geprüft mit dem Prüfprogramm von bbpPairings; keine Abweichungen.
+- **Vergleich mit bbpPairings**, der quelloffenen C++-Engine, aus der diese Engine portiert ist: 9999 simulierte Turniere, 63538 Runden; alle Paarungen und Farben identisch.
+- **Veröffentlichte Testfälle**: 498 Fälle mit der erwarteten Paarung; 486 (bis 12 Spieler) sind gegen den Regelprüfer und bbpPairings geprüft, 12 größere gegen bbpPairings.
+- **Unabhängige Prüfung**: ein nach dem Regeltext geschriebenes Prüfprogramm ohne gemeinsamen Code mit der Engine; 60000 Turniere mit 2 bis 12 Spielern, 268472 Runden, keine Abweichungen.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/identical-dark.svg">
-  <img src="charts/identical-light.svg" alt="Anteil der Runden mit identischen Paarungen: Vergleich mit bbpPairings (links) und dessen Prüfprogramm (rechts)" width="840">
+  <img src="charts/identical-light.svg" alt="Anteil der Runden mit identischen Paarungen: Vergleich mit bbpPairings (links) und mit dem Regelprüfer (rechts)" width="840">
 </picture>
 
-*Abbildung 5. Anteil der Runden mit identischen Paarungen: Vergleich mit bbpPairings (links) und dessen Prüfprogramm (rechts)*
+*Abbildung 6. Anteil der Runden mit identischen Paarungen: Vergleich mit bbpPairings (links) und mit dem Regelprüfer (rechts)*
 
 Diese Engine ist von der FIDE weder anerkannt noch zertifiziert.
 
@@ -90,6 +97,6 @@ Diese Engine ist von der FIDE weder anerkannt noch zertifiziert.
 1. FIDE. *FIDE Handbook*, C.04.3: FIDE (Dutch) System.
 2. J. Edmonds. Paths, trees, and flowers. *Canadian Journal of Mathematics*, 17:449–467, 1965.
 3. J. Bierema. [bbpPairings](https://github.com/BieremaBoyzProgramming/bbpPairings), a Swiss-system chess tournament engine.
-4. Ason Chess Manager. [White paper](https://github.com/0x1428571429/Ason-Chess-Manager/blob/main/docs/whitepaper.md) and benchmark data.
+4. Ason-Chess-Engine. [Test cases](https://github.com/0x1428571429/Ason-Chess-Engine/tree/main/tests/cases) and [measurements](https://github.com/0x1428571429/Ason-Chess-Engine/tree/main/bench/results).
 
 [Vollständige Dokumentation (Englisch)](../../README.md)

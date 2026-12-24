@@ -3,10 +3,10 @@
 <path d="M200.5 20L200.5 180" fill="none" pointer-events="visible" stroke="#c2c2c2" stroke-linecap="round" class="zr1-cls-6"></path>
 <text dominant-baseline="central" text-anchor="end" style="font-size:18px;font-family:Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;font-weight:600;" transform="translate(186 60)" fill="#191919">Ason-Chess-Engine</text>
 <text dominant-baseline="central" text-anchor="end" style="font-size:18px;font-family:Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;font-weight:600;" transform="translate(186 140)" fill="#191919">bbpPairings</text>
-<path d="M200 38L281.7 38A6 6 0 0 1 287.7 44L287.7 76A6 6 0 0 1 281.7 82L200 82L200 38Z" fill="#257de0" ecmeta_series_index="0" ecmeta_data_index="0" ecmeta_ssr_type="chart" class="zr1-cls-7"></path>
-<path d="M200 118L719.9 118A6 6 0 0 1 725.9 124L725.9 156A6 6 0 0 1 719.9 162L200 162L200 118Z" fill="#8f8f8f" ecmeta_series_index="0" ecmeta_data_index="1" ecmeta_ssr_type="chart" class="zr1-cls-8"></path>
-<text dominant-baseline="central" text-anchor="start" style="font-size:24px;font-family:Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;font-weight:700;" xml:space="preserve" transform="translate(299.7346 60)" fill="#191919">50 s</text>
-<text dominant-baseline="central" text-anchor="start" style="font-size:24px;font-family:Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;font-weight:700;" xml:space="preserve" transform="translate(737.8573 140)" fill="#191919">298 s</text>
+<path d="M200 38L269 38A6 6 0 0 1 275 44L275 76A6 6 0 0 1 269 82L200 82L200 38Z" fill="#257de0" ecmeta_series_index="0" ecmeta_data_index="0" ecmeta_ssr_type="chart" class="zr1-cls-7"></path>
+<path d="M200 118L694.1 118A6 6 0 0 1 700.1 124L700.1 156A6 6 0 0 1 694.1 162L200 162L200 118Z" fill="#8f8f8f" ecmeta_series_index="0" ecmeta_data_index="1" ecmeta_ssr_type="chart" class="zr1-cls-8"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:24px;font-family:Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;font-weight:700;" xml:space="preserve" transform="translate(286.9947 60)" fill="#191919">50 s</text>
+<text dominant-baseline="central" text-anchor="start" style="font-size:24px;font-family:Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;font-weight:700;" xml:space="preserve" transform="translate(712.1221 140)" fill="#191919">330 s</text>
 <style ><![CDATA[
 .zr1-cls-6:hover {
 pointer-events:none;

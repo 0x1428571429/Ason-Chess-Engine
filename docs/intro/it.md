@@ -40,7 +40,7 @@ Ason-Chess-Engine è un motore di abbinamento open source per tornei di scacchi.
 
 ## 2. Prestazioni
 
-Confronto con bbpPairings su un MacBook con processore Apple, su 49 turni con un numero di giocatori da 64 a 2000. Gli abbinamenti sono risultati identici in tutti i 49 turni e questo motore è stato più veloce in ciascuno di essi. Nel turno più lento di ogni dimensione, il fattore di accelerazione è compreso tra 2.6 e 8.3.
+Confronto con bbpPairings su una macchina virtuale Linux x86-64 (Intel Xeon, 2.1 GHz, un core utilizzato), su 51 turni da 64 a 2000 giocatori (con 2000, i primi 4). Gli abbinamenti sono risultati identici in tutti i 51 turni e questo motore è stato più veloce in ciascuno. Nel turno più lento di ogni dimensione, l’accelerazione è compresa tra 2.9 e 7.3. La memoria di picco è inferiore a ogni dimensione: 19.7 MB contro 129.9 MB con 1000 giocatori e 58.8 MB contro 335.7 MB con 2000.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/rounds-dark.svg">
@@ -70,18 +70,25 @@ Confronto con bbpPairings su un MacBook con processore Apple, su 49 turni con un
 
 *Figura 4. Accelerazione rispetto a bbpPairings nel primo turno, per numero di giocatori*
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/memory-dark.svg">
+  <img src="charts/memory-light.svg" alt="Memoria di picco in MB, per numero di giocatori" width="840">
+</picture>
+
+*Figura 5. Memoria di picco in MB, per numero di giocatori*
+
 ## 3. Verifica
 
-- **Confronto con bbpPairings**, il motore C++ open source da cui deriva questo motore: 4000 tornei simulati, 25381 turni; tutti gli abbinamenti e i colori identici.
-- **Casi di test pubblicati**: tutti i casi del sistema olandese distribuiti con bbpPairings sono superati.
-- **Controllo indipendente**: 1935 tornei generati casualmente, 15482 turni, esaminati con il verificatore di bbpPairings; nessuna discrepanza.
+- **Confronto con bbpPairings**, il motore C++ open source da cui questo motore è stato portato: 9999 tornei simulati, 63538 turni; tutti gli abbinamenti e i colori identici.
+- **Casi di prova pubblicati**: 498 casi con l’abbinamento atteso; 486 (fino a 12 giocatori) sono verificati con il controllore delle regole e con bbpPairings, 12 più grandi con bbpPairings.
+- **Verifica indipendente**: un controllore scritto dal testo delle regole, senza codice in comune con il motore; 60000 tornei da 2 a 12 giocatori, 268472 turni, nessuna discrepanza.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/identical-dark.svg">
-  <img src="charts/identical-light.svg" alt="Quota di turni con abbinamenti identici: confronto con bbpPairings (a sinistra) e il suo verificatore (a destra)" width="840">
+  <img src="charts/identical-light.svg" alt="Quota di turni con abbinamenti identici: confronto con bbpPairings (a sinistra) e con il controllore delle regole (a destra)" width="840">
 </picture>
 
-*Figura 5. Quota di turni con abbinamenti identici: confronto con bbpPairings (a sinistra) e il suo verificatore (a destra)*
+*Figura 6. Quota di turni con abbinamenti identici: confronto con bbpPairings (a sinistra) e con il controllore delle regole (a destra)*
 
 Questo motore non è approvato né certificato dalla FIDE.
 
@@ -90,6 +97,6 @@ Questo motore non è approvato né certificato dalla FIDE.
 1. FIDE. *FIDE Handbook*, C.04.3: FIDE (Dutch) System.
 2. J. Edmonds. Paths, trees, and flowers. *Canadian Journal of Mathematics*, 17:449–467, 1965.
 3. J. Bierema. [bbpPairings](https://github.com/BieremaBoyzProgramming/bbpPairings), a Swiss-system chess tournament engine.
-4. Ason Chess Manager. [White paper](https://github.com/0x1428571429/Ason-Chess-Manager/blob/main/docs/whitepaper.md) and benchmark data.
+4. Ason-Chess-Engine. [Test cases](https://github.com/0x1428571429/Ason-Chess-Engine/tree/main/tests/cases) and [measurements](https://github.com/0x1428571429/Ason-Chess-Engine/tree/main/bench/results).
 
 [Documentazione completa (in inglese)](../../README.md)

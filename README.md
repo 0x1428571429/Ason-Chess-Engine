@@ -53,10 +53,12 @@ colours of each round. It is not a chess-playing engine.
 
 ## 2. Performance
 
-Compared with bbpPairings on an Apple-silicon MacBook, over 49 rounds with 64 to
-2000 players. The pairings were identical in all 49 rounds, and this engine was
-faster in each of them. For the slowest round of each field size, the speed-up
-was between 2.6 and 8.3.
+Compared with bbpPairings on a Linux x86-64 virtual machine (Intel Xeon, 2.1
+GHz, one core used), over 51 rounds with 64 to 2000 players (with 2000, the
+first 4 rounds). The pairings were identical in all 51 rounds, and this engine
+was faster in each of them. For the slowest round of each field size, the
+speed-up was between 2.9 and 7.3. Peak memory was lower at every size: 19.7 MB
+against 129.9 MB with 1000 players, and 58.8 MB against 335.7 MB with 2000.
 The figures are in [bench.csv](docs/intro/charts/bench.csv).
 
 <picture>
@@ -87,25 +89,34 @@ The figures are in [bench.csv](docs/intro/charts/bench.csv).
 
 *Figure 4. Speed-up over bbpPairings in the first round, by number of players*
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/intro/charts/memory-dark.svg">
+  <img src="docs/intro/charts/memory-light.svg" alt="Peak memory in MB, by number of players" width="840">
+</picture>
+
+*Figure 5. Peak memory in MB, by number of players*
+
 ## 3. Verification
 
 - **Comparison with bbpPairings**, the open-source C++ engine from which this
-  engine is ported: 4000 simulated tournaments, 25381 rounds; all pairings and
+  engine is ported: 9999 simulated tournaments, 63538 rounds; all pairings and
   colours identical.
-- **Published test cases**: all Dutch-system test cases distributed with
-  bbpPairings pass.
-- **Independent checking**: 1935 randomly generated tournaments, 15482 rounds,
-  examined by the checker of bbpPairings; no discrepancies.
+- **Published test cases**: 498 cases, each with the pairing that must follow;
+  486 of them (up to 12 players) are checked against both the rules checker and
+  bbpPairings, and 12 larger ones against bbpPairings.
+- **Independent checking**: a checker written from the text of the rules,
+  sharing no code with the engine; 60000 tournaments of 2 to 12 players, 268472
+  rounds, no discrepancies.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/intro/charts/identical-dark.svg">
-  <img src="docs/intro/charts/identical-light.svg" alt="Share of rounds with identical pairings: comparison with bbpPairings (left) and its checker (right)" width="840">
+  <img src="docs/intro/charts/identical-light.svg" alt="Share of rounds with identical pairings: comparison with bbpPairings (left) and with the rules checker (right)" width="840">
 </picture>
 
-*Figure 5. Share of rounds with identical pairings: comparison with bbpPairings (left) and its checker (right)*
+*Figure 6. Share of rounds with identical pairings: comparison with bbpPairings (left) and with the rules checker (right)*
 
-The procedures are described in sections 7 and 8 of the
-[Ason Chess Manager white paper](https://github.com/0x1428571429/Ason-Chess-Manager/blob/main/docs/whitepaper.md#7-how-it-is-checked).
+The cases are in [tests/cases](tests/cases) and the measurements in
+[bench/results](bench/results).
 This engine has not been endorsed or certified by FIDE.
 
 ## References
@@ -113,7 +124,7 @@ This engine has not been endorsed or certified by FIDE.
 1. FIDE. *FIDE Handbook*, C.04.3: FIDE (Dutch) System.
 2. J. Edmonds. Paths, trees, and flowers. *Canadian Journal of Mathematics*, 17:449–467, 1965.
 3. J. Bierema. [bbpPairings](https://github.com/BieremaBoyzProgramming/bbpPairings), a Swiss-system chess tournament engine.
-4. Ason Chess Manager. [White paper](https://github.com/0x1428571429/Ason-Chess-Manager/blob/main/docs/whitepaper.md) and benchmark data.
+4. Ason-Chess-Engine. [Test cases](https://github.com/0x1428571429/Ason-Chess-Engine/tree/main/tests/cases) and [measurements](https://github.com/0x1428571429/Ason-Chess-Engine/tree/main/bench/results).
 
 This project was named open-pairing-engine up to version 0.4.1.
 

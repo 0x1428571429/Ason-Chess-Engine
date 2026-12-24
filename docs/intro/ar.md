@@ -42,7 +42,7 @@
 
 ## 2. الأداء
 
-أُجريت المقارنة مع bbpPairings على جهاز MacBook بمعالج Apple في 49 جولة، بعدد لاعبين من 64 إلى 2000. تطابقت المواجهات في الجولات الـ 49 كلها، وكان هذا المحرك أسرع في كل جولة منها. وفي أبطأ جولة لكل عدد من اللاعبين تراوح معامل التسريع بين 2.6 و8.3.
+أُجريت المقارنة مع bbpPairings على آلة افتراضية Linux x86-64 (معالج Intel Xeon بتردد 2.1 GHz، باستخدام نواة واحدة) في 51 جولة، بعدد لاعبين من 64 إلى 2000 (مع 2000 لاعب: الجولات الأربع الأولى). تطابقت المواجهات في الجولات الـ 51 كلها، وكان هذا المحرك أسرع في كل منها. وفي أبطأ جولة لكل عدد من اللاعبين تراوح معامل التسريع بين 2.9 و7.3. وكانت ذروة الذاكرة أقل عند كل حجم: 19.7 MB مقابل 129.9 MB مع 1000 لاعب، و58.8 MB مقابل 335.7 MB مع 2000.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/rounds-dark.svg">
@@ -72,18 +72,25 @@
 
 *الشكل 4. معامل التسريع مقارنةً بـ bbpPairings في الجولة الأولى، بحسب عدد اللاعبين*
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/memory-dark.svg">
+  <img src="charts/memory-light.svg" alt="ذروة الذاكرة بالميغابايت بحسب عدد اللاعبين" width="840">
+</picture>
+
+*الشكل 5. ذروة الذاكرة بالميغابايت بحسب عدد اللاعبين*
+
 ## 3. التحقق
 
-- **المقارنة مع bbpPairings**، محرك C++ المفتوح المصدر الذي نُقل عنه هذا المحرك: 4000 بطولة محاكاة، و25381 جولة؛ جميع المواجهات والألوان متطابقة.
-- **حالات الاختبار المنشورة**: اجتاز المحرك جميع حالات النظام الهولندي الموزعة مع bbpPairings.
-- **التدقيق المستقل**: فُحصت 1935 بطولة مولدة عشوائيًا، تضم 15482 جولة، ببرنامج التحقق في bbpPairings دون أي اختلاف.
+- **المقارنة مع bbpPairings**، محرك C++ المفتوح المصدر الذي نُقل عنه هذا المحرك: 9999 بطولة محاكاة، و63538 جولة؛ جميع المواجهات والألوان متطابقة.
+- **حالات الاختبار المنشورة**: 498 حالة مع القرعة المتوقعة؛ 486 منها (حتى 12 لاعبًا) مدققة ببرنامج فحص القواعد وببرنامج bbpPairings، و12 أكبر منها ببرنامج bbpPairings.
+- **التدقيق المستقل**: برنامج كُتب من نص القواعد ولا يشترك في أي شيفرة مع المحرك؛ 60000 بطولة من 2 إلى 12 لاعبًا، و268472 جولة، دون أي اختلاف.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/identical-dark.svg">
-  <img src="charts/identical-light.svg" alt="نسبة الجولات ذات القرعة المتطابقة: المقارنة مع bbpPairings (يسارًا) وبرنامج التحقق فيه (يمينًا)" width="840">
+  <img src="charts/identical-light.svg" alt="نسبة الجولات ذات القرعة المتطابقة: المقارنة مع bbpPairings (يسارًا) ومع برنامج فحص القواعد (يمينًا)" width="840">
 </picture>
 
-*الشكل 5. نسبة الجولات ذات القرعة المتطابقة: المقارنة مع bbpPairings (يسارًا) وبرنامج التحقق فيه (يمينًا)*
+*الشكل 6. نسبة الجولات ذات القرعة المتطابقة: المقارنة مع bbpPairings (يسارًا) ومع برنامج فحص القواعد (يمينًا)*
 
 هذا المحرك غير معتمد ولا مصدَّق من الاتحاد الدولي للشطرنج FIDE.
 
@@ -94,7 +101,7 @@
 1. FIDE. *FIDE Handbook*, C.04.3: FIDE (Dutch) System.
 2. J. Edmonds. Paths, trees, and flowers. *Canadian Journal of Mathematics*, 17:449–467, 1965.
 3. J. Bierema. [bbpPairings](https://github.com/BieremaBoyzProgramming/bbpPairings), a Swiss-system chess tournament engine.
-4. Ason Chess Manager. [White paper](https://github.com/0x1428571429/Ason-Chess-Manager/blob/main/docs/whitepaper.md) and benchmark data.
+4. Ason-Chess-Engine. [Test cases](https://github.com/0x1428571429/Ason-Chess-Engine/tree/main/tests/cases) and [measurements](https://github.com/0x1428571429/Ason-Chess-Engine/tree/main/bench/results).
 
 </div>
 

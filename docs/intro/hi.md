@@ -40,7 +40,7 @@ Ason-Chess-Engine शतरंज टूर्नामेंटों के �
 
 ## 2. प्रदर्शन
 
-Apple प्रोसेसर वाले MacBook पर bbpPairings से तुलना, 64 से 2000 खिलाड़ियों के साथ कुल 49 राउंड में। सभी 49 राउंड में जोड़ियाँ समान रहीं और यह इंजन प्रत्येक राउंड में तेज़ रहा। प्रत्येक खिलाड़ी संख्या के सबसे धीमे राउंड में गति-वृद्धि 2.6 से 8.3 गुना रही।
+bbpPairings से तुलना एक Linux x86-64 वर्चुअल मशीन (Intel Xeon, 2.1 GHz, एक कोर का उपयोग) पर 64 से 2000 खिलाड़ियों के साथ 51 राउंड में की गई (2000 के लिए पहले 4 राउंड)। सभी 51 राउंड में जोड़ियाँ एक समान रहीं और यह इंजन हर राउंड में तेज़ रहा। हर आकार के सबसे धीमे राउंड में गति-वृद्धि 2.9 से 7.3 के बीच रही। हर आकार पर अधिकतम मेमोरी कम रही: 1000 खिलाड़ियों पर 129.9 MB के मुकाबले 19.7 MB, और 2000 पर 335.7 MB के मुकाबले 58.8 MB।
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/rounds-dark.svg">
@@ -70,18 +70,25 @@ Apple प्रोसेसर वाले MacBook पर bbpPairings से �
 
 *चित्र 4. पहले राउंड में bbpPairings की तुलना में गति-वृद्धि, खिलाड़ियों की संख्या के अनुसार*
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/memory-dark.svg">
+  <img src="charts/memory-light.svg" alt="खिलाड़ियों की संख्या के अनुसार अधिकतम मेमोरी (MB)" width="840">
+</picture>
+
+*चित्र 5. खिलाड़ियों की संख्या के अनुसार अधिकतम मेमोरी (MB)*
+
 ## 3. सत्यापन
 
-- **bbpPairings से तुलना**, वह ओपन-सोर्स C++ इंजन जिससे यह इंजन पोर्ट किया गया है: 4000 सिम्युलेटेड टूर्नामेंट, 25381 राउंड; सभी जोड़ियाँ और रंग समान।
-- **प्रकाशित परीक्षण**: bbpPairings के साथ वितरित डच प्रणाली के सभी परीक्षण सफल हैं।
-- **स्वतंत्र जाँच**: यादृच्छिक रूप से निर्मित 1935 टूर्नामेंट, 15482 राउंड, bbpPairings के जाँच प्रोग्राम से परखे गए; कोई विसंगति नहीं मिली।
+- **bbpPairings से तुलना**, वह ओपन-सोर्स C++ इंजन जिससे यह इंजन पोर्ट किया गया है: 9999 अनुकरित टूर्नामेंट, 63538 राउंड; सभी जोड़ियाँ और रंग एक समान।
+- **प्रकाशित परीक्षण मामले**: अपेक्षित जोड़ियों सहित 498 मामले; इनमें 486 (12 खिलाड़ियों तक) नियम-जाँचक और bbpPairings दोनों से, तथा 12 बड़े मामले bbpPairings से जाँचे गए हैं।
+- **स्वतंत्र जाँच**: नियमों के पाठ से लिखा गया प्रोग्राम, जिसका इंजन से कोई साझा कोड नहीं है; 2 से 12 खिलाड़ियों के 60000 टूर्नामेंट, 268472 राउंड, कोई अंतर नहीं।
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/identical-dark.svg">
-  <img src="charts/identical-light.svg" alt="समान जोड़ियों वाले राउंड का अनुपात: bbpPairings से तुलना (बाएँ) और उसका जाँच प्रोग्राम (दाएँ)" width="840">
+  <img src="charts/identical-light.svg" alt="एक समान जोड़ियों वाले राउंड का अनुपात: bbpPairings से (बाएँ) और नियम-जाँचक से (दाएँ) तुलना" width="840">
 </picture>
 
-*चित्र 5. समान जोड़ियों वाले राउंड का अनुपात: bbpPairings से तुलना (बाएँ) और उसका जाँच प्रोग्राम (दाएँ)*
+*चित्र 6. एक समान जोड़ियों वाले राउंड का अनुपात: bbpPairings से (बाएँ) और नियम-जाँचक से (दाएँ) तुलना*
 
 इस इंजन को FIDE की मान्यता या प्रमाणन प्राप्त नहीं है।
 
@@ -90,6 +97,6 @@ Apple प्रोसेसर वाले MacBook पर bbpPairings से �
 1. FIDE. *FIDE Handbook*, C.04.3: FIDE (Dutch) System.
 2. J. Edmonds. Paths, trees, and flowers. *Canadian Journal of Mathematics*, 17:449–467, 1965.
 3. J. Bierema. [bbpPairings](https://github.com/BieremaBoyzProgramming/bbpPairings), a Swiss-system chess tournament engine.
-4. Ason Chess Manager. [White paper](https://github.com/0x1428571429/Ason-Chess-Manager/blob/main/docs/whitepaper.md) and benchmark data.
+4. Ason-Chess-Engine. [Test cases](https://github.com/0x1428571429/Ason-Chess-Engine/tree/main/tests/cases) and [measurements](https://github.com/0x1428571429/Ason-Chess-Engine/tree/main/bench/results).
 
 [पूर्ण दस्तावेज़ (अंग्रेज़ी में)](../../README.md)

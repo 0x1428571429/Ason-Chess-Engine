@@ -40,7 +40,7 @@ Ason-Chess-Engine, satranç turnuvaları için açık kaynaklı bir eşleştirme
 
 ## 2. Başarım
 
-bbpPairings ile karşılaştırma, Apple işlemcili bir MacBook üzerinde, 64 ile 2000 arası oyuncuyla toplam 49 turda yapılmıştır. Eşleşmeler 49 turun tamamında aynıdır ve bu motor her turda daha hızlıdır. Her oyuncu sayısındaki en yavaş turda hızlanma 2.6 ile 8.3 kat arasındadır.
+bbpPairings ile Linux x86-64 sanal makinesinde (Intel Xeon, 2.1 GHz, tek çekirdek kullanıldı) 64 ile 2000 oyuncu arasında 51 turda karşılaştırma yapılmıştır (2000 oyuncuda ilk 4 tur). Eşleştirmeler 51 turun tamamında aynı çıkmış ve bu motor her turda daha hızlı olmuştur. Her büyüklüğün en yavaş turunda hızlanma 2.9 ile 7.3 arasındadır. En yüksek bellek kullanımı her büyüklükte daha düşüktür: 1000 oyuncuda 129.9 MB yerine 19.7 MB, 2000 oyuncuda 335.7 MB yerine 58.8 MB.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/rounds-dark.svg">
@@ -70,18 +70,25 @@ bbpPairings ile karşılaştırma, Apple işlemcili bir MacBook üzerinde, 64 il
 
 *Şekil 4. İlk turda bbpPairings’e göre hızlanma, oyuncu sayısına göre*
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/memory-dark.svg">
+  <img src="charts/memory-light.svg" alt="Oyuncu sayısına göre en yüksek bellek kullanımı (MB)" width="840">
+</picture>
+
+*Şekil 5. Oyuncu sayısına göre en yüksek bellek kullanımı (MB)*
+
 ## 3. Doğrulama
 
-- **bbpPairings ile karşılaştırma** (bu motorun uyarlandığı açık kaynaklı C++ motoru): 4000 simüle turnuva, 25381 tur; tüm eşleşmeler ve renkler aynıdır.
-- **Yayımlanmış testler**: bbpPairings ile dağıtılan tüm Hollanda sistemi testleri başarılıdır.
-- **Bağımsız denetim**: Rastgele üretilen 1935 turnuva, 15482 tur, bbpPairings denetim programıyla incelenmiştir; fark bulunmamıştır.
+- **bbpPairings ile karşılaştırma** (bu motorun taşındığı açık kaynaklı C++ motoru): 9999 benzetilmiş turnuva, 63538 tur; tüm eşleştirmeler ve renkler aynı.
+- **Yayımlanmış test durumları**: beklenen eşleştirmeyi içeren 498 durum; 486’sı (en çok 12 oyuncu) kural denetleyicisi ve bbpPairings ile, daha büyük 12’si bbpPairings ile doğrulanmıştır.
+- **Bağımsız denetim**: kural metnine göre yazılmış, motorla ortak kodu olmayan bir program; 2 ile 12 oyunculu 60000 turnuva, 268472 tur, fark yok.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/identical-dark.svg">
-  <img src="charts/identical-light.svg" alt="Aynı eşleştirmeye sahip turların oranı: bbpPairings ile karşılaştırma (solda) ve onun denetim programı (sağda)" width="840">
+  <img src="charts/identical-light.svg" alt="Aynı eşleştirmeye sahip turların oranı: bbpPairings ile (solda) ve kural denetleyicisiyle (sağda) karşılaştırma" width="840">
 </picture>
 
-*Şekil 5. Aynı eşleştirmeye sahip turların oranı: bbpPairings ile karşılaştırma (solda) ve onun denetim programı (sağda)*
+*Şekil 6. Aynı eşleştirmeye sahip turların oranı: bbpPairings ile (solda) ve kural denetleyicisiyle (sağda) karşılaştırma*
 
 Bu motor FIDE tarafından onaylanmamış ve sertifikalandırılmamıştır.
 
@@ -90,6 +97,6 @@ Bu motor FIDE tarafından onaylanmamış ve sertifikalandırılmamıştır.
 1. FIDE. *FIDE Handbook*, C.04.3: FIDE (Dutch) System.
 2. J. Edmonds. Paths, trees, and flowers. *Canadian Journal of Mathematics*, 17:449–467, 1965.
 3. J. Bierema. [bbpPairings](https://github.com/BieremaBoyzProgramming/bbpPairings), a Swiss-system chess tournament engine.
-4. Ason Chess Manager. [White paper](https://github.com/0x1428571429/Ason-Chess-Manager/blob/main/docs/whitepaper.md) and benchmark data.
+4. Ason-Chess-Engine. [Test cases](https://github.com/0x1428571429/Ason-Chess-Engine/tree/main/tests/cases) and [measurements](https://github.com/0x1428571429/Ason-Chess-Engine/tree/main/bench/results).
 
 [Tüm belgeler (İngilizce)](../../README.md)

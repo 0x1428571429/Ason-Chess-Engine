@@ -40,7 +40,7 @@ Ason-Chess-Engine es un motor de emparejamiento de código abierto para torneos 
 
 ## 2. Rendimiento
 
-Comparación con bbpPairings en un MacBook con procesador Apple, en 49 rondas de 64 a 2000 jugadores. Los emparejamientos coincidieron en las 49 rondas y este motor fue más rápido en todas ellas. En la ronda más lenta de cada tamaño, la aceleración fue de entre 2.6 y 8.3.
+Comparación con bbpPairings en una máquina virtual Linux x86-64 (Intel Xeon, 2.1 GHz, un núcleo utilizado), en 51 rondas de 64 a 2000 jugadores (con 2000, las 4 primeras). Los emparejamientos coincidieron en las 51 rondas y este motor fue más rápido en todas. En la ronda más lenta de cada tamaño, la aceleración fue de entre 2.9 y 7.3. La memoria máxima fue menor en todos los tamaños: 19.7 MB frente a 129.9 MB con 1000 jugadores y 58.8 MB frente a 335.7 MB con 2000.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/rounds-dark.svg">
@@ -70,18 +70,25 @@ Comparación con bbpPairings en un MacBook con procesador Apple, en 49 rondas de
 
 *Figura 4. Aceleración respecto a bbpPairings en la primera ronda, por número de jugadores*
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/memory-dark.svg">
+  <img src="charts/memory-light.svg" alt="Memoria máxima en MB, por número de jugadores" width="840">
+</picture>
+
+*Figura 5. Memoria máxima en MB, por número de jugadores*
+
 ## 3. Verificación
 
-- **Comparación con bbpPairings**, el motor C++ de código abierto del que procede este motor: 4000 torneos simulados, 25381 rondas; todos los emparejamientos y colores idénticos.
-- **Casos de prueba publicados**: se superan todos los casos del sistema holandés distribuidos con bbpPairings.
-- **Comprobación independiente**: 1935 torneos generados aleatoriamente, 15482 rondas, examinados con el verificador de bbpPairings; sin discrepancias.
+- **Comparación con bbpPairings**, el motor C++ de código abierto del que procede este motor: 9999 torneos simulados, 63538 rondas; todos los emparejamientos y colores idénticos.
+- **Casos de prueba publicados**: 498 casos con el emparejamiento esperado; 486 (hasta 12 jugadores) se contrastan con el verificador de reglas y con bbpPairings, y 12 mayores con bbpPairings.
+- **Comprobación independiente**: un verificador escrito a partir del texto de las reglas, sin código común con el motor; 60000 torneos de 2 a 12 jugadores, 268472 rondas, sin discrepancias.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/identical-dark.svg">
-  <img src="charts/identical-light.svg" alt="Proporción de rondas con emparejamientos idénticos: comparación con bbpPairings (izquierda) y su verificador (derecha)" width="840">
+  <img src="charts/identical-light.svg" alt="Proporción de rondas con emparejamientos idénticos: frente a bbpPairings (izquierda) y frente al verificador de reglas (derecha)" width="840">
 </picture>
 
-*Figura 5. Proporción de rondas con emparejamientos idénticos: comparación con bbpPairings (izquierda) y su verificador (derecha)*
+*Figura 6. Proporción de rondas con emparejamientos idénticos: frente a bbpPairings (izquierda) y frente al verificador de reglas (derecha)*
 
 Este motor no cuenta con el aval ni la certificación de la FIDE.
 
@@ -90,6 +97,6 @@ Este motor no cuenta con el aval ni la certificación de la FIDE.
 1. FIDE. *FIDE Handbook*, C.04.3: FIDE (Dutch) System.
 2. J. Edmonds. Paths, trees, and flowers. *Canadian Journal of Mathematics*, 17:449–467, 1965.
 3. J. Bierema. [bbpPairings](https://github.com/BieremaBoyzProgramming/bbpPairings), a Swiss-system chess tournament engine.
-4. Ason Chess Manager. [White paper](https://github.com/0x1428571429/Ason-Chess-Manager/blob/main/docs/whitepaper.md) and benchmark data.
+4. Ason-Chess-Engine. [Test cases](https://github.com/0x1428571429/Ason-Chess-Engine/tree/main/tests/cases) and [measurements](https://github.com/0x1428571429/Ason-Chess-Engine/tree/main/bench/results).
 
 [Documentación completa (en inglés)](../../README.md)

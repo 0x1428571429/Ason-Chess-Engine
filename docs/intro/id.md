@@ -40,7 +40,7 @@ Ason-Chess-Engine adalah mesin penyusun pasangan sumber terbuka untuk turnamen c
 
 ## 2. Kinerja
 
-Perbandingan dengan bbpPairings pada MacBook berprosesor Apple, dalam 49 babak dengan 64 hingga 2000 pemain. Pasangan yang dihasilkan identik pada seluruh 49 babak, dan mesin ini lebih cepat pada setiap babak. Pada babak paling lambat untuk setiap jumlah pemain, percepatannya antara 2.6 dan 8.3 kali.
+Perbandingan dengan bbpPairings pada mesin virtual Linux x86-64 (Intel Xeon, 2.1 GHz, satu inti digunakan), dalam 51 babak dengan 64 hingga 2000 pemain (untuk 2000, 4 babak pertama). Pasangan identik di seluruh 51 babak dan mesin ini lebih cepat di setiap babak. Pada babak paling lambat untuk tiap ukuran, percepatannya antara 2.9 dan 7.3. Memori puncak lebih rendah di semua ukuran: 19.7 MB berbanding 129.9 MB dengan 1000 pemain, dan 58.8 MB berbanding 335.7 MB dengan 2000.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/rounds-dark.svg">
@@ -70,18 +70,25 @@ Perbandingan dengan bbpPairings pada MacBook berprosesor Apple, dalam 49 babak d
 
 *Gambar 4. Percepatan terhadap bbpPairings pada babak pertama, menurut jumlah pemain*
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/memory-dark.svg">
+  <img src="charts/memory-light.svg" alt="Memori puncak dalam MB menurut jumlah pemain" width="840">
+</picture>
+
+*Gambar 5. Memori puncak dalam MB menurut jumlah pemain*
+
 ## 3. Verifikasi
 
-- **Perbandingan dengan bbpPairings**, mesin C++ sumber terbuka yang menjadi asal mesin ini: 4000 turnamen simulasi, 25381 babak; semua pasangan dan warna identik.
-- **Kasus uji yang dipublikasikan**: semua kasus uji sistem Belanda yang disertakan dalam bbpPairings lulus.
-- **Pemeriksaan independen**: 1935 turnamen yang dibuat secara acak, 15482 babak, diperiksa dengan program pemeriksa bbpPairings; tidak ada perbedaan.
+- **Perbandingan dengan bbpPairings**, mesin C++ sumber terbuka yang menjadi asal porting mesin ini: 9999 turnamen simulasi, 63538 babak; semua pasangan dan warna identik.
+- **Kasus uji yang dipublikasikan**: 498 kasus beserta pasangan yang diharapkan; 486 (hingga 12 pemain) diperiksa dengan pemeriksa aturan dan bbpPairings, dan 12 yang lebih besar dengan bbpPairings.
+- **Pemeriksaan independen**: program yang ditulis dari teks aturan, tanpa kode bersama dengan mesin; 60000 turnamen berisi 2 hingga 12 pemain, 268472 babak, tanpa perbedaan.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/identical-dark.svg">
-  <img src="charts/identical-light.svg" alt="Proporsi babak dengan pasangan identik: perbandingan dengan bbpPairings (kiri) dan program pemeriksanya (kanan)" width="840">
+  <img src="charts/identical-light.svg" alt="Proporsi babak dengan pasangan identik: dibandingkan dengan bbpPairings (kiri) dan dengan pemeriksa aturan (kanan)" width="840">
 </picture>
 
-*Gambar 5. Proporsi babak dengan pasangan identik: perbandingan dengan bbpPairings (kiri) dan program pemeriksanya (kanan)*
+*Gambar 6. Proporsi babak dengan pasangan identik: dibandingkan dengan bbpPairings (kiri) dan dengan pemeriksa aturan (kanan)*
 
 Mesin ini tidak didukung atau disertifikasi oleh FIDE.
 
@@ -90,6 +97,6 @@ Mesin ini tidak didukung atau disertifikasi oleh FIDE.
 1. FIDE. *FIDE Handbook*, C.04.3: FIDE (Dutch) System.
 2. J. Edmonds. Paths, trees, and flowers. *Canadian Journal of Mathematics*, 17:449–467, 1965.
 3. J. Bierema. [bbpPairings](https://github.com/BieremaBoyzProgramming/bbpPairings), a Swiss-system chess tournament engine.
-4. Ason Chess Manager. [White paper](https://github.com/0x1428571429/Ason-Chess-Manager/blob/main/docs/whitepaper.md) and benchmark data.
+4. Ason-Chess-Engine. [Test cases](https://github.com/0x1428571429/Ason-Chess-Engine/tree/main/tests/cases) and [measurements](https://github.com/0x1428571429/Ason-Chess-Engine/tree/main/bench/results).
 
 [Dokumentasi lengkap (dalam bahasa Inggris)](../../README.md)

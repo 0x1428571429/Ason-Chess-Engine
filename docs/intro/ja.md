@@ -40,7 +40,7 @@ Ason-Chess-Engine は、チェス大会のためのオープンソースの組�
 
 ## 2. 性能
 
-Apple プロセッサ搭載の MacBook において、64～2000 人、合計 49 ラウンドで bbpPairings と比較しました。49 ラウンドすべてで組み合わせは一致し、いずれのラウンドでも本エンジンの方が高速でした。各規模で最も時間を要したラウンドの高速化率は 2.6～8.3 倍です。
+Linux x86-64 仮想マシン（Intel Xeon 2.1 GHz、使用コアは 1 つ）上で bbpPairings と比較した。64 名から 2000 名まで計 51 ラウンド（2000 名は最初の 4 ラウンド）。全 51 ラウンドで組み合わせは一致し、本エンジンはすべてのラウンドでより高速だった。各規模で最も時間のかかったラウンドの高速化率は 2.9〜7.3 倍。ピークメモリはすべての規模で少なく、1000 名では 129.9 MB に対し 19.7 MB、2000 名では 335.7 MB に対し 58.8 MB だった。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/rounds-dark.svg">
@@ -70,18 +70,25 @@ Apple プロセッサ搭載の MacBook において、64～2000 人、合計 49 
 
 *図 4　第 1 ラウンドの bbpPairings に対する高速化率（参加人数別）*
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/memory-dark.svg">
+  <img src="charts/memory-light.svg" alt="人数別のピークメモリ（MB）" width="840">
+</picture>
+
+*図 5　人数別のピークメモリ（MB）*
+
 ## 3. 検証
 
-- **bbpPairings との比較**（本エンジンの移植元であるオープンソースの C++ エンジン）：模擬大会 4000、25381 ラウンドにおいて、対戦と色はすべて一致しました。
-- **公開テストケース**：bbpPairings に同梱されたダッチ方式のテストケースにすべて合格しています。
-- **独立した検査**：無作為に生成した 1935 大会、15482 ラウンドを bbpPairings の検査プログラムで確認し、相違はありませんでした。
+- **bbpPairings との比較**（本エンジンの移植元であるオープンソースの C++ エンジン）：シミュレーション大会 9999 件、63538 ラウンドで、組み合わせと手番はすべて一致。
+- **公開テストケース**：期待される組み合わせを付けた 498 件。うち 486 件（12 名以下）はルール検査プログラムと bbpPairings の両方で、より大きい 12 件は bbpPairings で確認している。
+- **独立した検査**：ルールの条文から書かれ、本エンジンとコードを共有しない検査プログラム。2〜12 名の大会 60000 件、268472 ラウンドで相違なし。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/identical-dark.svg">
-  <img src="charts/identical-light.svg" alt="組み合わせが一致したラウンドの割合：bbpPairings との比較（左）、その検査プログラムによる確認（右）" width="840">
+  <img src="charts/identical-light.svg" alt="組み合わせが一致したラウンドの割合：bbpPairings との比較（左）とルール検査プログラムとの比較（右）" width="840">
 </picture>
 
-*図 5　組み合わせが一致したラウンドの割合：bbpPairings との比較（左）、その検査プログラムによる確認（右）*
+*図 6　組み合わせが一致したラウンドの割合：bbpPairings との比較（左）とルール検査プログラムとの比較（右）*
 
 本エンジンは FIDE の承認または認証を受けていません。
 
@@ -90,6 +97,6 @@ Apple プロセッサ搭載の MacBook において、64～2000 人、合計 49 
 1. FIDE. *FIDE Handbook*, C.04.3: FIDE (Dutch) System.
 2. J. Edmonds. Paths, trees, and flowers. *Canadian Journal of Mathematics*, 17:449–467, 1965.
 3. J. Bierema. [bbpPairings](https://github.com/BieremaBoyzProgramming/bbpPairings), a Swiss-system chess tournament engine.
-4. Ason Chess Manager. [White paper](https://github.com/0x1428571429/Ason-Chess-Manager/blob/main/docs/whitepaper.md) and benchmark data.
+4. Ason-Chess-Engine. [Test cases](https://github.com/0x1428571429/Ason-Chess-Engine/tree/main/tests/cases) and [measurements](https://github.com/0x1428571429/Ason-Chess-Engine/tree/main/bench/results).
 
 [詳細な文書（英語）](../../README.md)

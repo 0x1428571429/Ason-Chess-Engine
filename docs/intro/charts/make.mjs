@@ -5,8 +5,8 @@ import * as echarts from 'echarts';
 
 const here = (name) => new URL(name, import.meta.url);
 const rows = readFileSync(here('bench.csv'), 'utf8').trim().split('\n').slice(1).map((line) => {
-  const [engine, players, round, seconds] = line.split(',');
-  return { engine, players: +players, round: +round, seconds: +seconds };
+  const [engine, players, round, seconds, , mb] = line.split(',');
+  return { engine, players: +players, round: +round, seconds: +seconds, mb: +mb };
 });
 const of = (engine, players) => rows.filter((r) => r.engine === engine && r.players === players).map((r) => r.seconds);
 const slowest = (seconds) => Math.max(...seconds);
@@ -47,7 +47,7 @@ function rounds(t) {
     grid: { left: 70, right: 30, top: 84, bottom: 46 },
     xAxis: axis(t, { type: 'category', boundaryGap: false, data: ours.map((_, i) => String(i + 1)), axisLine: { show: true, lineStyle: { color: t.axis } } }),
     yAxis: axis(t, {
-      type: 'value', max: 60, interval: 20, splitLine: { show: true, lineStyle: { color: t.grid } },
+      type: 'value', max: 40, interval: 10, splitLine: { show: true, lineStyle: { color: t.grid } },
       axisLabel: { color: t.soft, fontSize: 17, formatter: '{value} s' },
     }),
     series: [line(OURS, ours, t.ours, true), line(THEIRS, theirs, t.theirs, false)],
@@ -96,8 +96,27 @@ function event(t) {
   };
 }
 
-/** Rounds that came out the same, of those compared. The counts are the runs in
- *  the white paper of Ason Chess Manager, section 7. */
+/** Peak memory of the process in MB, by number of players. */
+function memory(t) {
+  const sizes = [...new Set(rows.map((r) => r.players))];
+  const peak = (engine) => sizes.map((n) => Math.max(...rows.filter((r) => r.engine === engine && r.players === n).map((r) => r.mb)));
+  const bars = (name, data, color) => ({
+    name, type: 'bar', data, barWidth: 34, barGap: '12%',
+    itemStyle: { color, borderRadius: [5, 5, 0, 0] },
+    label: { show: true, position: 'top', distance: 6, color: t.ink, fontSize: 17, fontWeight: 700, formatter: (p) => String(Math.round(p.value)) },
+  });
+  return {
+    ...common(t),
+    legend: { left: 24, top: 18, itemGap: 28, itemWidth: 22, itemHeight: 11, textStyle: { color: t.ink, fontSize: 18, fontWeight: 600 }, data: [OURS, THEIRS] },
+    grid: { left: 30, right: 30, top: 84, bottom: 46 },
+    xAxis: axis(t, { type: 'category', data: sizes.map(String), axisLine: { show: true, lineStyle: { color: t.axis } } }),
+    yAxis: axis(t, { type: 'value', min: 0, max: 360, axisLabel: { show: false } }),
+    series: [bars(OURS, peak('rust'), t.ours), bars(THEIRS, peak('bbp'), t.theirs)],
+  };
+}
+
+/** Rounds that came out the same, of those compared. Left, with bbpPairings;
+ *  right, with the checker written from the text of the rules. */
 function identical(t) {
   const ring = (x, same, compared) => ({
     type: 'pie', center: [x, '50%'], radius: ['66%', '80%'], startAngle: 90, silent: true,
@@ -114,11 +133,11 @@ function identical(t) {
     },
     labelLine: { show: false },
   });
-  return { ...common(t), series: [ring('27%', 25381, 25381), ring('73%', 15482, 15482)] };
+  return { ...common(t), series: [ring('27%', 63538, 63538), ring('73%', 268472, 268472)] };
 }
 
 for (const [mode, t] of Object.entries(themes)) {
-  for (const [name, option] of Object.entries({ rounds: rounds(t), event: event(t), speedup: speedup(t, slowest, 9), first: speedup(t, first, 42), identical: identical(t) })) {
+  for (const [name, option] of Object.entries({ rounds: rounds(t), event: event(t), speedup: speedup(t, slowest, 9), first: speedup(t, first, 42), memory: memory(t), identical: identical(t) })) {
     const chart = echarts.init(null, null, { renderer: 'svg', ssr: true, width: 840, height: name === 'event' ? 200 : 400 });
     chart.setOption(option);
     writeFileSync(here(`${name}-${mode}.svg`), chart.renderToSVGString() + '\n');

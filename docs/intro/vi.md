@@ -40,7 +40,7 @@ Ason-Chess-Engine là công cụ xếp cặp mã nguồn mở dành cho các gi�
 
 ## 2. Hiệu năng
 
-So sánh với bbpPairings trên máy MacBook dùng bộ xử lý Apple, qua 49 vòng với 64 đến 2000 kỳ thủ. Kết quả xếp cặp giống hệt nhau trong cả 49 vòng và công cụ này nhanh hơn ở mọi vòng. Ở vòng chậm nhất của mỗi quy mô, mức tăng tốc nằm trong khoảng từ 2.6 đến 8.3 lần.
+So sánh với bbpPairings trên máy ảo Linux x86-64 (Intel Xeon, 2.1 GHz, dùng một nhân), qua 51 vòng với 64 đến 2000 kỳ thủ (với 2000 là 4 vòng đầu). Kết quả ghép cặp giống hệt nhau ở cả 51 vòng và engine này nhanh hơn ở mọi vòng. Ở vòng chậm nhất của mỗi quy mô, mức tăng tốc từ 2.9 đến 7.3. Bộ nhớ đỉnh thấp hơn ở mọi quy mô: 19.7 MB so với 129.9 MB với 1000 kỳ thủ, và 58.8 MB so với 335.7 MB với 2000.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/rounds-dark.svg">
@@ -70,18 +70,25 @@ So sánh với bbpPairings trên máy MacBook dùng bộ xử lý Apple, qua 49 
 
 *Hình 4. Mức tăng tốc so với bbpPairings ở vòng đầu tiên, theo số kỳ thủ*
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/memory-dark.svg">
+  <img src="charts/memory-light.svg" alt="Bộ nhớ đỉnh (MB) theo số kỳ thủ" width="840">
+</picture>
+
+*Hình 5. Bộ nhớ đỉnh (MB) theo số kỳ thủ*
+
 ## 3. Kiểm chứng
 
-- **So sánh với bbpPairings**, công cụ C++ mã nguồn mở mà công cụ này được chuyển từ đó sang: 4000 giải mô phỏng, 25381 vòng; tất cả các cặp và màu quân đều giống hệt.
-- **Ca kiểm thử đã công bố**: tất cả các ca kiểm thử hệ Hà Lan phân phối cùng bbpPairings đều đạt.
-- **Kiểm tra độc lập**: 1935 giải được tạo ngẫu nhiên, 15482 vòng, được kiểm tra bằng chương trình kiểm tra của bbpPairings; không có sai lệch.
+- **So sánh với bbpPairings**, engine C++ mã nguồn mở mà engine này được chuyển từ đó: 9999 giải mô phỏng, 63538 vòng; mọi cặp đấu và màu quân giống hệt.
+- **Bộ kiểm thử công bố**: 498 trường hợp kèm kết quả ghép cặp mong đợi; 486 trường hợp (tối đa 12 kỳ thủ) được đối chiếu với trình kiểm tra luật và bbpPairings, 12 trường hợp lớn hơn với bbpPairings.
+- **Kiểm tra độc lập**: chương trình viết theo văn bản luật, không dùng chung mã với engine; 60000 giải từ 2 đến 12 kỳ thủ, 268472 vòng, không có sai khác.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/identical-dark.svg">
-  <img src="charts/identical-light.svg" alt="Tỷ lệ vòng có kết quả xếp cặp giống hệt: so sánh với bbpPairings (trái) và chương trình kiểm tra của nó (phải)" width="840">
+  <img src="charts/identical-light.svg" alt="Tỷ lệ vòng có kết quả ghép cặp giống hệt: so với bbpPairings (trái) và với trình kiểm tra luật (phải)" width="840">
 </picture>
 
-*Hình 5. Tỷ lệ vòng có kết quả xếp cặp giống hệt: so sánh với bbpPairings (trái) và chương trình kiểm tra của nó (phải)*
+*Hình 6. Tỷ lệ vòng có kết quả ghép cặp giống hệt: so với bbpPairings (trái) và với trình kiểm tra luật (phải)*
 
 Công cụ này chưa được FIDE công nhận hoặc chứng nhận.
 
@@ -90,6 +97,6 @@ Công cụ này chưa được FIDE công nhận hoặc chứng nhận.
 1. FIDE. *FIDE Handbook*, C.04.3: FIDE (Dutch) System.
 2. J. Edmonds. Paths, trees, and flowers. *Canadian Journal of Mathematics*, 17:449–467, 1965.
 3. J. Bierema. [bbpPairings](https://github.com/BieremaBoyzProgramming/bbpPairings), a Swiss-system chess tournament engine.
-4. Ason Chess Manager. [White paper](https://github.com/0x1428571429/Ason-Chess-Manager/blob/main/docs/whitepaper.md) and benchmark data.
+4. Ason-Chess-Engine. [Test cases](https://github.com/0x1428571429/Ason-Chess-Engine/tree/main/tests/cases) and [measurements](https://github.com/0x1428571429/Ason-Chess-Engine/tree/main/bench/results).
 
 [Tài liệu đầy đủ (bằng tiếng Anh)](../../README.md)

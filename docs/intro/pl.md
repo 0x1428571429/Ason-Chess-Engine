@@ -40,7 +40,7 @@ Ason-Chess-Engine to silnik kojarzeń o otwartym kodzie źródłowym przeznaczon
 
 ## 2. Wydajność
 
-Porównanie z bbpPairings na komputerze MacBook z procesorem Apple, w 49 rundach od 64 do 2000 graczy. Kojarzenia były identyczne we wszystkich 49 rundach, a ten silnik był szybszy w każdej z nich. Dla najwolniejszej rundy przy każdej liczbie graczy przyspieszenie wyniosło od 2.6 do 8.3 raza.
+Porównanie z bbpPairings na maszynie wirtualnej Linux x86-64 (Intel Xeon, 2.1 GHz, używany jeden rdzeń) w 51 rundach przy liczbie graczy od 64 do 2000 (dla 2000 pierwsze 4 rundy). Kojarzenia były identyczne we wszystkich 51 rundach, a ten silnik był szybszy w każdej z nich. W najwolniejszej rundzie dla każdej wielkości przyspieszenie wyniosło od 2.9 do 7.3. Szczytowe zużycie pamięci było mniejsze przy każdej wielkości: 19.7 MB wobec 129.9 MB dla 1000 graczy oraz 58.8 MB wobec 335.7 MB dla 2000.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/rounds-dark.svg">
@@ -70,18 +70,25 @@ Porównanie z bbpPairings na komputerze MacBook z procesorem Apple, w 49 rundach
 
 *Rysunek 4. Przyspieszenie względem bbpPairings w pierwszej rundzie, według liczby graczy*
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/memory-dark.svg">
+  <img src="charts/memory-light.svg" alt="Szczytowe zużycie pamięci w MB według liczby graczy" width="840">
+</picture>
+
+*Rysunek 5. Szczytowe zużycie pamięci w MB według liczby graczy*
+
 ## 3. Weryfikacja
 
-- **Porównanie z bbpPairings**, silnikiem C++ o otwartym kodzie, z którego przeniesiono ten silnik: 4000 symulowanych turniejów, 25381 rund; wszystkie pary i kolory identyczne.
-- **Opublikowane przypadki testowe**: wszystkie przypadki systemu holenderskiego rozpowszechniane z bbpPairings są zaliczane.
-- **Niezależna kontrola**: 1935 losowo wygenerowanych turniejów, 15482 rundy, sprawdzone programem kontrolnym bbpPairings; brak rozbieżności.
+- **Porównanie z bbpPairings**, silnikiem C++ o otwartym kodzie, z którego przeniesiono ten silnik: 9999 symulowanych turniejów, 63538 rund; wszystkie pary i kolory identyczne.
+- **Opublikowane przypadki testowe**: 498 przypadków z oczekiwanym kojarzeniem; 486 (do 12 graczy) sprawdzono programem kontroli przepisów i bbpPairings, a 12 większych — względem bbpPairings.
+- **Niezależna kontrola**: program napisany na podstawie tekstu przepisów, bez wspólnego kodu z silnikiem; 60000 turniejów od 2 do 12 graczy, 268472 rundy, brak rozbieżności.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/identical-dark.svg">
-  <img src="charts/identical-light.svg" alt="Udział rund z identycznymi kojarzeniami: porównanie z bbpPairings (po lewej) i jego program kontrolny (po prawej)" width="840">
+  <img src="charts/identical-light.svg" alt="Odsetek rund z identycznym kojarzeniem: porównanie z bbpPairings (po lewej) i z programem kontroli przepisów (po prawej)" width="840">
 </picture>
 
-*Rysunek 5. Udział rund z identycznymi kojarzeniami: porównanie z bbpPairings (po lewej) i jego program kontrolny (po prawej)*
+*Rysunek 6. Odsetek rund z identycznym kojarzeniem: porównanie z bbpPairings (po lewej) i z programem kontroli przepisów (po prawej)*
 
 Silnik nie jest zatwierdzony ani certyfikowany przez FIDE.
 
@@ -90,6 +97,6 @@ Silnik nie jest zatwierdzony ani certyfikowany przez FIDE.
 1. FIDE. *FIDE Handbook*, C.04.3: FIDE (Dutch) System.
 2. J. Edmonds. Paths, trees, and flowers. *Canadian Journal of Mathematics*, 17:449–467, 1965.
 3. J. Bierema. [bbpPairings](https://github.com/BieremaBoyzProgramming/bbpPairings), a Swiss-system chess tournament engine.
-4. Ason Chess Manager. [White paper](https://github.com/0x1428571429/Ason-Chess-Manager/blob/main/docs/whitepaper.md) and benchmark data.
+4. Ason-Chess-Engine. [Test cases](https://github.com/0x1428571429/Ason-Chess-Engine/tree/main/tests/cases) and [measurements](https://github.com/0x1428571429/Ason-Chess-Engine/tree/main/bench/results).
 
 [Pełna dokumentacja (w języku angielskim)](../../README.md)

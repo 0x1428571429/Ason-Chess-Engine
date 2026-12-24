@@ -40,7 +40,7 @@ Ason-Chess-Engine 是一款開源的西洋棋賽事編排引擎，實作 FIDE �
 
 ## 2. 效能
 
-在搭載 Apple 晶片的 MacBook 上與 bbpPairings 進行比較，規模為 64 至 2000 人，共 49 輪。兩者在全部 49 輪中的編排結果一致，且本引擎每一輪用時均較短。以各規模下用時最長的一輪計，加速比為 2.6 至 8.3。
+在 Linux x86-64 虛擬機器（Intel Xeon 2.1 GHz，僅使用一個核心）上與 bbpPairings 進行比較，規模為 64 至 2000 人，共 51 輪（2000 人測前 4 輪）。兩者在全部 51 輪中的編排結果一致，且本引擎每一輪用時均較短。以各規模下用時最長的一輪計，加速比為 2.9 至 7.3。各規模下峰值記憶體均較低：1000 人時為 19.7 MB 對 129.9 MB，2000 人時為 58.8 MB 對 335.7 MB。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/rounds-dark.svg">
@@ -70,18 +70,25 @@ Ason-Chess-Engine 是一款開源的西洋棋賽事編排引擎，實作 FIDE �
 
 *圖 4　第一輪相對 bbpPairings 的加速比（依人數）*
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/memory-dark.svg">
+  <img src="charts/memory-light.svg" alt="各規模下的峰值記憶體（MB）" width="840">
+</picture>
+
+*圖 5　各規模下的峰值記憶體（MB）*
+
 ## 3. 驗證
 
-- **與 bbpPairings 比較**（本引擎移植所依據的開源 C++ 引擎）：4000 場模擬賽事，共 25381 輪，對陣與顏色全部一致。
-- **公開測試案例**：隨 bbpPairings 發布的荷蘭制測試案例全部通過。
-- **獨立檢查**：使用 bbpPairings 的檢查程式核驗 1935 場隨機產生的賽事，共 15482 輪，未發現差異。
+- **與 bbpPairings 比較**（本引擎移植所依據的開源 C++ 引擎）：9999 場模擬賽事，共 63538 輪，對陣與顏色全部一致。
+- **公開測試案例**：共 498 個，每個給出應有的下一輪對陣；其中 486 個（12 人以內）同時經規則核對程式與 bbpPairings 核對，其餘 12 個較大規模的案例以 bbpPairings 為準。
+- **獨立核對**：依據規則條文撰寫、與本引擎不共用任何程式碼的核對程式；60000 場 2 至 12 人賽事，共 268472 輪，未發現差異。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/identical-dark.svg">
-  <img src="charts/identical-light.svg" alt="編排結果一致的輪次占比：與 bbpPairings 比較（左）；經其檢查程式核驗（右）" width="840">
+  <img src="charts/identical-light.svg" alt="編排結果一致的輪次占比：與 bbpPairings 比較（左）；與規則核對程式比較（右）" width="840">
 </picture>
 
-*圖 5　編排結果一致的輪次占比：與 bbpPairings 比較（左）；經其檢查程式核驗（右）*
+*圖 6　編排結果一致的輪次占比：與 bbpPairings 比較（左）；與規則核對程式比較（右）*
 
 本引擎未獲 FIDE 認可或認證。
 
@@ -90,6 +97,6 @@ Ason-Chess-Engine 是一款開源的西洋棋賽事編排引擎，實作 FIDE �
 1. FIDE. *FIDE Handbook*, C.04.3: FIDE (Dutch) System.
 2. J. Edmonds. Paths, trees, and flowers. *Canadian Journal of Mathematics*, 17:449–467, 1965.
 3. J. Bierema. [bbpPairings](https://github.com/BieremaBoyzProgramming/bbpPairings), a Swiss-system chess tournament engine.
-4. Ason Chess Manager. [White paper](https://github.com/0x1428571429/Ason-Chess-Manager/blob/main/docs/whitepaper.md) and benchmark data.
+4. Ason-Chess-Engine. [Test cases](https://github.com/0x1428571429/Ason-Chess-Engine/tree/main/tests/cases) and [measurements](https://github.com/0x1428571429/Ason-Chess-Engine/tree/main/bench/results).
 
 [完整文件（英文）](../../README.md)

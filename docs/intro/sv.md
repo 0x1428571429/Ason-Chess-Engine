@@ -40,7 +40,7 @@ Ason-Chess-Engine är en lottningsmotor med öppen källkod för schackturnering
 
 ## 2. Prestanda
 
-Jämförelse med bbpPairings på en MacBook med Apple-processor, över 49 ronder med 64 till 2000 spelare. Lottningen var identisk i alla 49 ronder och denna motor var snabbare i var och en av dem. I den långsammaste ronden för varje spelarantal var uppsnabbningen mellan 2.6 och 8.3 gånger.
+Jämförelse med bbpPairings på en virtuell Linux x86-64-maskin (Intel Xeon, 2.1 GHz, en kärna används) över 51 ronder med 64 till 2000 spelare (vid 2000 de första 4 ronderna). Lottningen var identisk i alla 51 ronder och den här motorn var snabbare i samtliga. I den långsammaste ronden för varje fältstorlek var uppsnabbningen mellan 2.9 och 7.3. Det högsta minnesbehovet var lägre vid alla storlekar: 19.7 MB mot 129.9 MB med 1000 spelare och 58.8 MB mot 335.7 MB med 2000.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/rounds-dark.svg">
@@ -70,18 +70,25 @@ Jämförelse med bbpPairings på en MacBook med Apple-processor, över 49 ronder
 
 *Figur 4. Uppsnabbning jämfört med bbpPairings i den första ronden, efter antal spelare*
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/memory-dark.svg">
+  <img src="charts/memory-light.svg" alt="Högsta minnesbehov i MB, efter antal spelare" width="840">
+</picture>
+
+*Figur 5. Högsta minnesbehov i MB, efter antal spelare*
+
 ## 3. Verifiering
 
-- **Jämförelse med bbpPairings**, den C++-motor med öppen källkod som denna motor är porterad från: 4000 simulerade turneringar, 25381 ronder; alla par och färger identiska.
-- **Publicerade testfall**: alla testfall för det holländska systemet som distribueras med bbpPairings godkänns.
-- **Oberoende kontroll**: 1935 slumpmässigt genererade turneringar, 15482 ronder, granskade med kontrollprogrammet i bbpPairings; inga avvikelser.
+- **Jämförelse med bbpPairings**, den C++-motor med öppen källkod som denna motor är portad från: 9999 simulerade turneringar, 63538 ronder; alla par och färger identiska.
+- **Publicerade testfall**: 498 fall med förväntad lottning; 486 (upp till 12 spelare) är kontrollerade mot regelgranskaren och bbpPairings, 12 större mot bbpPairings.
+- **Oberoende kontroll**: ett program skrivet efter regeltexten, utan gemensam kod med motorn; 60000 turneringar med 2 till 12 spelare, 268472 ronder, inga avvikelser.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/identical-dark.svg">
-  <img src="charts/identical-light.svg" alt="Andel ronder med identisk lottning: jämförelse med bbpPairings (vänster) och dess kontrollprogram (höger)" width="840">
+  <img src="charts/identical-light.svg" alt="Andel ronder med identisk lottning: jämförelse med bbpPairings (vänster) och med regelgranskaren (höger)" width="840">
 </picture>
 
-*Figur 5. Andel ronder med identisk lottning: jämförelse med bbpPairings (vänster) och dess kontrollprogram (höger)*
+*Figur 6. Andel ronder med identisk lottning: jämförelse med bbpPairings (vänster) och med regelgranskaren (höger)*
 
 Motorn är varken godkänd eller certifierad av FIDE.
 
@@ -90,6 +97,6 @@ Motorn är varken godkänd eller certifierad av FIDE.
 1. FIDE. *FIDE Handbook*, C.04.3: FIDE (Dutch) System.
 2. J. Edmonds. Paths, trees, and flowers. *Canadian Journal of Mathematics*, 17:449–467, 1965.
 3. J. Bierema. [bbpPairings](https://github.com/BieremaBoyzProgramming/bbpPairings), a Swiss-system chess tournament engine.
-4. Ason Chess Manager. [White paper](https://github.com/0x1428571429/Ason-Chess-Manager/blob/main/docs/whitepaper.md) and benchmark data.
+4. Ason-Chess-Engine. [Test cases](https://github.com/0x1428571429/Ason-Chess-Engine/tree/main/tests/cases) and [measurements](https://github.com/0x1428571429/Ason-Chess-Engine/tree/main/bench/results).
 
 [Fullständig dokumentation (på engelska)](../../README.md)

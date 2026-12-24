@@ -40,7 +40,7 @@ Ason-Chess-Engine je losovací engine s otevřeným zdrojovým kódem pro šacho
 
 ## 2. Výkon
 
-Srovnání s bbpPairings na počítači MacBook s procesorem Apple, celkem 49 kol se 64 až 2000 hráči. Losování bylo shodné ve všech 49 kolech a tento engine byl v každém z nich rychlejší. V nejpomalejším kole pro každý počet hráčů činilo zrychlení 2.6 až 8.3násobek.
+Srovnání s bbpPairings na virtuálním stroji Linux x86-64 (Intel Xeon, 2.1 GHz, využito jedno jádro) v 51 kolech s 64 až 2000 hráči (u 2000 první 4 kola). Losování bylo shodné ve všech 51 kolech a tento engine byl rychlejší v každém z nich. V nejpomalejším kole každé velikosti bylo zrychlení 2.9 až 7.3. Špičková spotřeba paměti byla nižší u všech velikostí: 19.7 MB oproti 129.9 MB při 1000 hráčích a 58.8 MB oproti 335.7 MB při 2000.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/rounds-dark.svg">
@@ -70,18 +70,25 @@ Srovnání s bbpPairings na počítači MacBook s procesorem Apple, celkem 49 ko
 
 *Obrázek 4. Zrychlení oproti bbpPairings v prvním kole, podle počtu hráčů*
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/memory-dark.svg">
+  <img src="charts/memory-light.svg" alt="Špičková spotřeba paměti v MB podle počtu hráčů" width="840">
+</picture>
+
+*Obrázek 5. Špičková spotřeba paměti v MB podle počtu hráčů*
+
 ## 3. Ověření
 
-- **Srovnání s bbpPairings**, enginem v C++ s otevřeným zdrojovým kódem, ze kterého byl tento engine převeden: 4000 simulovaných turnajů, 25381 kol; všechny dvojice i barvy shodné.
-- **Zveřejněné testovací případy**: všechny případy holandského systému šířené s bbpPairings jsou splněny.
-- **Nezávislá kontrola**: 1935 náhodně vytvořených turnajů, 15482 kol, prověřeno kontrolním programem bbpPairings; bez rozdílů.
+- **Srovnání s bbpPairings**, otevřeným enginem v C++, ze kterého je tento engine přenesen: 9999 simulovaných turnajů, 63538 kol; všechny dvojice i barvy shodné.
+- **Zveřejněné testovací případy**: 498 případů s očekávaným losováním; 486 (do 12 hráčů) je ověřeno kontrolou pravidel i bbpPairings, 12 větších podle bbpPairings.
+- **Nezávislá kontrola**: program napsaný podle textu pravidel, bez společného kódu s enginem; 60000 turnajů se 2 až 12 hráči, 268472 kol, žádné rozdíly.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/identical-dark.svg">
-  <img src="charts/identical-light.svg" alt="Podíl kol se shodným losováním: srovnání s bbpPairings (vlevo) a jeho kontrolní program (vpravo)" width="840">
+  <img src="charts/identical-light.svg" alt="Podíl kol se shodným losováním: srovnání s bbpPairings (vlevo) a s kontrolou pravidel (vpravo)" width="840">
 </picture>
 
-*Obrázek 5. Podíl kol se shodným losováním: srovnání s bbpPairings (vlevo) a jeho kontrolní program (vpravo)*
+*Obrázek 6. Podíl kol se shodným losováním: srovnání s bbpPairings (vlevo) a s kontrolou pravidel (vpravo)*
 
 Tento engine není schválen ani certifikován FIDE.
 
@@ -90,6 +97,6 @@ Tento engine není schválen ani certifikován FIDE.
 1. FIDE. *FIDE Handbook*, C.04.3: FIDE (Dutch) System.
 2. J. Edmonds. Paths, trees, and flowers. *Canadian Journal of Mathematics*, 17:449–467, 1965.
 3. J. Bierema. [bbpPairings](https://github.com/BieremaBoyzProgramming/bbpPairings), a Swiss-system chess tournament engine.
-4. Ason Chess Manager. [White paper](https://github.com/0x1428571429/Ason-Chess-Manager/blob/main/docs/whitepaper.md) and benchmark data.
+4. Ason-Chess-Engine. [Test cases](https://github.com/0x1428571429/Ason-Chess-Engine/tree/main/tests/cases) and [measurements](https://github.com/0x1428571429/Ason-Chess-Engine/tree/main/bench/results).
 
 [Úplná dokumentace (v angličtině)](../../README.md)

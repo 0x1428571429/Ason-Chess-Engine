@@ -13,7 +13,11 @@ for n in sizes:
 total = sum(len(R['rust', n]) for n in sizes)
 S = {n: (max(R['rust', n]), max(R['bbp', n])) for n in sizes}
 T = sum(R['rust', 1000]), sum(R['bbp', 1000])
-assert total == 49 and round(T[0]) == 50 and round(T[1]) == 298
+assert total == 51
+M = {}
+for r in csv.DictReader(open(charts + '/bench.csv')):
+    k = r['engine'], int(r['players']); M[k] = max(M.get(k, 0), float(r['peak_mb']))
+mrows = ''.join(f'<tr><td>{n}</td><td>{M["rust",n]:.1f}</td><td>{M["bbp",n]:.1f}</td><td>{M["bbp",n]/M["rust",n]:.1f}</td></tr>' for n in sizes)
 refs = '''<ol class="refs">
 <li>FIDE. <i>FIDE Handbook</i>, C.04.3: FIDE (Dutch) System.</li>
 <li>FIDE. <i>FIDE Handbook</i>, C.04.7: Accelerated Pairings (Baku Acceleration).</li>
@@ -21,7 +25,7 @@ refs = '''<ol class="refs">
 <li>J. Edmonds. Maximum matching and a polyhedron with 0,1-vertices. <i>Journal of Research of the National Bureau of Standards</i>, 69B:125–130, 1965.</li>
 <li>Z. Galil. Efficient algorithms for finding maximum matching in graphs. <i>ACM Computing Surveys</i>, 18(1):23–38, 1986.</li>
 <li>J. Bierema. bbpPairings: a Swiss-system chess tournament engine. github.com/BieremaBoyzProgramming/bbpPairings.</li>
-<li>Ason Chess Manager. White paper and benchmark data. github.com/0x1428571429/Ason-Chess-Manager.</li>
+<li>Ason-Chess-Engine. Source code, test cases and measurements. github.com/0x1428571429/Ason-Chess-Engine.</li>
 </ol>'''
 def fig(name, label, cap): return f'<figure><img src="{charts}/{name}-light.svg"><figcaption><b>{label}</b> {cap}</figcaption></figure>'
 def table(label, cap, head, body): return f'<figure class="t"><figcaption><b>{label}</b> {cap}</figcaption><table><thead><tr>{"".join(f"<th>{h}</th>" for h in head)}</tr></thead><tbody>{body}</tbody></table></figure>'
@@ -31,7 +35,7 @@ eqB = '<div class="eq"><span><i>B</i> = 3 + 11<i>s</i> + 2<i>g</i> + 2 min(<i>r<
 eqD = '<div class="eq"><span><i>u<sub>i</sub></i> + <i>u<sub>j</sub></i> + Σ<sub><i>B</i>∋<i>i</i>,<i>j</i></sub> <i>z<sub>B</sub></i> ≥ 2<i>w<sub>ij</sub></i></span><span>(4)</span></div>'
 
 zh = dict(lang='zh-CN', title='Ason-Chess-Engine：基于增量最大权匹配的<br>FIDE 荷兰制瑞士制编排引擎', by='Ason Chess Manager 项目', date='2026 年 12 月 · 初稿',
-abs='摘要', abstract=f'''瑞士制赛事的编排须在多项具有严格优先级的准则约束下，为每一轮确定对阵与执棋颜色。本文介绍 Ason-Chess-Engine，一个实现 FIDE 荷兰制（C.04.3）的开源编排引擎。该引擎将全部准则按优先级编码为每个可能对阵的单一整数权重，从而把编排问题转化为一般图上的最大权匹配问题，并以增量式 Edmonds 带花树算法求解：相邻两次求解之间保留匹配与对偶变量，仅对受影响的顶点重新搜索。在 64 至 2000 人、共 {total} 轮的实验中，本引擎的编排结果与开源引擎 bbpPairings 完全一致，且每一轮用时均更短；以各规模下用时最长的一轮计，加速比为 2.6 至 8.3。在另行进行的 4000 场模拟赛事（25381 轮）中，两者的对阵与颜色全部一致。此外，依据规则条文独立编写的核对程序对 20000 场小型模拟赛事（89503 轮）进行了检验，未发现差异。''',
+abs='摘要', abstract=f'''瑞士制赛事的编排须在多项具有严格优先级的准则约束下，为每一轮确定对阵与执棋颜色。本文介绍 Ason-Chess-Engine，一个实现 FIDE 荷兰制（C.04.3）的开源编排引擎。该引擎将全部准则按优先级编码为每个可能对阵的单一整数权重，从而把编排问题转化为一般图上的最大权匹配问题，并以增量式 Edmonds 带花树算法求解：相邻两次求解之间保留匹配与对偶变量，仅对受影响的顶点重新搜索。在 64 至 2000 人、共 {total} 轮的实验中，本引擎的编排结果与开源引擎 bbpPairings 完全一致，且每一轮用时均更短；以各规模下用时最长的一轮计，加速比为 2.9 至 7.3；进程峰值内存亦均较低，1000 人时为 19.7 MB，而 bbpPairings 为 129.9 MB。在另行进行的 9999 场模拟赛事（63538 轮）中，两者的对阵与颜色全部一致。此外，依据规则条文独立编写的核对程序对 60000 场小型模拟赛事（268472 轮）进行了检验，未发现差异。''',
 kw='<b>关键词：</b>瑞士制；荷兰制；赛事编排；最大权匹配；带花树算法；WebAssembly', body=f'''
 <h2>1　引言</h2>
 <p>瑞士制是国际象棋公开赛最常用的赛制：参赛者不被淘汰，每一轮由积分相同或相近的棋手对阵，且任意两名棋手至多相遇一次。国际棋联（FIDE）在《FIDE 手册》C.04.3 中规定了荷兰制的编排准则 [1]。这些准则包括禁止重复对阵、颜色限制、轮空资格、升降组以及同分组内的交换次序，彼此之间存在严格的优先级。</p>
@@ -58,28 +62,31 @@ kw='<b>关键词：</b>瑞士制；荷兰制；赛事编排；最大权匹配；
 <p>引擎以 Rust 编写，不依赖第三方库，默认构建中不含 unsafe 代码。同一套代码可编译为桌面平台的本地代码，亦可编译为 WebAssembly 在浏览器中运行；计算均在本地完成。引擎的输入为各棋手的历史对局、缺席名单、禁止对阵、加速编排的虚拟分 [2] 以及计分方式，不涉及棋手姓名。相同输入始终产生相同输出。</p>
 <h2>5　实验</h2>
 <h3>5.1　实验设置</h3>
-<p>对比对象为 bbpPairings，即本引擎移植所依据的 C++ 引擎。实验在一台搭载 Apple 芯片的 MacBook 上进行。每种规模模拟一场赛事，对局结果按胜 40%、和 30%、负 30% 随机产生。两个引擎处理相同的赛事历史，每轮计时一次。计时所用版本尚未采用第 3.4 节的存储方式。逐轮数据见 [7]。</p>
+<p>对比对象为 bbpPairings，即本引擎移植所依据的 C++ 引擎。实验在一台 Linux x86-64 虚拟机上进行（Intel Xeon 2.1 GHz，4 个虚拟核心，引擎仅使用一个），均为发布构建，每次只运行一个引擎。每种规模以固定随机种子模拟一场赛事：64 至 500 人各 9 轮，1000 人 11 轮，2000 人取 11 轮中的前 4 轮。两个引擎处理相同的赛事历史，每轮计时一次，内存取进程峰值常驻内存。逐轮数据见 [7]。</p>
 <h3>5.2　结果</h3>
-<p>表 1 汇总了各规模的结果。两者在全部 {total} 轮中的编排结果一致，且本引擎在每一轮中用时均更短。</p>
+<p>表 1 汇总了各规模的结果。两者在全部 {total} 轮中的编排结果一致，且本引擎在每一轮中用时均更短。内存结果见表 2。</p>
 {table('表 1','各规模下用时最长一轮的耗时与加速比',['人数','轮数','本引擎/s','bbpPairings/s','加速比','首轮加速比','结果一致'],rows)}
 {fig('rounds','图 1','1000 人规模下各轮用时')}
-<p>图 1 给出 1000 人规模下的逐轮用时。本引擎自第 6 轮起稳定在约 5.9 s，bbpPairings 在第 8 轮达到峰值 48.9 s。11 轮的编排总用时分别为 {T[0]:.1f} s 与 {T[1]:.1f} s（图 2），相差 {T[1]/T[0]:.1f} 倍。</p>
+<p>图 1 给出 1000 人规模下的逐轮用时。本引擎自第 6 轮起稳定在 5.1 至 5.4 s，bbpPairings 在第 5 轮达到峰值 35.9 s。11 轮的编排总用时分别为 {T[0]:.1f} s 与 {T[1]:.1f} s（图 2），相差 {T[1]/T[0]:.1f} 倍。</p>
 {fig('event','图 2','1000 人、11 轮赛事的编排总用时')}
 {fig('speedup','图 3','用时最长一轮相对 bbpPairings 的加速比')}
 {fig('first','图 4','首轮相对 bbpPairings 的加速比')}
-<p>首轮的加速比随人数增加而单调上升，由 64 人时的 5.9 倍增至 2000 人时的 38.6 倍（图 4）。用时最长一轮的加速比则未呈现单调趋势（图 3）。</p>
+<p>首轮的加速比介于 5.4 倍（64 人）与 38.8 倍（2000 人）之间（图 4）。用时最长一轮的加速比随人数增加而上升，由 2.9 倍增至 7.3 倍（图 3）。</p>
+{table('表 2','进程峰值内存',['人数','本引擎/MB','bbpPairings/MB','倍数'],mrows)}
+{fig('memory','图 5','各规模下的进程峰值内存（MB）')}
+<p>各规模下本引擎的峰值内存均较低，且差距随人数增加而扩大（图 5）。编译为 WebAssembly 时，1000 人赛事用时最长的一轮为 13.1 s，模块线性内存为 12.6 MB；后者与本地进程峰值内存的统计口径不同，二者不可直接比较。WebAssembly 模块大小为 1.2 MB，经 gzip 压缩后为 356 KB。</p>
 <h2>6　正确性验证</h2>
-<p>验证分为两类，结果见表 2。第一类以 bbpPairings 为基准，模拟赛事包含轮空、缺席、弃权、禁止对阵与加速编排等情形。第二类不依赖任何其他编排软件：依据 C.04.3 条文独立编写的核对程序枚举各分组的全部候选编排，依次按准则 C1 至 C21 及第 3、4 条规定的生成次序比较，并按第 5 条分配颜色。该程序用于 2 至 12 人的模拟赛事。</p>
-{table('表 2','一致性验证结果',['验证方式','赛事数','轮数','差异'],'<tr><td>与 bbpPairings 逐轮对比</td><td>4000</td><td>25381</td><td>0</td></tr><tr><td>bbpPairings 检查程序核验</td><td>1935</td><td>15482</td><td>0</td></tr><tr><td>规则核对程序（2–12 人）</td><td>20000</td><td>89503</td><td>0</td></tr>')}
-<p>此外，随 bbpPairings 发布的三个荷兰制测试用例全部通过。对于加速编排的轮次，对比的内容为对阵与颜色，不含台次：bbpPairings 按实际积分排列台次，本引擎则按含虚拟分的编排分排列。</p>
+<p>验证分为两类，结果见表 3。第一类以 bbpPairings 为基准，模拟赛事包含轮空、缺席、弃权、禁止对阵与加速编排等情形。第二类不依赖任何其他编排软件：依据 C.04.3 条文独立编写的核对程序枚举各分组的全部候选编排，依次按准则 C1 至 C21 及第 3、4 条规定的生成次序比较，并按第 5 条分配颜色。该程序用于 2 至 12 人的模拟赛事。</p>
+{table('表 3','一致性验证结果',['验证方式','赛事数','轮数','差异'],'<tr><td>与 bbpPairings 逐轮对比</td><td>9999</td><td>63538</td><td>0</td></tr><tr><td>规则核对程序（2–12 人）</td><td>60000</td><td>268472</td><td>0</td></tr>')}
+<p>此外，引擎附带 498 个公开测试用例，每个给出一个轮次前的赛事局面及应有的对阵：其中 486 个（12 人以内）的预期结果由规则核对程序给出并与 bbpPairings 一致，其余 12 个（30 至 140 人）以 bbpPairings 为准。对于加速编排的轮次，对比的内容为对阵与颜色，不含台次：bbpPairings 按实际积分排列台次，本引擎则按含虚拟分的编排分排列。</p>
 <h2>7　局限性</h2>
-<p>（1）依据条文的独立核对仅覆盖 2 至 12 人的赛事；更大规模的验证以 bbpPairings 为基准，而本引擎移植自该项目，无法完全排除两者存在相同误读的可能。（2）性能数据来自单台设备，每轮仅计时一次，未给出方差；采用第 3.4 节存储方式后的用时与内存占用尚待测量。（3）验证过程中发现一处缺陷：在 10000 场模拟赛事中，有一场使 0.4.1 版无法终止，同一输入亦使 bbpPairings 异常退出。原因是降组棋手之间残留的前一分组权重超出字段位宽；该缺陷已修正，修正后的结果与规则核对程序一致。（4）权重矩阵的规模仍随人数的平方增长。（5）本引擎未获 FIDE 认可或认证。</p>
+<p>（1）依据条文的独立核对仅覆盖 2 至 12 人的赛事；更大规模的验证以 bbpPairings 为基准，而本引擎移植自该项目，无法完全排除两者存在相同误读的可能。（2）性能数据来自单台虚拟机，每轮仅计时一次，未给出方差；2000 人规模仅测量前 4 轮。（3）验证过程中发现一处缺陷：在 10000 场模拟赛事中，有一场使 0.4.1 版无法终止，同一输入亦使 bbpPairings 异常退出。原因是降组棋手之间残留的前一分组权重超出字段位宽；该缺陷已修正，修正后的结果与规则核对程序一致。（4）权重矩阵的规模仍随人数的平方增长。（5）本引擎未获 FIDE 认可或认证。</p>
 <h2>8　结论</h2>
-<p>本文介绍了一个以增量式最大权匹配实现 FIDE 荷兰制的编排引擎。将准则编码为定宽整数权重，使编排问题可由单一目标的匹配算法精确求解；在求解之间保留对偶变量，则避免了逐组编排中的重复计算。实验表明，该引擎在保持与 bbpPairings 结果一致的同时缩短了编排用时。源代码以 Apache License 2.0 发布。</p>
+<p>本文介绍了一个以增量式最大权匹配实现 FIDE 荷兰制的编排引擎。将准则编码为定宽整数权重，使编排问题可由单一目标的匹配算法精确求解；在求解之间保留对偶变量，则避免了逐组编排中的重复计算。实验表明，该引擎在保持与 bbpPairings 结果一致的同时缩短了编排用时并降低了内存占用。源代码以 Apache License 2.0 发布。</p>
 <h2>参考文献</h2>''')
 
 en = dict(lang='en', title='Ason-Chess-Engine: FIDE Dutch Swiss Pairing<br>by Incremental Maximum Weight Matching', by='The Ason Chess Manager Project', date='December 2026 · Draft',
-abs='Abstract', abstract=f'''Pairing a round of a Swiss-system tournament requires choosing opponents and colours under many criteria in strict order of priority. This paper describes Ason-Chess-Engine, an open-source engine that implements the FIDE Dutch system (C.04.3). The engine encodes all criteria, in order of priority, in a single integer weight for each possible pair, which reduces pairing to maximum weight matching in a general graph. The matching is computed by an incremental form of Edmonds' blossom algorithm that retains the matching and the dual variables between successive solves and searches again only from the vertices affected. In experiments over {total} rounds with 64 to 2000 players, the pairings were identical to those of the open-source engine bbpPairings, and every round was computed faster; for the slowest round of each field size the speed-up was between 2.6 and 8.3. In a separate comparison over 4000 simulated tournaments (25381 rounds), all pairings and colours were identical. A checker written independently from the text of the rules found no differences in 20000 small simulated tournaments (89503 rounds).''',
+abs='Abstract', abstract=f'''Pairing a round of a Swiss-system tournament requires choosing opponents and colours under many criteria in strict order of priority. This paper describes Ason-Chess-Engine, an open-source engine that implements the FIDE Dutch system (C.04.3). The engine encodes all criteria, in order of priority, in a single integer weight for each possible pair, which reduces pairing to maximum weight matching in a general graph. The matching is computed by an incremental form of Edmonds' blossom algorithm that retains the matching and the dual variables between successive solves and searches again only from the vertices affected. In experiments over {total} rounds with 64 to 2000 players, the pairings were identical to those of the open-source engine bbpPairings, and every round was computed faster; for the slowest round of each field size the speed-up was between 2.9 and 7.3. Peak memory was also lower at every size: 19.7 MB against 129.9 MB with 1000 players. In a separate comparison over 9999 simulated tournaments (63538 rounds), all pairings and colours were identical. A checker written independently from the text of the rules found no differences in 60000 small simulated tournaments (268472 rounds).''',
 kw='<b>Keywords:</b> Swiss system; Dutch system; tournament pairing; maximum weight matching; blossom algorithm; WebAssembly', body=f'''
 <h2>1&ensp;Introduction</h2>
 <p>The Swiss system is the usual format of open chess tournaments. No player is eliminated; in each round, players with equal or similar scores meet, and no two players meet more than once. The International Chess Federation (FIDE) specifies the pairing criteria of the Dutch system in section C.04.3 of its Handbook [1]. They cover repeated pairings, colour restrictions, eligibility for the bye, floats between score groups, and the order of exchanges within a group, and they stand in strict order of priority.</p>
@@ -106,24 +113,27 @@ kw='<b>Keywords:</b> Swiss system; Dutch system; tournament pairing; maximum wei
 <p>The engine is written in Rust without third-party libraries, and its default build contains no unsafe code. The same source compiles to native code for desktop platforms and to WebAssembly for web browsers; all computation is local. The input consists of the previous rounds of each player, absences, forbidden pairs, the virtual points of accelerated pairings [2] and the point system. Players' names are not required. Identical input always yields identical output.</p>
 <h2>5&ensp;Experiments</h2>
 <h3>5.1&ensp;Setup</h3>
-<p>The engine is compared with bbpPairings, the C++ engine from which it is ported, on a MacBook with an Apple processor. One tournament was simulated for each field size, with random results (40% wins, 30% draws and 30% losses for White). Both engines received the same tournament history, and each round was timed once. The version timed predates the storage scheme of Section 3.4. The measurements for every round are available in [7].</p>
+<p>The engine is compared with bbpPairings, the C++ engine from which it is ported, on a Linux x86-64 virtual machine (Intel Xeon, 2.1 GHz, 4 virtual cores, of which the engines use one), with release builds and one engine running at a time. One tournament was simulated for each field size from a fixed seed: 9 rounds for 64 to 500 players, 11 for 1000, and the first 4 of 11 for 2000. Each round was timed once; memory is the peak resident size of the process. The measurements for every round are available in [7].</p>
 <h3>5.2&ensp;Results</h3>
-<p>Table 1 summarises the results. The pairings were identical in all {total} rounds, and this engine was faster in each of them.</p>
+<p>Table 1 summarises the results. The pairings were identical in all {total} rounds, and this engine was faster in each of them. Memory is given in Table 2.</p>
 {table('Table 1.','Time of the slowest round and speed-up, by field size',['Players','Rounds','This engine (s)','bbpPairings (s)','Speed-up','Speed-up, round 1','Identical'],rows)}
 {fig('rounds','Figure 1.','Time per round with 1000 players')}
-<p>Figure 1 shows the time per round with 1000 players. From round 6 onwards this engine remained at about 5.9 s, whereas bbpPairings reached a maximum of 48.9 s in round 8. The total pairing time over 11 rounds was {T[0]:.1f} s and {T[1]:.1f} s respectively (Figure 2), a factor of {T[1]/T[0]:.1f}.</p>
+<p>Figure 1 shows the time per round with 1000 players. From round 6 onwards this engine remained between 5.1 and 5.4 s; bbpPairings reached a maximum of 35.9 s in round 5. The total pairing time over 11 rounds was {T[0]:.1f} s and {T[1]:.1f} s respectively (Figure 2), a factor of {T[1]/T[0]:.1f}.</p>
 {fig('event','Figure 2.','Total pairing time of an 11-round tournament with 1000 players')}
 {fig('speedup','Figure 3.','Speed-up over bbpPairings in the slowest round, by number of players')}
 {fig('first','Figure 4.','Speed-up over bbpPairings in the first round, by number of players')}
-<p>In the first round the speed-up increased monotonically with the number of players, from 5.9 with 64 players to 38.6 with 2000 (Figure 4). In the slowest round it showed no monotonic trend (Figure 3).</p>
+<p>In the first round the speed-up ranged from 5.4 with 64 players to 38.8 with 2000 (Figure 4). In the slowest round it rose with the number of players, from 2.9 to 7.3 (Figure 3).</p>
+{table('Table 2.','Peak memory of the process',['Players','This engine (MB)','bbpPairings (MB)','Ratio'],mrows)}
+{fig('memory','Figure 5.','Peak memory of the process (MB), by number of players')}
+<p>This engine used less memory at every size, and the difference widened with the number of players (Figure 5). Compiled to WebAssembly, its slowest round with 1000 players took 13.1 s with 12.6 MB of linear memory; the latter is not comparable with the peak memory of a native process. The WebAssembly module is 1.2 MB, or 356 KB compressed with gzip.</p>
 <h2>6&ensp;Verification</h2>
-<p>Table 2 gives the results of the verification. Two kinds of procedure were used. The first takes bbpPairings as its reference; its simulated tournaments include byes, absences, forfeits, forbidden pairs and accelerated pairings. The second uses no other pairing program. A checker written independently from the text of C.04.3 enumerates every candidate pairing of each bracket, compares the candidates by criteria C1 to C21 and then by the order of generation in Articles 3 and 4, and allocates colours by Article 5. It was applied to simulated tournaments of 2 to 12 players.</p>
-{table('Table 2.','Results of verification',['Procedure','Tournaments','Rounds','Differences'],'<tr><td>Round-by-round comparison with bbpPairings</td><td>4000</td><td>25381</td><td>0</td></tr><tr><td>Examination by the bbpPairings checker</td><td>1935</td><td>15482</td><td>0</td></tr><tr><td>Rules checker (2–12 players)</td><td>20000</td><td>89503</td><td>0</td></tr>')}
-<p>In addition, the three Dutch-system test cases distributed with bbpPairings pass. For accelerated rounds the comparison covers pairs and colours but not the order of boards: bbpPairings orders boards by actual points, whereas this engine orders them by pairing score, including virtual points.</p>
+<p>Table 3 gives the results of the verification. Two kinds of procedure were used. The first takes bbpPairings as its reference; its simulated tournaments include byes, absences, forfeits, forbidden pairs and accelerated pairings. The second uses no other pairing program. A checker written independently from the text of C.04.3 enumerates every candidate pairing of each bracket, compares the candidates by criteria C1 to C21 and then by the order of generation in Articles 3 and 4, and allocates colours by Article 5. It was applied to simulated tournaments of 2 to 12 players.</p>
+{table('Table 3.','Results of verification',['Procedure','Tournaments','Rounds','Differences'],'<tr><td>Round-by-round comparison with bbpPairings</td><td>9999</td><td>63538</td><td>0</td></tr><tr><td>Rules checker (2–12 players)</td><td>60000</td><td>268472</td><td>0</td></tr>')}
+<p>In addition, the engine is distributed with 498 test cases, each giving a tournament before a round and the pairing that must follow: for 486 of them (up to 12 players) the expected pairing comes from the rules checker and agrees with bbpPairings, and for the other 12 (30 to 140 players) it comes from bbpPairings. For accelerated rounds the comparison covers pairs and colours but not the order of boards: bbpPairings orders boards by actual points, whereas this engine orders them by pairing score, including virtual points.</p>
 <h2>7&ensp;Limitations</h2>
-<p>(1) The independent check against the text of the rules covers only tournaments of 2 to 12 players. Larger ones were verified against bbpPairings, from which this engine is ported, so a misreading common to both cannot be fully excluded. (2) The performance data come from a single machine, with one measurement per round and no estimate of variance; time and memory with the storage scheme of Section 3.4 remain to be measured. (3) Verification revealed a defect: one of 10000 simulated tournaments caused version 0.4.1 not to terminate, and the same input caused bbpPairings to crash. Weights between players moved down, left over from an earlier bracket, had exceeded the width of a field. The defect has been corrected, and the corrected result agrees with the rules checker. (4) The weight matrix still grows with the square of the number of players. (5) The engine has not been endorsed or certified by FIDE.</p>
+<p>(1) The independent check against the text of the rules covers only tournaments of 2 to 12 players. Larger ones were verified against bbpPairings, from which this engine is ported, so a misreading common to both cannot be fully excluded. (2) The performance data come from a single virtual machine, with one measurement per round and no estimate of variance; with 2000 players only the first 4 rounds were measured. (3) Verification revealed a defect: one of 10000 simulated tournaments caused version 0.4.1 not to terminate, and the same input caused bbpPairings to crash. Weights between players moved down, left over from an earlier bracket, had exceeded the width of a field. The defect has been corrected, and the corrected result agrees with the rules checker. (4) The weight matrix still grows with the square of the number of players. (5) The engine has not been endorsed or certified by FIDE.</p>
 <h2>8&ensp;Conclusion</h2>
-<p>This paper has described a pairing engine that implements the FIDE Dutch system by incremental maximum weight matching. Encoding the criteria in fixed-width integer weights allows the pairing to be computed exactly by a matching algorithm with a single objective, and retaining the dual variables between solves avoids repeated work when pairing by brackets. In the experiments the engine reproduced the pairings of bbpPairings in less time. The source code is released under the Apache License 2.0.</p>
+<p>This paper has described a pairing engine that implements the FIDE Dutch system by incremental maximum weight matching. Encoding the criteria in fixed-width integer weights allows the pairing to be computed exactly by a matching algorithm with a single objective, and retaining the dual variables between solves avoids repeated work when pairing by brackets. In the experiments the engine reproduced the pairings of bbpPairings in less time and with less memory. The source code is released under the Apache License 2.0.</p>
 <h2>References</h2>''')
 
 css = '''@page{size:A4;margin:19mm 16mm 18mm}

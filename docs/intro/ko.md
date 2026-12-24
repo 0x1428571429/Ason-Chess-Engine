@@ -40,7 +40,7 @@ Ason-Chess-Engine은 체스 대회를 위한 오픈소스 대진 엔진입니다
 
 ## 2. 성능
 
-Apple 프로세서를 탑재한 MacBook에서 64~2000명, 총 49개 라운드로 bbpPairings와 비교하였습니다. 49개 라운드 모두에서 대진이 일치하였으며, 모든 라운드에서 본 엔진이 더 빨랐습니다. 각 규모에서 가장 오래 걸린 라운드의 속도 향상은 2.6~8.3배입니다.
+Linux x86-64 가상 머신(Intel Xeon 2.1 GHz, 코어 1개 사용)에서 bbpPairings와 비교하였다. 64명에서 2000명까지 총 51라운드이며 2000명은 처음 4라운드이다. 51라운드 모두에서 대진이 일치했고, 본 엔진이 모든 라운드에서 더 빨랐다. 각 규모에서 가장 오래 걸린 라운드의 속도 향상은 2.9~7.3배였다. 최대 메모리는 모든 규모에서 더 적었으며, 1000명에서 129.9 MB 대비 19.7 MB, 2000명에서 335.7 MB 대비 58.8 MB였다.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/rounds-dark.svg">
@@ -70,18 +70,25 @@ Apple 프로세서를 탑재한 MacBook에서 64~2000명, 총 49개 라운드로
 
 *그림 4. 첫 라운드의 bbpPairings 대비 속도 향상(참가자 수별)*
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/memory-dark.svg">
+  <img src="charts/memory-light.svg" alt="인원별 최대 메모리(MB)" width="840">
+</picture>
+
+*그림 5. 인원별 최대 메모리(MB)*
+
 ## 3. 검증
 
-- **bbpPairings와의 비교**(본 엔진의 원본인 오픈소스 C++ 엔진): 모의 대회 4000개, 25381라운드에서 대진과 색이 모두 일치하였습니다.
-- **공개 테스트 사례**: bbpPairings와 함께 배포되는 더치 방식 테스트 사례를 모두 통과하였습니다.
-- **독립 검사**: 무작위로 생성한 대회 1935개, 15482라운드를 bbpPairings의 검사 프로그램으로 확인한 결과 차이가 없었습니다.
+- **bbpPairings와의 비교**(본 엔진의 이식 원본인 오픈 소스 C++ 엔진): 모의 대회 9999개, 63538라운드에서 모든 대진과 색이 일치하였다.
+- **공개 테스트 사례**: 기대 대진이 포함된 498건. 이 중 486건(12명 이하)은 규칙 검사 프로그램과 bbpPairings 모두로, 더 큰 12건은 bbpPairings로 확인하였다.
+- **독립 검증**: 규칙 조문에 따라 작성되고 엔진과 코드를 공유하지 않는 검사 프로그램. 2~12명 대회 60000개, 268472라운드에서 차이가 없었다.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/identical-dark.svg">
-  <img src="charts/identical-light.svg" alt="대진이 일치한 라운드의 비율: bbpPairings와의 비교(왼쪽), 그 검사 프로그램에 의한 확인(오른쪽)" width="840">
+  <img src="charts/identical-light.svg" alt="대진이 일치한 라운드의 비율: bbpPairings와의 비교(왼쪽), 규칙 검사 프로그램과의 비교(오른쪽)" width="840">
 </picture>
 
-*그림 5. 대진이 일치한 라운드의 비율: bbpPairings와의 비교(왼쪽), 그 검사 프로그램에 의한 확인(오른쪽)*
+*그림 6. 대진이 일치한 라운드의 비율: bbpPairings와의 비교(왼쪽), 규칙 검사 프로그램과의 비교(오른쪽)*
 
 본 엔진은 FIDE의 승인이나 인증을 받지 않았습니다.
 
@@ -90,6 +97,6 @@ Apple 프로세서를 탑재한 MacBook에서 64~2000명, 총 49개 라운드로
 1. FIDE. *FIDE Handbook*, C.04.3: FIDE (Dutch) System.
 2. J. Edmonds. Paths, trees, and flowers. *Canadian Journal of Mathematics*, 17:449–467, 1965.
 3. J. Bierema. [bbpPairings](https://github.com/BieremaBoyzProgramming/bbpPairings), a Swiss-system chess tournament engine.
-4. Ason Chess Manager. [White paper](https://github.com/0x1428571429/Ason-Chess-Manager/blob/main/docs/whitepaper.md) and benchmark data.
+4. Ason-Chess-Engine. [Test cases](https://github.com/0x1428571429/Ason-Chess-Engine/tree/main/tests/cases) and [measurements](https://github.com/0x1428571429/Ason-Chess-Engine/tree/main/bench/results).
 
 [전체 문서(영어)](../../README.md)
