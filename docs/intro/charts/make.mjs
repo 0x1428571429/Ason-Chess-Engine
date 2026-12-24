@@ -9,7 +9,8 @@ const rows = readFileSync(here('bench.csv'), 'utf8').trim().split('\n').slice(1)
   return { engine, players: +players, round: +round, seconds: +seconds };
 });
 const of = (engine, players) => rows.filter((r) => r.engine === engine && r.players === players).map((r) => r.seconds);
-const slowest = (engine, players) => Math.max(...of(engine, players));
+const slowest = (seconds) => Math.max(...seconds);
+const first = (seconds) => seconds[0];
 
 const OURS = 'Ason-Chess-Engine', THEIRS = 'bbpPairings';
 const themes = {
@@ -53,15 +54,16 @@ function rounds(t) {
   };
 }
 
-/** How many times faster the slowest round is, by number of players. */
-function speedup(t) {
+/** How many times faster a round is, by number of players. `pick` takes one
+ *  round's time out of an engine's rounds. */
+function speedup(t, pick, max) {
   const sizes = [...new Set(rows.map((r) => r.players))];
-  const times = sizes.map((n) => slowest('bbp', n) / slowest('rust', n));
+  const times = sizes.map((n) => pick(of('bbp', n)) / pick(of('rust', n)));
   return {
     ...common(t),
     grid: { left: 30, right: 150, top: 56, bottom: 46 },
     xAxis: axis(t, { type: 'category', data: sizes.map(String), axisLine: { show: true, lineStyle: { color: t.axis } } }),
-    yAxis: axis(t, { type: 'value', min: 0, max: 9, axisLabel: { show: false } }),
+    yAxis: axis(t, { type: 'value', min: 0, max, axisLabel: { show: false } }),
     series: [{
       type: 'bar', data: times, barWidth: 44,
       itemStyle: { color: t.ours, borderRadius: [6, 6, 0, 0] },
@@ -75,9 +77,49 @@ function speedup(t) {
   };
 }
 
+/** Seconds to pair a whole event of 11 rounds with 1000 players. */
+function event(t) {
+  const total = (engine) => of(engine, 1000).reduce((sum, s) => sum + s, 0);
+  const bar = (value, color) => ({ value, itemStyle: { color, borderRadius: [0, 6, 6, 0] } });
+  return {
+    ...common(t),
+    grid: { left: 200, right: 110, top: 20, bottom: 20 },
+    xAxis: axis(t, { type: 'value', axisLabel: { show: false } }),
+    yAxis: axis(t, {
+      type: 'category', inverse: true, data: [OURS, THEIRS], axisLine: { show: true, lineStyle: { color: t.axis } },
+      axisLabel: { color: t.ink, fontSize: 18, fontWeight: 600, margin: 14 },
+    }),
+    series: [{
+      type: 'bar', barWidth: 44, data: [bar(total('rust'), t.ours), bar(total('bbp'), t.theirs)],
+      label: { show: true, position: 'right', distance: 12, color: t.ink, fontSize: 24, fontWeight: 700, formatter: (p) => `${Math.round(p.value)} s` },
+    }],
+  };
+}
+
+/** Rounds that came out the same, of those compared. The counts are the runs in
+ *  the white paper of Ason Chess Manager, section 7. */
+function identical(t) {
+  const ring = (x, same, compared) => ({
+    type: 'pie', center: [x, '50%'], radius: ['66%', '80%'], startAngle: 90, silent: true,
+    data: [
+      { value: same, itemStyle: { color: t.ours } },
+      ...(same < compared ? [{ value: compared - same, itemStyle: { color: t.grid } }] : []),
+    ],
+    label: {
+      show: true, position: 'center', formatter: `{big|${Math.floor((1000 * same) / compared) / 10}%}\n{small|${same} / ${compared}}`,
+      rich: {
+        big: { color: t.ink, fontSize: 44, fontWeight: 700, lineHeight: 56 },
+        small: { color: t.soft, fontSize: 18, lineHeight: 28 },
+      },
+    },
+    labelLine: { show: false },
+  });
+  return { ...common(t), series: [ring('27%', 25381, 25381), ring('73%', 15482, 15482)] };
+}
+
 for (const [mode, t] of Object.entries(themes)) {
-  for (const [name, option] of Object.entries({ rounds: rounds(t), speedup: speedup(t) })) {
-    const chart = echarts.init(null, null, { renderer: 'svg', ssr: true, width: 840, height: 400 });
+  for (const [name, option] of Object.entries({ rounds: rounds(t), event: event(t), speedup: speedup(t, slowest, 9), first: speedup(t, first, 42), identical: identical(t) })) {
+    const chart = echarts.init(null, null, { renderer: 'svg', ssr: true, width: 840, height: name === 'event' ? 200 : 400 });
     chart.setOption(option);
     writeFileSync(here(`${name}-${mode}.svg`), chart.renderToSVGString() + '\n');
     chart.dispose();
