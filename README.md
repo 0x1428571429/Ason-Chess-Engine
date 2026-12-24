@@ -21,7 +21,7 @@ for board in boards {
 
 - Input: every player's finished rounds, in starting-rank order.
 - Constraints: absent players, pairs that must not meet, virtual points of
-  accelerated pairings.
+  accelerated pairings, and the point system (1/½/0 unless said otherwise).
 - Output: boards in board order; the bye has no black player.
 - `player_states`: colour preferences and floats, for an arbiter's checklist.
 - `report`: the same input as TRF(x), for other pairing programs.

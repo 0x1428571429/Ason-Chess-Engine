@@ -73,6 +73,7 @@ struct Event {
     played: u32,
     total: u32,
     first: Color,
+    points: crate::Points,
 }
 
 impl Event {
@@ -111,11 +112,11 @@ impl Event {
                 let games: Vec<Game> = rounds
                     .iter()
                     .map(|r| match *r {
-                        Round::Bye(_) => Game { opponent: i, played: false, points: crate::half_points(r) },
+                        Round::Bye(_) => Game { opponent: i, played: false, points: constraints.points.of(r) },
                         Round::Game { opponent, outcome, forfeit, .. } => Game {
                             opponent: opponent as usize - 1,
                             played: !forfeit || outcome == Outcome::Draw,
-                            points: crate::half_points(r),
+                            points: constraints.points.of(r),
                         },
                     })
                     .collect();
@@ -147,7 +148,7 @@ impl Event {
                 };
                 let repeated = if run > 1 { last } else { None };
                 let bye_eligible = !rounds.iter().zip(&games).any(|(r, g)| {
-                    !g.played && (g.points >= 2 || matches!(r, Round::Bye(ByeKind::Pairing | ByeKind::PairingDraw | ByeKind::PairingLoss)))
+                    !g.played && (g.points >= constraints.points.win || matches!(r, Round::Bye(ByeKind::Pairing | ByeKind::PairingDraw | ByeKind::PairingLoss)))
                 });
                 let mut forbidden: Vec<usize> =
                     games.iter().filter(|g| g.played).map(|g| g.opponent).collect();
@@ -182,7 +183,7 @@ impl Event {
             })
             .collect();
 
-        let mut event = Event { players, played: played as u32, total, first };
+        let mut event = Event { players, played: played as u32, total, first, points: constraints.points };
         for i in 0..event.players.len() {
             event.players[i].floats = [event.float(i, 1), event.float(i, 2)];
         }
@@ -225,7 +226,7 @@ impl Event {
         }
         let game = &self.players[player].games[(self.played - rounds_back) as usize];
         if !game.played {
-            return if game.points > 0 { Float::Down } else { Float::None };
+            return if game.points > self.points.loss { Float::Down } else { Float::None };
         }
         let own = self.score_before(player, rounds_back);
         let other = self.score_before(game.opponent, rounds_back);
@@ -237,7 +238,8 @@ impl Event {
     }
 
     fn compatible(&self, a: &Player, b: &Player) -> bool {
-        let top = self.played;
+        // Over half of what could have been scored so far.
+        let top = self.played * self.points.win.max(self.points.draw) / 2;
         a.forbidden.binary_search(&(b.number as usize - 1)).is_err()
             && (!a.absolute()
                 || !b.absolute()
@@ -896,7 +898,7 @@ pub fn pair(
 }
 
 /// Colour preferences and floats of every player, for the arbiter's checklist.
-pub(crate) fn states(history: &[Vec<Round>], total: u32, acceleration: Vec<Vec<u32>>) -> Vec<PlayerState> {
-    let constraints = Constraints { acceleration, ..Constraints::default() };
+pub(crate) fn states(history: &[Vec<Round>], total: u32, acceleration: Vec<Vec<u32>>, points: crate::Points) -> Vec<PlayerState> {
+    let constraints = Constraints { acceleration, points, ..Constraints::default() };
     Event::new(history, &constraints, total, Color::White).states()
 }

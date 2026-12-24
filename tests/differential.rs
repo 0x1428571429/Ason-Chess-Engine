@@ -5,7 +5,7 @@
 //! `OP_EVENTS` scales the number of events, `OP_PLAYERS` fixes one size and
 //! `OP_ROUNDS` stops each event early.
 
-use open_pairing_engine::{reference, pair_next, pair_next_wide, Board, ByeKind, Color, Constraints, Error, Outcome, Round};
+use open_pairing_engine::{Points, reference, pair_next, pair_next_wide, Board, ByeKind, Color, Constraints, Error, Outcome, Round};
 
 struct Rng(u64);
 
@@ -50,6 +50,14 @@ fn play(seed: u64, players: usize) -> u32 {
         _ => ByeKind::Pairing,
     };
     let unusual = rng.below(3) == 0;
+    // Other point systems in a third of the events: 3/1/0, 2/1/0 and 3/2/1,
+    // with and without something for losing by forfeit.
+    let points = match rng.below(9) {
+        0 => Points { win: 6, draw: 2, loss: 0, forfeit_loss: 0 },
+        1 => Points { win: 4, draw: 2, loss: 0, forfeit_loss: 0 },
+        2 => Points { win: 6, draw: 4, loss: 2, forfeit_loss: 0 },
+        _ => Points::default(),
+    };
     let mut compared = 0;
 
     let cap = std::env::var("OP_ROUNDS").ok().and_then(|v| v.parse().ok()).unwrap_or(total);
@@ -74,13 +82,13 @@ fn play(seed: u64, players: usize) -> u32 {
         let acceleration = if accelerated {
             let rounds = total.div_ceil(2);
             let points: Vec<u32> = (1..=round + 1)
-                .map(|r| if r <= rounds.div_ceil(2) { 2 } else if r <= rounds { 1 } else { 0 })
+                .map(|r| if r <= rounds.div_ceil(2) { points.win } else if r <= rounds { points.win / 2 } else { 0 })
                 .collect();
             (0..players).map(|i| if i < group { points.clone() } else { Vec::new() }).collect()
         } else {
             Vec::new()
         };
-        let constraints = Constraints { absent: absent.clone(), forbidden: forbidden.clone(), acceleration };
+        let constraints = Constraints { absent: absent.clone(), forbidden: forbidden.clone(), acceleration, points };
         let expected = reference::pair_next(&history, &constraints, total, first);
         let actual = pair_next(&history, &constraints, total, first);
         if seed % 8 == 0 {

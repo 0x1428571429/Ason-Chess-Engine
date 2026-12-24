@@ -60,6 +60,38 @@ pub struct Constraints {
     /// Virtual points of accelerated pairings (C.04.7), in halves: per player,
     /// one entry per round up to the one being paired. Empty means none.
     pub acceleration: Vec<Vec<u32>>,
+    /// What a result is worth. Score groups follow from it.
+    pub points: Points,
+}
+
+/// The point system of an event, in halves: the FIDE 1/½/0 is 2, 1, 0 and
+/// 3/1/0 is 6, 2, 0. A bye for the pairing or the whole point is worth a win.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Points {
+    pub win: u32,
+    pub draw: u32,
+    pub loss: u32,
+    /// A game lost by not playing it.
+    pub forfeit_loss: u32,
+}
+
+impl Default for Points {
+    fn default() -> Self {
+        Points { win: 2, draw: 1, loss: 0, forfeit_loss: 0 }
+    }
+}
+
+impl Points {
+    /// Points of one round, in halves.
+    pub fn of(&self, round: &Round) -> u32 {
+        match *round {
+            Round::Bye(ByeKind::Pairing | ByeKind::Full) | Round::Game { outcome: Outcome::Win, .. } => self.win,
+            Round::Bye(ByeKind::Half | ByeKind::PairingDraw) | Round::Game { outcome: Outcome::Draw, .. } => self.draw,
+            Round::Bye(ByeKind::PairingLoss) | Round::Game { outcome: Outcome::Loss, forfeit: false, .. } => self.loss,
+            Round::Bye(ByeKind::Zero) => 0,
+            Round::Game { outcome: Outcome::Loss, forfeit: true, .. } => self.forfeit_loss,
+        }
+    }
 }
 
 /// A board of the next round. `black` is `None` for the bye.
@@ -109,15 +141,21 @@ pub fn report(
         Color::Black => "black1",
     };
     let mut trf = format!("XXR {total_rounds}\nXXC {first}\n");
+    let scoring = constraints.points;
+    let decimal = |halves: u32| format!("{}.{}", halves / 2, halves % 2 * 5);
+    if scoring != Points::default() {
+        for (code, value) in [("BBW", scoring.win), ("BBD", scoring.draw), ("BBL", scoring.loss), ("BBF", scoring.forfeit_loss)] {
+            let _ = writeln!(trf, "{code} {:>4}", decimal(value));
+        }
+    }
     if history.iter().flatten().any(|r| matches!(r, Round::Bye(ByeKind::PairingDraw))) {
-        trf.push_str("BBU  0.5\n");
+        let _ = writeln!(trf, "BBU {:>4}", decimal(scoring.draw));
     } else if history.iter().flatten().any(|r| matches!(r, Round::Bye(ByeKind::PairingLoss))) {
-        trf.push_str("BBU  0.0\n");
+        let _ = writeln!(trf, "BBU {:>4}", decimal(scoring.loss));
     }
     for (index, rounds) in history.iter().enumerate() {
         let id = index + 1;
-        let half_points: u32 = rounds.iter().map(half_points).sum();
-        let points = format!("{}.{}", half_points / 2, half_points % 2 * 5);
+        let points = decimal(rounds.iter().map(|r| scoring.of(r)).sum());
         let name = format!("P{id}");
         // Fixed columns of the FIDE TRF "001" record.
         let _ = write!(trf, "001 {id:>4}      {name:<33} {:>4}{:28}{points:>4} {id:>4}", "", "");
@@ -176,17 +214,14 @@ pub fn player_states(
     history: &[Vec<Round>],
     total_rounds: u32,
     acceleration: Vec<Vec<u32>>,
+    points: Points,
 ) -> Vec<PlayerState> {
-    dutch::states(history, total_rounds, acceleration)
+    dutch::states(history, total_rounds, acceleration, points)
 }
 
-/// Points of one round, in halves.
+/// Points of one round in the FIDE 1/½/0 system, in halves.
 pub fn half_points(round: &Round) -> u32 {
-    match round {
-        Round::Bye(ByeKind::Pairing | ByeKind::Full) | Round::Game { outcome: Outcome::Win, .. } => 2,
-        Round::Bye(ByeKind::Half | ByeKind::PairingDraw) | Round::Game { outcome: Outcome::Draw, .. } => 1,
-        Round::Bye(ByeKind::Zero | ByeKind::PairingLoss) | Round::Game { outcome: Outcome::Loss, .. } => 0,
-    }
+    Points::default().of(round)
 }
 
 /// One round's ten columns in a TRF "001" record.
