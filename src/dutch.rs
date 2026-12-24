@@ -147,7 +147,7 @@ impl Event {
                 };
                 let repeated = if run > 1 { last } else { None };
                 let bye_eligible = !rounds.iter().zip(&games).any(|(r, g)| {
-                    !g.played && (g.points >= 2 || matches!(r, Round::Bye(ByeKind::Pairing | ByeKind::PairingDraw)))
+                    !g.played && (g.points >= 2 || matches!(r, Round::Bye(ByeKind::Pairing | ByeKind::PairingDraw | ByeKind::PairingLoss)))
                 });
                 let mut forbidden: Vec<usize> =
                     games.iter().filter(|g| g.played).map(|g| g.opponent).collect();

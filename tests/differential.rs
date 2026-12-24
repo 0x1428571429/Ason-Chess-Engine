@@ -42,9 +42,13 @@ fn play(seed: u64, players: usize) -> u32 {
     // Baku-style virtual points for the top group, in a third of the events.
     let accelerated = rng.below(3) == 0;
     let group = players.div_ceil(4) * 2;
-    // Events where the pairing-allocated bye is worth only a draw, and events
+    // Events where the pairing-allocated bye is worth a draw or nothing, and events
     // with unusual results (½-0, 0-½, 0-0 played).
-    let bye = if rng.below(3) == 0 { ByeKind::PairingDraw } else { ByeKind::Pairing };
+    let bye = match rng.below(4) {
+        0 => ByeKind::PairingDraw,
+        1 => ByeKind::PairingLoss,
+        _ => ByeKind::Pairing,
+    };
     let unusual = rng.below(3) == 0;
     let mut compared = 0;
 
