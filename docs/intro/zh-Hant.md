@@ -34,23 +34,19 @@
 - **到處能跑。** 純 Rust，無相依套件。同一套程式碼既用於桌面軟體，也能編譯成 WebAssembly 在瀏覽器中執行。全部在本機計算，不需要伺服器。
 - **適應真實比賽。** 支援 Baku 加速、缺席、輪空、禁止對陣，以及 3/1/0 等計分方式。
 
-```mermaid
-%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
-xychart-beta
-  title "bbpPairings ÷ Ason-Chess-Engine"
-  x-axis ["64", "128", "250", "500", "1000", "2000"]
-  y-axis "×" 0 --> 10
-  bar [2.6, 3.2, 3.4, 3.2, 8.3, 3.7]
-```
+**1000 人時每一輪的用時（秒，越低越好）**
 
-```mermaid
-%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
-xychart-beta horizontal
-  title "1000"
-  x-axis ["Ason-Chess-Engine", "bbpPairings"]
-  y-axis "s" 0 --> 55
-  bar [5.9, 48.9]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/rounds-dark.svg">
+  <img src="charts/rounds-light.svg" alt="1000 人時每一輪的用時（秒，越低越好）" width="840">
+</picture>
+
+**最慢一輪比 bbpPairings 快多少倍（按人數）**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/speedup-dark.svg">
+  <img src="charts/speedup-light.svg" alt="最慢一輪比 bbpPairings 快多少倍（按人數）" width="840">
+</picture>
 
 ## 測試以什麼為基準
 

@@ -34,23 +34,19 @@ Engine s otevřeným zdrojovým kódem, který losuje šachové turnaje podle ho
 - **Běží všude.** Čistý Rust bez závislostí. Stejný kód běží v programech pro počítač i jako WebAssembly v prohlížeči. Vše se počítá lokálně, bez serveru.
 - **Pro skutečné turnaje.** Zrychlení Baku, nepřítomnosti, volná kola, zakázané dvojice a bodové systémy jako 3/1/0.
 
-```mermaid
-%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
-xychart-beta
-  title "bbpPairings ÷ Ason-Chess-Engine"
-  x-axis ["64", "128", "250", "500", "1000", "2000"]
-  y-axis "×" 0 --> 10
-  bar [2.6, 3.2, 3.4, 3.2, 8.3, 3.7]
-```
+**Sekundy na kolo při 1000 hráčích (méně je lépe)**
 
-```mermaid
-%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
-xychart-beta horizontal
-  title "1000"
-  x-axis ["Ason-Chess-Engine", "bbpPairings"]
-  y-axis "s" 0 --> 55
-  bar [5.9, 48.9]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/rounds-dark.svg">
+  <img src="charts/rounds-light.svg" alt="Sekundy na kolo při 1000 hráčích (méně je lépe)" width="840">
+</picture>
+
+**Nejpomalejší kolo: kolikrát rychlejší než bbpPairings, podle počtu hráčů**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/speedup-dark.svg">
+  <img src="charts/speedup-light.svg" alt="Nejpomalejší kolo: kolikrát rychlejší než bbpPairings, podle počtu hráčů" width="840">
+</picture>
 
 ## S čím se v testech porovnává
 

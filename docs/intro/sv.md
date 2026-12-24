@@ -34,23 +34,19 @@ En motor med öppen källkod som lottar schackturneringar enligt FIDE:s holländ
 - **Fungerar överallt.** Ren Rust utan beroenden. Samma kod körs i skrivbordsprogram och, som WebAssembly, i webbläsaren. Allt beräknas lokalt, utan server.
 - **Gjord för riktiga turneringar.** Baku-acceleration, frånvaro, frironder, förbjudna par och poängsystem som 3/1/0.
 
-```mermaid
-%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
-xychart-beta
-  title "bbpPairings ÷ Ason-Chess-Engine"
-  x-axis ["64", "128", "250", "500", "1000", "2000"]
-  y-axis "×" 0 --> 10
-  bar [2.6, 3.2, 3.4, 3.2, 8.3, 3.7]
-```
+**Sekunder per rond med 1000 spelare (lägre är bättre)**
 
-```mermaid
-%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
-xychart-beta horizontal
-  title "1000"
-  x-axis ["Ason-Chess-Engine", "bbpPairings"]
-  y-axis "s" 0 --> 55
-  bar [5.9, 48.9]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/rounds-dark.svg">
+  <img src="charts/rounds-light.svg" alt="Sekunder per rond med 1000 spelare (lägre är bättre)" width="840">
+</picture>
+
+**Långsammaste ronden: hur många gånger snabbare än bbpPairings, efter antal spelare**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/speedup-dark.svg">
+  <img src="charts/speedup-light.svg" alt="Långsammaste ronden: hur många gånger snabbare än bbpPairings, efter antal spelare" width="840">
+</picture>
 
 ## Vad den testas mot
 

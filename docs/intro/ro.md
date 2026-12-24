@@ -34,23 +34,19 @@ Un motor open source care face împerecherile turneelor de șah după sistemul e
 - **Merge oriunde.** Rust pur, fără dependențe. Același cod rulează în programe de calculator și, ca WebAssembly, în browser. Totul se calculează local, fără server.
 - **Făcut pentru turnee reale.** Accelerare Baku, absențe, runde libere, perechi interzise și sisteme de punctaj precum 3/1/0.
 
-```mermaid
-%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
-xychart-beta
-  title "bbpPairings ÷ Ason-Chess-Engine"
-  x-axis ["64", "128", "250", "500", "1000", "2000"]
-  y-axis "×" 0 --> 10
-  bar [2.6, 3.2, 3.4, 3.2, 8.3, 3.7]
-```
+**Secunde pe rundă la 1000 de jucători (mai puțin este mai bine)**
 
-```mermaid
-%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
-xychart-beta horizontal
-  title "1000"
-  x-axis ["Ason-Chess-Engine", "bbpPairings"]
-  y-axis "s" 0 --> 55
-  bar [5.9, 48.9]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/rounds-dark.svg">
+  <img src="charts/rounds-light.svg" alt="Secunde pe rundă la 1000 de jucători (mai puțin este mai bine)" width="840">
+</picture>
+
+**Cea mai lentă rundă: de câte ori mai rapidă decât bbpPairings, după numărul de jucători**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/speedup-dark.svg">
+  <img src="charts/speedup-light.svg" alt="Cea mai lentă rundă: de câte ori mai rapidă decât bbpPairings, după numărul de jucători" width="840">
+</picture>
 
 ## Cu ce este comparat în teste
 

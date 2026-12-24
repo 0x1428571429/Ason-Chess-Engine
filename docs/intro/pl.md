@@ -34,23 +34,19 @@ Silnik open source kojarzący turnieje szachowe według holenderskiego systemu s
 - **Działa wszędzie.** Czysty Rust, bez zależności. Ten sam kod działa w programach na komputer i, jako WebAssembly, w przeglądarce. Wszystko jest liczone lokalnie, bez serwera.
 - **Do prawdziwych turniejów.** Przyspieszenie Baku, nieobecności, wolne losy, zakazane pary i systemy punktacji takie jak 3/1/0.
 
-```mermaid
-%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
-xychart-beta
-  title "bbpPairings ÷ Ason-Chess-Engine"
-  x-axis ["64", "128", "250", "500", "1000", "2000"]
-  y-axis "×" 0 --> 10
-  bar [2.6, 3.2, 3.4, 3.2, 8.3, 3.7]
-```
+**Sekundy na rundę przy 1000 graczy (mniej znaczy lepiej)**
 
-```mermaid
-%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
-xychart-beta horizontal
-  title "1000"
-  x-axis ["Ason-Chess-Engine", "bbpPairings"]
-  y-axis "s" 0 --> 55
-  bar [5.9, 48.9]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/rounds-dark.svg">
+  <img src="charts/rounds-light.svg" alt="Sekundy na rundę przy 1000 graczy (mniej znaczy lepiej)" width="840">
+</picture>
+
+**Najwolniejsza runda: ile razy szybciej niż bbpPairings, według liczby graczy**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/speedup-dark.svg">
+  <img src="charts/speedup-light.svg" alt="Najwolniejsza runda: ile razy szybciej niż bbpPairings, według liczby graczy" width="840">
+</picture>
 
 ## Z czym jest porównywany w testach
 

@@ -34,23 +34,19 @@
 - **Τρέχει παντού.** Καθαρή Rust, χωρίς εξαρτήσεις. Ο ίδιος κώδικας τρέχει σε εφαρμογές υπολογιστή και, ως WebAssembly, στον περιηγητή. Όλα υπολογίζονται τοπικά, χωρίς διακομιστή.
 - **Για πραγματικά τουρνουά.** Επιτάχυνση Baku, απουσίες, bye, απαγορευμένα ζευγάρια και συστήματα βαθμολογίας όπως 3/1/0.
 
-```mermaid
-%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
-xychart-beta
-  title "bbpPairings ÷ Ason-Chess-Engine"
-  x-axis ["64", "128", "250", "500", "1000", "2000"]
-  y-axis "×" 0 --> 10
-  bar [2.6, 3.2, 3.4, 3.2, 8.3, 3.7]
-```
+**Δευτερόλεπτα ανά γύρο με 1000 παίκτες (λιγότερο είναι καλύτερο)**
 
-```mermaid
-%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
-xychart-beta horizontal
-  title "1000"
-  x-axis ["Ason-Chess-Engine", "bbpPairings"]
-  y-axis "s" 0 --> 55
-  bar [5.9, 48.9]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/rounds-dark.svg">
+  <img src="charts/rounds-light.svg" alt="Δευτερόλεπτα ανά γύρο με 1000 παίκτες (λιγότερο είναι καλύτερο)" width="840">
+</picture>
+
+**Ο πιο αργός γύρος: πόσες φορές ταχύτερος από το bbpPairings, ανά αριθμό παικτών**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/speedup-dark.svg">
+  <img src="charts/speedup-light.svg" alt="Ο πιο αργός γύρος: πόσες φορές ταχύτερος από το bbpPairings, ανά αριθμό παικτών" width="840">
+</picture>
 
 ## Με τι συγκρίνεται στις δοκιμές
 

@@ -34,23 +34,19 @@ Um motor de código aberto que emparceira torneios de xadrez segundo o sistema s
 - **Funciona em todo o lado.** Rust puro, sem dependências. O mesmo código serve aplicações de computador e, como WebAssembly, o navegador. Tudo é calculado localmente, sem servidor.
 - **Feito para torneios reais.** Aceleração Baku, ausências, byes, pares proibidos e sistemas de pontos como 3/1/0.
 
-```mermaid
-%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
-xychart-beta
-  title "bbpPairings ÷ Ason-Chess-Engine"
-  x-axis ["64", "128", "250", "500", "1000", "2000"]
-  y-axis "×" 0 --> 10
-  bar [2.6, 3.2, 3.4, 3.2, 8.3, 3.7]
-```
+**Segundos por ronda com 1000 jogadores (menos é melhor)**
 
-```mermaid
-%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
-xychart-beta horizontal
-  title "1000"
-  x-axis ["Ason-Chess-Engine", "bbpPairings"]
-  y-axis "s" 0 --> 55
-  bar [5.9, 48.9]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/rounds-dark.svg">
+  <img src="charts/rounds-light.svg" alt="Segundos por ronda com 1000 jogadores (menos é melhor)" width="840">
+</picture>
+
+**Ronda mais lenta: quantas vezes mais rápida do que o bbpPairings, por número de jogadores**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/speedup-dark.svg">
+  <img src="charts/speedup-light.svg" alt="Ronda mais lenta: quantas vezes mais rápida do que o bbpPairings, por número de jogadores" width="840">
+</picture>
 
 ## Com o que é comparado nos testes
 

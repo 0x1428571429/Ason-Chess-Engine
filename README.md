@@ -37,30 +37,26 @@ with no dependencies. Up to v0.4.1 it was named open-pairing-engine.
 - **Fast.** An incremental Edmonds blossom solver continues from the last
   solution instead of starting over. In our measurements the slowest round was
   2.6 to 8 times faster than with bbpPairings: 5.9 s against 49 s for 1000 players
-  ([data](https://github.com/0x1428571429/Ason-Chess-Manager/blob/main/docs/data/bench.csv),
+  ([data](docs/intro/charts/bench.csv),
   Apple-silicon MacBook).
 - **Runs anywhere.** The same code runs in desktop programs and, as
   WebAssembly, in the browser. Everything is computed locally, with no server.
 - **Made for real tournaments.** Baku acceleration, absences, byes, forbidden
   pairs, and point systems such as 3/1/0.
 
-```mermaid
-%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
-xychart-beta
-  title "Slowest round: times faster than bbpPairings, by number of players"
-  x-axis ["64", "128", "250", "500", "1000", "2000"]
-  y-axis "×" 0 --> 10
-  bar [2.6, 3.2, 3.4, 3.2, 8.3, 3.7]
-```
+**Seconds per round with 1000 players (lower is better)**
 
-```mermaid
-%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
-xychart-beta horizontal
-  title "Slowest round with 1000 players, in seconds (shorter is better)"
-  x-axis ["Ason-Chess-Engine", "bbpPairings"]
-  y-axis "s" 0 --> 55
-  bar [5.9, 48.9]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/intro/charts/rounds-dark.svg">
+  <img src="docs/intro/charts/rounds-light.svg" alt="Seconds per round with 1000 players (lower is better)" width="840">
+</picture>
+
+**Slowest round: times faster than bbpPairings, by number of players**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/intro/charts/speedup-dark.svg">
+  <img src="docs/intro/charts/speedup-light.svg" alt="Slowest round: times faster than bbpPairings, by number of players" width="840">
+</picture>
 
 ## What it is tested against
 

@@ -34,23 +34,19 @@ Een opensource-engine die schaaktoernooien indeelt volgens het Nederlandse Zwits
 - **Werkt overal.** Puur Rust, zonder afhankelijkheden. Dezelfde code draait in desktopprogramma’s en als WebAssembly in de browser. Alles wordt lokaal berekend, zonder server.
 - **Gemaakt voor echte toernooien.** Baku-versnelling, afwezigen, byes, verboden partijen en puntensystemen zoals 3/1/0.
 
-```mermaid
-%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
-xychart-beta
-  title "bbpPairings ÷ Ason-Chess-Engine"
-  x-axis ["64", "128", "250", "500", "1000", "2000"]
-  y-axis "×" 0 --> 10
-  bar [2.6, 3.2, 3.4, 3.2, 8.3, 3.7]
-```
+**Seconden per ronde bij 1000 spelers (lager is beter)**
 
-```mermaid
-%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
-xychart-beta horizontal
-  title "1000"
-  x-axis ["Ason-Chess-Engine", "bbpPairings"]
-  y-axis "s" 0 --> 55
-  bar [5.9, 48.9]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/rounds-dark.svg">
+  <img src="charts/rounds-light.svg" alt="Seconden per ronde bij 1000 spelers (lager is beter)" width="840">
+</picture>
+
+**Traagste ronde: hoeveel keer zo snel als bbpPairings, per aantal spelers**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/speedup-dark.svg">
+  <img src="charts/speedup-light.svg" alt="Traagste ronde: hoeveel keer zo snel als bbpPairings, per aantal spelers" width="840">
+</picture>
 
 ## Waarmee hij in de tests wordt vergeleken
 

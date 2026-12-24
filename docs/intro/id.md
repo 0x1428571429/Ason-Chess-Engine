@@ -34,23 +34,19 @@ Mesin sumber terbuka yang menyusun pasangan turnamen catur dengan sistem Swiss B
 - **Berjalan di mana saja.** Rust murni tanpa dependensi. Kode yang sama berjalan di aplikasi desktop dan, sebagai WebAssembly, di peramban. Semua dihitung secara lokal, tanpa server.
 - **Untuk turnamen nyata.** Akselerasi Baku, ketidakhadiran, bye, pasangan terlarang, dan sistem poin seperti 3/1/0.
 
-```mermaid
-%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
-xychart-beta
-  title "bbpPairings ÷ Ason-Chess-Engine"
-  x-axis ["64", "128", "250", "500", "1000", "2000"]
-  y-axis "×" 0 --> 10
-  bar [2.6, 3.2, 3.4, 3.2, 8.3, 3.7]
-```
+**Detik per babak dengan 1000 pemain (lebih rendah lebih baik)**
 
-```mermaid
-%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
-xychart-beta horizontal
-  title "1000"
-  x-axis ["Ason-Chess-Engine", "bbpPairings"]
-  y-axis "s" 0 --> 55
-  bar [5.9, 48.9]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/rounds-dark.svg">
+  <img src="charts/rounds-light.svg" alt="Detik per babak dengan 1000 pemain (lebih rendah lebih baik)" width="840">
+</picture>
+
+**Babak paling lambat: berapa kali lebih cepat daripada bbpPairings, menurut jumlah pemain**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/speedup-dark.svg">
+  <img src="charts/speedup-light.svg" alt="Babak paling lambat: berapa kali lebih cepat daripada bbpPairings, menurut jumlah pemain" width="840">
+</picture>
 
 ## Pembanding dalam pengujian
 

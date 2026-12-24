@@ -34,23 +34,19 @@ Un motore open source che abbina i tornei di scacchi secondo il sistema svizzero
 - **Funziona ovunque.** Rust puro, senza dipendenze. Lo stesso codice serve per le applicazioni desktop e, come WebAssembly, per il browser. Tutto è calcolato in locale, senza server.
 - **Fatto per tornei veri.** Accelerazione Baku, assenze, bye, coppie vietate e sistemi di punteggio come 3/1/0.
 
-```mermaid
-%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
-xychart-beta
-  title "bbpPairings ÷ Ason-Chess-Engine"
-  x-axis ["64", "128", "250", "500", "1000", "2000"]
-  y-axis "×" 0 --> 10
-  bar [2.6, 3.2, 3.4, 3.2, 8.3, 3.7]
-```
+**Secondi per turno con 1000 giocatori (meno è meglio)**
 
-```mermaid
-%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
-xychart-beta horizontal
-  title "1000"
-  x-axis ["Ason-Chess-Engine", "bbpPairings"]
-  y-axis "s" 0 --> 55
-  bar [5.9, 48.9]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/rounds-dark.svg">
+  <img src="charts/rounds-light.svg" alt="Secondi per turno con 1000 giocatori (meno è meglio)" width="840">
+</picture>
+
+**Turno più lento: quante volte più veloce di bbpPairings, per numero di giocatori**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/speedup-dark.svg">
+  <img src="charts/speedup-light.svg" alt="Turno più lento: quante volte più veloce di bbpPairings, per numero di giocatori" width="840">
+</picture>
 
 ## Con che cosa è confrontato nei test
 

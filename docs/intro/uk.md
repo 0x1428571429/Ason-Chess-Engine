@@ -34,23 +34,19 @@
 - **Працює всюди.** Чистий Rust без залежностей. Той самий код працює в настільних програмах і, як WebAssembly, у браузері. Усе обчислюється локально, сервер не потрібен.
 - **Для справжніх турнірів.** Бакинське прискорення, відсутності, пропуски турів, заборонені пари та системи очок на зразок 3/1/0.
 
-```mermaid
-%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
-xychart-beta
-  title "bbpPairings ÷ Ason-Chess-Engine"
-  x-axis ["64", "128", "250", "500", "1000", "2000"]
-  y-axis "×" 0 --> 10
-  bar [2.6, 3.2, 3.4, 3.2, 8.3, 3.7]
-```
+**Секунди на тур для 1000 гравців (менше — краще)**
 
-```mermaid
-%%{init: {"theme": "base", "themeVariables": {"xyChart": {"backgroundColor": "#ffffff", "plotColorPalette": "#6cb6ff"}}, "xyChart": {"showDataLabel": true, "width": 700, "height": 280}}}%%
-xychart-beta horizontal
-  title "1000"
-  x-axis ["Ason-Chess-Engine", "bbpPairings"]
-  y-axis "s" 0 --> 55
-  bar [5.9, 48.9]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/rounds-dark.svg">
+  <img src="charts/rounds-light.svg" alt="Секунди на тур для 1000 гравців (менше — краще)" width="840">
+</picture>
+
+**Найповільніший тур: у скільки разів швидше за bbpPairings, за кількістю гравців**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/speedup-dark.svg">
+  <img src="charts/speedup-light.svg" alt="Найповільніший тур: у скільки разів швидше за bbpPairings, за кількістю гравців" width="840">
+</picture>
 
 ## З чим його звіряють у тестах
 
